@@ -116,12 +116,12 @@ public class Dog {
         this.breeder = breeder;
     }
 
-    public int getCurrentRegistrationNumber(){
+    public String getCurrentRegistrationNumber(){
         for (DogRegistrationNumber reg: dogRegistrationNumbers){
             if(reg.isCurrent()){
                 return reg.getRegistrationNumber();
             }
         }
-        return 0;
+        return "no registration number";
     }
 }
