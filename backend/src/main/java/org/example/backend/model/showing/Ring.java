@@ -1,8 +1,8 @@
-package model.showing;
+package org.example.backend.model.showing;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 public class Ring {
@@ -13,10 +13,13 @@ public class Ring {
     private int id;
 
     @ManyToOne
-    @JoinColumn(name = "show_day_id")
+    @JoinColumn(name = "dog_show", referencedColumnName = "dog_show_id")
     private ShowDay showDay;
     private String ringName;
     private String location;
+
+    @OneToMany(mappedBy = "ring", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<JudgingBlock> judgingBlocks;
 
     public int getId() {
         return id;
