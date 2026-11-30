@@ -1,4 +1,4 @@
-package model;
+package model.showing;
 
 import jakarta.persistence.*;
 
@@ -14,7 +14,7 @@ public class Ring {
 
     @ManyToOne
     @JoinColumn(name = "show_day_id")
-    private LocalDate showDay;
+    private ShowDay showDay;
     private String ringName;
     private String location;
 
@@ -26,11 +26,11 @@ public class Ring {
         this.id = id;
     }
 
-    public LocalDate getShowDay() {
+    public ShowDay getShowDay() {
         return showDay;
     }
 
-    public void setShowDay(LocalDate showDay) {
+    public void setShowDay(ShowDay showDay) {
         this.showDay = showDay;
     }
 
