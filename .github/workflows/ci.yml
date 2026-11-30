@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, staging, dev]
+  push:
+    branches: [main, staging, dev]
+  workflow_dispatch:
+
+jobs:
+  maven-test:
+    uses: ./.github/workflows/maven-test.yml
+
+  frontend-test:
+    uses: ./.github/workflows/frontend-test.yml
+
+  #docker-test:
+    #needs: maven-test
+    #uses: ./.github/workflows/docker-test.yml
