@@ -11,6 +11,9 @@ jobs:
   maven-test:
     uses: ./.github/workflows/maven-test.yml
 
+    frontend-test:
+      uses: ./.github/workflows/frontend-test.yml
+
   #docker-test:
     #needs: maven-test
     #uses: ./.github/workflows/docker-test.yml
