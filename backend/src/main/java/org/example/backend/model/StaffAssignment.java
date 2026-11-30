@@ -16,4 +16,30 @@ public class StaffAssignment {
 
     //TODO: ManyToOne foreign key to show_day_id
     //TODO: ManyToOne foreign key to judging_block_id
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public Staff getStaffId() {
+        return staffId;
+    }
+
+    public void setStaffId(Staff staffId) {
+        this.staffId = staffId;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+
 }
