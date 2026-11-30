@@ -9,7 +9,7 @@ public class DogRegistrationNumber {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "dog_reg_id")
     private int id;
-    private int registrationNumber;
+    private String registrationNumber;
     private String country;
     private boolean isCurrent;
     @ManyToOne
@@ -27,11 +27,11 @@ public class DogRegistrationNumber {
         this.id = id;
     }
 
-    public int getRegistrationNumber() {
+    public String getRegistrationNumber() {
         return registrationNumber;
     }
 
-    public void setRegistrationNumber(int registrationNumber) {
+    public void setRegistrationNumber(String registrationNumber) {
         this.registrationNumber = registrationNumber;
     }
 
