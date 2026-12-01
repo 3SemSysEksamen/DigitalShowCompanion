@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/3semsyseksamen/digitalshowcompanion/app:latest
+    image: ghcr.io/3semsyseksamen/digitalshowcompanion/backend:${RELEASE_TAG}
     # restart: unless-stopped
     environment:
       APP_GIT_SHA: ${RELEASE_TAG}
@@ -18,7 +18,7 @@ services:
       start_period: 30s
 
   frontend:
-    image: ghcr.io/3semsyseksamen/digitalshowcompanion/frontend:latest
+    image: ghcr.io/3semsyseksamen/digitalshowcompanion/frontend:${RELEASE_TAG}
     ports:
       - "80:80"
     depends_on:
