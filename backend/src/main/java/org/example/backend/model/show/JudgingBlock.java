@@ -1,8 +1,7 @@
-package org.example.backend.model.showing;
+package org.example.backend.model.show;
 
 import jakarta.persistence.*;
 import org.example.backend.model.Breed;
-import org.hibernate.dialect.pagination.FetchLimitHandler;
 
 import java.time.LocalTime;
 

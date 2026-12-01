@@ -1,9 +1,8 @@
-package org.example.backend.model.showing;
+package org.example.backend.model.show;
 
 import jakarta.persistence.*;
 import org.example.backend.model.Judging;
 
-import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
