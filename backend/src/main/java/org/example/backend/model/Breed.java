@@ -1,7 +1,7 @@
 package org.example.backend.model;
 
 import jakarta.persistence.*;
-import org.example.backend.model.showing.JudgingBlock;
+import org.example.backend.model.show.JudgingBlock;
 
 import java.util.List;
 import java.util.Set;

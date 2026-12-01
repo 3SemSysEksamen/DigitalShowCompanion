@@ -1,4 +1,4 @@
-package org.example.backend.model.showing;
+package org.example.backend.model.show;
 
 import jakarta.persistence.*;
 
