@@ -16,7 +16,7 @@ public class StaffAssignment {
     @Enumerated(EnumType.STRING)
     private Role role;
     @OneToMany(mappedBy = "judge")
-    private List<Judging> judges;
+    private List<Judging> judgings;
 
     //TODO: ManyToOne foreign key to show_day_id
     //TODO: ManyToOne foreign key to judging_block_id
@@ -45,11 +45,12 @@ public class StaffAssignment {
         this.role = role;
     }
 
-    public List<Judging> getJudges() {
-        return judges;
+
+    public List<Judging> getJudgings() {
+        return judgings;
     }
 
-    public void setJudges(List<Judging> judges) {
-        this.judges = judges;
+    public void setJudgings(List<Judging> judgings) {
+        this.judgings = judgings;
     }
 }
