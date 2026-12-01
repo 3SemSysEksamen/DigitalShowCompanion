@@ -1,7 +1,7 @@
 package org.example.backend.model.enums;
 
 
-import org.example.backend.model.service.judging.JudgingFacts;
+import org.example.backend.service.judging.JudgingFacts;
 
 /**
  * Præmier/kort/rosetter ud over karakter og placering.
