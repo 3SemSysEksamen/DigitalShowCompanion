@@ -78,4 +78,20 @@ public class AppUser {
     public void setRole(AppUserRole role) {
         this.role = role;
     }
+
+    public Set<Dog> getDogsIOwn() {
+        return dogsIOwn;
+    }
+
+    public void setDogsIOwn(Set<Dog> dogsIOwn) {
+        this.dogsIOwn = dogsIOwn;
+    }
+
+    public Set<Dog> getDogsIFollow() {
+        return dogsIFollow;
+    }
+
+    public void setDogsIFollow(Set<Dog> dogsIFollow) {
+        this.dogsIFollow = dogsIFollow;
+    }
 }
