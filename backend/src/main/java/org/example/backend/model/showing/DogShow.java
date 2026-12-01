@@ -12,21 +12,84 @@ public class DogShow {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "dog_show_id")
     private int id;
+
     private String name;
     private String venue;
     private LocalDate startDate;
     private LocalDate endDate;
     private ShowType showType;
 
-    @OneToMany(mappedBy = "dog_show", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "dogShow", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ShowDay> showDay = new ArrayList<>();
 
+    public int getId() {
+        return id;
+    }
 
+    public void setId(int id) {
+        this.id = id;
+    }
 
+    public String getName() {
+        return name;
+    }
 
+    public void setName(String name) {
+        this.name = name;
+    }
 
+    public String getVenue() {
+        return venue;
+    }
 
+    public void setVenue(String venue) {
+        this.venue = venue;
+    }
 
+    public LocalDate getStartDate() {
+        return startDate;
+    }
 
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
+
+    public LocalDate getEndDate() {
+        return endDate;
+    }
+
+    public void setEndDate(LocalDate endDate) {
+        this.endDate = endDate;
+    }
+
+    public ShowType getShowType() {
+        return showType;
+    }
+
+    public void setShowType(ShowType showType) {
+        this.showType = showType;
+    }
+
+    public List<ShowDay> getShowDay() {
+        return showDay;
+    }
+
+    public void setShowDay(List<ShowDay> showDay) {
+        this.showDay = showDay;
+    }
+
+    @Override
+    public String toString() {
+        return "DogShow{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", venue='" + venue + '\'' +
+                ", startDate=" + startDate +
+                ", endDate=" + endDate +
+                ", showType=" + showType +
+                ", showDay=" + showDay +
+                '}';
+    }
 }

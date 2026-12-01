@@ -2,6 +2,7 @@ package org.example.backend.model.showing;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -13,13 +14,13 @@ public class Ring {
     private int id;
 
     @ManyToOne
-    @JoinColumn(name = "dog_show", referencedColumnName = "dog_show_id")
+    @JoinColumn(name = "show_day", referencedColumnName = "show_day_id")
     private ShowDay showDay;
     private String ringName;
     private String location;
 
     @OneToMany(mappedBy = "ring", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<JudgingBlock> judgingBlocks;
+    private List<JudgingBlock> judgingBlocks = new ArrayList<>();
 
     public int getId() {
         return id;
