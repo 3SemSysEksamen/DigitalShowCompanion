@@ -1,8 +1,10 @@
 package org.example.backend.model;
 
 import jakarta.persistence.*;
+import org.example.backend.model.show.JudgingBlock;
 
 import java.util.List;
+import java.util.Set;
 
 @Entity
 public class Breed {
@@ -22,6 +24,9 @@ public class Breed {
     private FCIGroup fciGroup;
     @OneToMany(mappedBy = "breed", cascade = CascadeType.ALL)
     private List<Dog> dogs;
+
+    @OneToMany(mappedBy = "breed")
+    private Set<JudgingBlock> judgingBlocks;
 
     public Breed() {
     }
