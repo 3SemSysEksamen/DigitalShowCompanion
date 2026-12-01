@@ -1,6 +1,8 @@
 package org.example.backend.model.enums;
 
 
+import org.example.backend.model.service.judging.JudgingFacts;
+
 /**
  * Præmier/kort/rosetter ud over karakter og placering.
  * Placering i klassen og i BIK ligger som TINYINT på Judging (classPlacement, sexPlacement)
