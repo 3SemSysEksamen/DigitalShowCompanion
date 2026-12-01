@@ -1,0 +1,21 @@
+name: docker-test.yml
+on:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Run Docker container
+        run: |
+          # Start db, backend and frontend, and wait until they are healthy
+          docker compose --env-file .env.example -f compose.test.yml up -d --build --wait
+
+          # Test the application endpoint
+          curl -f http://localhost:8081/actuator/health || exit 1
+
+          # Stop and remove the containers
+          docker compose --env-file .env.example -f compose.test.yml down
