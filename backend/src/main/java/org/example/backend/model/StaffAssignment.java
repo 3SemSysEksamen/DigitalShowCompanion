@@ -1,7 +1,9 @@
 package org.example.backend.model;
 
 import jakarta.persistence.*;
-import org.example.backend.model.enums.Role;
+import org.example.backend.model.enums.StaffRole;
+
+import java.util.List;
 
 @Entity
 public class StaffAssignment {
@@ -12,7 +14,10 @@ public class StaffAssignment {
     @JoinColumn(referencedColumnName = "staff_id")
     private Staff staffId;
     @Enumerated(EnumType.STRING)
-    private Role role;
+    @Column(name = "staff_assignment_role")
+    private StaffRole role;
+    @OneToMany(mappedBy = "judge")
+    private List<Judging> judgings;
 
     //TODO: ManyToOne foreign key to show_day_id
     //TODO: ManyToOne foreign key to judging_block_id
@@ -33,13 +38,20 @@ public class StaffAssignment {
         this.staffId = staffId;
     }
 
-    public Role getRole() {
+    public StaffRole getRole() {
         return role;
     }
 
-    public void setRole(Role role) {
+    public void setRole(StaffRole role) {
         this.role = role;
     }
 
 
+    public List<Judging> getJudgings() {
+        return judgings;
+    }
+
+    public void setJudgings(List<Judging> judgings) {
+        this.judgings = judgings;
+    }
 }
