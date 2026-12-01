@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -21,16 +22,57 @@ public class ShowDay {
     @JoinColumn(name = "dog_show", referencedColumnName = "dog_show_id")
     private DogShow dogShow;
 
-    @OneToMany(mappedBy = "show_day", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Ring> rings;
+    @OneToMany(mappedBy = "showDay", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Ring> rings = new HashSet<>();
 
+    public int getId() {
+        return id;
+    }
 
+    public void setId(int id) {
+        this.id = id;
+    }
 
+    public LocalDate getShowDate() {
+        return showDate;
+    }
 
+    public void setShowDate(LocalDate showDate) {
+        this.showDate = showDate;
+    }
 
+    public String getDescription() {
+        return description;
+    }
 
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
+    public DogShow getDogShow() {
+        return dogShow;
+    }
 
+    public void setDogShow(DogShow dogShow) {
+        this.dogShow = dogShow;
+    }
 
+    public Set<Ring> getRings() {
+        return rings;
+    }
 
+    public void setRings(Set<Ring> rings) {
+        this.rings = rings;
+    }
+
+    @Override
+    public String toString() {
+        return "ShowDay{" +
+                "id=" + id +
+                ", showDate=" + showDate +
+                ", description='" + description + '\'' +
+                ", dogShow=" + dogShow +
+                ", rings=" + rings +
+                '}';
+    }
 }

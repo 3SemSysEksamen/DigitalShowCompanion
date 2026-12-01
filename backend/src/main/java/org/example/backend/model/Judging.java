@@ -3,6 +3,7 @@ package org.example.backend.model;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import org.example.backend.model.showing.DogShowing;
 
 import java.time.LocalDateTime;
 import java.util.Set;

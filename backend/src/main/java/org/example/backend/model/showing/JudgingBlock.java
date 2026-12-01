@@ -2,6 +2,7 @@ package org.example.backend.model.showing;
 
 import jakarta.persistence.*;
 import org.example.backend.model.Breed;
+import org.hibernate.dialect.pagination.FetchLimitHandler;
 
 import java.time.LocalTime;
 
@@ -17,7 +18,7 @@ public class JudgingBlock {
     private LocalTime plannedStart;
     private LocalTime actualStart;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ring", referencedColumnName = "ring_id")
     private Ring ring;
 
@@ -29,7 +30,78 @@ public class JudgingBlock {
     @JoinColumn(name = "breed", referencedColumnName = "breed_id")
     private Breed breed;
 
-    // TODO: Husk Show Class
+    // TODO: Show Class - kun relation fra JudgingBlock til ShowClass
+    @ManyToOne
+    @JoinColumn(name = "show_class", referencedColumnName = "show_class_id")
+    private ShowClass showClass;
 
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getSortOrder() {
+        return sortOrder;
+    }
+
+    public void setSortOrder(int sortOrder) {
+        this.sortOrder = sortOrder;
+    }
+
+    public LocalTime getPlannedStart() {
+        return plannedStart;
+    }
+
+    public void setPlannedStart(LocalTime plannedStart) {
+        this.plannedStart = plannedStart;
+    }
+
+    public LocalTime getActualStart() {
+        return actualStart;
+    }
+
+    public void setActualStart(LocalTime actualStart) {
+        this.actualStart = actualStart;
+    }
+
+    public Ring getRing() {
+        return ring;
+    }
+
+    public void setRing(Ring ring) {
+        this.ring = ring;
+    }
+
+    public Breed getBreed() {
+        return breed;
+    }
+
+    public void setBreed(Breed breed) {
+        this.breed = breed;
+    }
+
+    public ShowClass getShowClass() {
+        return showClass;
+    }
+
+    public void setShowClass(ShowClass showClass) {
+        this.showClass = showClass;
+    }
+
+    @Override
+    public String toString() {
+        return "JudgingBlock{" +
+                "id=" + id +
+                ", sortOrder=" + sortOrder +
+                ", plannedStart=" + plannedStart +
+                ", actualStart=" + actualStart +
+                ", ring=" + ring +
+                ", breed=" + breed +
+                ", showClass=" + showClass +
+                '}';
+    }
 }
