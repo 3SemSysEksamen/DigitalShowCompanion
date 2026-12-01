@@ -2,9 +2,11 @@ package org.example.backend.service.dogService;
 
 import org.example.backend.model.DogRegistrationNumber;
 import org.example.backend.repository.dogRepository.DogRegistrationNumberRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class DogRegistrationNumberServiceImpl implements DogRegistrationNumberService{
     private final DogRegistrationNumberRepository dogRegistrationNumberRepository;
 
