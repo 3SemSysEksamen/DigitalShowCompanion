@@ -14,6 +14,6 @@ npm-debug.log*
 target/
 
 # Environment variables
-.env.example
+.env
 .env.*
 !.env.example
