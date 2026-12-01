@@ -16,7 +16,7 @@ public class DogRestController {
 
     @GetMapping("/{dog_id}")
     @ResponseBody
-    public DogDTO findSingleDogById(@PathVariable int dog_id){
+    public DogDTO findDogById(@PathVariable int dog_id){
         return dogService.getDogById(dog_id);
     }
 }
