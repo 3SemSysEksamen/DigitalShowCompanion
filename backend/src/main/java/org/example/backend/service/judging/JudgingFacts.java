@@ -1,4 +1,4 @@
-package org.example.backend.model.service.judging;
+package org.example.backend.service.judging;
 
 import org.example.backend.model.enums.DogClass;
 import org.example.backend.model.enums.Grade;
