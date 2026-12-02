@@ -1,8 +1,7 @@
 package org.example.backend.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import org.example.backend.model.show.ShowDay;
 
 import java.time.LocalDateTime;
 
@@ -15,7 +14,9 @@ public class InfoPost {
     private String body;
     private String imageUrl;
     private LocalDateTime publishedAt;
-    //TODO: many to one to show day
+    @ManyToOne
+    @JoinColumn(referencedColumnName = "show_day_id")
+    private ShowDay showDay;
 
     public int getId() {
         return id;
@@ -57,4 +58,11 @@ public class InfoPost {
         this.publishedAt = publishedAt;
     }
 
+    public ShowDay getShowDay() {
+        return showDay;
+    }
+
+    public void setShowDay(ShowDay showDay) {
+        this.showDay = showDay;
+    }
 }

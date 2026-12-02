@@ -2,6 +2,7 @@ package org.example.backend.model;
 
 import jakarta.persistence.*;
 import org.example.backend.model.enums.Type;
+import org.example.backend.model.show.ShowDay;
 
 @Entity
 public class Facility {
@@ -14,10 +15,9 @@ public class Facility {
     private String name;
     private String location;
 
-    //todo: uncomment this and make its getters & setters when ShowDay class is merged
-//    @ManyToOne
-//    @JoinColumn(referencedColumnName = "show_day_id")
-//    private ShowDay showDayId;
+    @ManyToOne
+    @JoinColumn(referencedColumnName = "show_day_id")
+    private ShowDay showDay;
 
     public int getFacilityId() {
         return facilityId;
@@ -51,4 +51,11 @@ public class Facility {
         this.location = location;
     }
 
+    public ShowDay getShowDay() {
+        return showDay;
+    }
+
+    public void setShowDay(ShowDay showDayId) {
+        this.showDay = showDayId;
+    }
 }
