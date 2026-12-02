@@ -2,6 +2,8 @@ package org.example.backend.model.show;
 
 import jakarta.persistence.*;
 import org.example.backend.model.Breed;
+import org.example.backend.model.enums.DogClass;
+import org.example.backend.model.enums.GradeScale;
 
 import java.time.LocalTime;
 
@@ -29,10 +31,11 @@ public class JudgingBlock {
     @JoinColumn(name = "breed", referencedColumnName = "breed_id")
     private Breed breed;
 
-    // TODO: Show Class - kun relation fra JudgingBlock til ShowClass
-    @ManyToOne
-    @JoinColumn(name = "show_class", referencedColumnName = "show_class_id")
-    private ShowClass showClass;
+    @Enumerated(EnumType.STRING)
+    private DogClass dogClass;
+
+    @Enumerated(EnumType.STRING)
+    private GradeScale gradeScale;
 
 
     public int getId() {
@@ -83,12 +86,20 @@ public class JudgingBlock {
         this.breed = breed;
     }
 
-    public ShowClass getShowClass() {
-        return showClass;
+    public DogClass getDogClass() {
+        return dogClass;
     }
 
-    public void setShowClass(ShowClass showClass) {
-        this.showClass = showClass;
+    public void setDogClass(DogClass dogClass) {
+        this.dogClass = dogClass;
+    }
+
+    public GradeScale getGradeScale() {
+        return gradeScale;
+    }
+
+    public void setGradeScale(GradeScale gradeScale) {
+        this.gradeScale = gradeScale;
     }
 
     @Override
@@ -100,7 +111,8 @@ public class JudgingBlock {
                 ", actualStart=" + actualStart +
                 ", ring=" + ring +
                 ", breed=" + breed +
-                ", showClass=" + showClass +
+                ", showClass=" + dogClass +
+                ", gradeScale=" + gradeScale +
                 '}';
     }
 }
