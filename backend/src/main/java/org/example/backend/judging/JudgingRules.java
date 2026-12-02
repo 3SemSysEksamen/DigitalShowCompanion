@@ -1,4 +1,4 @@
-package org.example.backend.service.judging;
+package org.example.backend.judging;
 
 
 import org.example.backend.model.enums.AwardType;

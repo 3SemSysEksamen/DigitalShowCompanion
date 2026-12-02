@@ -16,9 +16,13 @@ public class Entry {
     @Column(name = "entry_id")
     private int id;
 
+    @Column(unique = true)
     private int entryNumber;
+    @Column(unique = true)
     private int catalogueNumber;
     private LocalDateTime registeredAtDateTime;
+
+    @Enumerated(EnumType.STRING)
     private DogClass dogClass;
 
     @ManyToOne
@@ -106,7 +110,6 @@ public class Entry {
                 ", showDay=" + showDay +
                 ", dog=" + dog +
                 ", dogClass=" + dogClass +
-                ", dogShowings=" + dogShowings +
                 '}';
     }
 }

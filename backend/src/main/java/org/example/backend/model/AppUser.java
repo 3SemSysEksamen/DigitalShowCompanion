@@ -11,11 +11,14 @@ public class AppUser {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "app_user_id")
     private int id;
+    @Column(unique = true)
     private String eMail;
     private String passwordHash;
     @Column(name = "app_user_name")
     private String name;
     private String nationality;
+
+    @Enumerated(EnumType.STRING)
     @Column(name = "app_user_role")
     private AppUserRole role;
 

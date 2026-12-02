@@ -8,11 +8,12 @@ import java.util.List;
 @Entity
 public class StaffAssignment {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "staff_assignment_id")
     private int id;
     @ManyToOne
     @JoinColumn(referencedColumnName = "staff_id")
-    private Staff staffId;
+    private Staff staff;
     @Enumerated(EnumType.STRING)
     @Column(name = "staff_assignment_role")
     private StaffRole role;
@@ -30,12 +31,12 @@ public class StaffAssignment {
         this.id = id;
     }
 
-    public Staff getStaffId() {
-        return staffId;
+    public Staff getStaff() {
+        return staff;
     }
 
-    public void setStaffId(Staff staffId) {
-        this.staffId = staffId;
+    public void setStaff(Staff staff) {
+        this.staff = staff;
     }
 
     public StaffRole getRole() {

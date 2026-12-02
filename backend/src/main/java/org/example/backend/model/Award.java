@@ -10,6 +10,8 @@ public class Award {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "award_id")
     private int id;
+
+    @Enumerated(EnumType.STRING)
     private AwardType awardType;
 
     @ManyToOne
