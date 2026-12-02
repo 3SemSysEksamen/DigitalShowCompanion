@@ -16,7 +16,7 @@ public class FCIGroup {
     private int fciGroupNumber;
     @Column(name = "fci_group_name")
     private String name;
-    @OneToMany(mappedBy = "fciGroup", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "fciGroup")
     private List<Breed> breeds;
 
 

@@ -2,6 +2,7 @@ package org.example.backend.model;
 
 import jakarta.persistence.*;
 import org.example.backend.model.enums.Sex;
+import org.example.backend.model.show.Entry;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -23,7 +24,7 @@ public class Dog {
     private String color;
     @Lob
     @Column(name = "dog_picture")
-    private Byte[] picture;
+    private byte[] picture;
     @ManyToOne
     @JoinColumn(name = "breed", referencedColumnName = "breed_id")
     private Breed breed;
@@ -32,6 +33,8 @@ public class Dog {
     @ManyToOne
     @JoinColumn(name = "breeder", referencedColumnName = "breeder_id")
     private Breeder breeder;
+    @OneToMany(mappedBy ="dog")
+    List<Entry> entryList;
 
     public Dog() {
     }
@@ -84,11 +87,11 @@ public class Dog {
         this.color = color;
     }
 
-    public Byte[] getPicture() {
+    public byte[] getPicture() {
         return picture;
     }
 
-    public void setPicture(Byte[] picture) {
+    public void setPicture(byte[] picture) {
         this.picture = picture;
     }
 
@@ -114,6 +117,22 @@ public class Dog {
 
     public void setBreeder(Breeder breeder) {
         this.breeder = breeder;
+    }
+
+    public List<DogRegistrationNumber> getDogRegistrationNumbers() {
+        return dogRegistrationNumbers;
+    }
+
+    public void setDogRegistrationNumbers(List<DogRegistrationNumber> dogRegistrationNumbers) {
+        this.dogRegistrationNumbers = dogRegistrationNumbers;
+    }
+
+    public List<Entry> getEntryList() {
+        return entryList;
+    }
+
+    public void setEntryList(List<Entry> entryList) {
+        this.entryList = entryList;
     }
 
     public String getCurrentRegistrationNumber(){

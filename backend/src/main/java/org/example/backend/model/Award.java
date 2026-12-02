@@ -1,5 +1,6 @@
 package org.example.backend.model;
 import jakarta.persistence.*;
+import org.example.backend.model.enums.AwardType;
 
 
 @Entity
@@ -10,8 +11,12 @@ public class Award {
     @Column(name = "award_id")
     private int id;
 
-    private String code;
-    private String name;
+    @Enumerated(EnumType.STRING)
+    private AwardType awardType;
+
+    @ManyToOne
+    @JoinColumn(name = "judging", referencedColumnName = "judging_id")
+    private Judging judging;
 
     public int getId() {
         return id;
@@ -21,19 +26,27 @@ public class Award {
         this.id = id;
     }
 
-    public String getCode() {
-        return code;
+    public AwardType getAwardType() {
+        return awardType;
     }
 
-    public void setCode(String code) {
-        this.code = code;
+    public void setAwardType(AwardType awardType) {
+        this.awardType = awardType;
     }
 
-    public String getName() {
-        return name;
+    public Judging getJudging() {
+        return judging;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setJudging(Judging judging) {
+        this.judging = judging;
+    }
+
+    @Override
+    public String toString() {
+        return "Award{" +
+                "id=" + id +
+                ", awardType=" + awardType +
+                '}';
     }
 }
