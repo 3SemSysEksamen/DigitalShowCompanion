@@ -1,24 +1,41 @@
 package org.example.backend.model.dto.dogDTO;
 
 import org.example.backend.model.Dog;
+import org.example.backend.model.Judging;
 import org.example.backend.model.dto.breedDTO.BreedMapper;
 import org.example.backend.model.dto.breederDTO.BreederMapper;
 import org.example.backend.model.dto.fciGroupDTO.DogFCIGroupMapper;
+import org.example.backend.model.dto.judgingDTO.DogJudgingDTO;
+import org.example.backend.model.dto.judgingDTO.DogJudgingMapper;
+import org.example.backend.model.show.DogShowing;
+import org.example.backend.model.show.Entry;
 import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class DogMapper {
-    private final BreedMapper breedMapper;
     private final DogFCIGroupMapper fciGroupMapper;
     private final BreederMapper breederMapper;
+    private final DogJudgingMapper judgingMapper;
 
-    public DogMapper(BreedMapper breedMapper, DogFCIGroupMapper fciGroupMapper, BreederMapper breederMapper) {
-        this.breedMapper = breedMapper;
+    public DogMapper(DogFCIGroupMapper fciGroupMapper, BreederMapper breederMapper, DogJudgingMapper judgingMapper) {
         this.fciGroupMapper = fciGroupMapper;
         this.breederMapper = breederMapper;
+        this.judgingMapper = judgingMapper;
     }
 
     public DogDTO dogToDTO(Dog dog){
+        List<DogShowing> dogShowingList = new ArrayList<>();
+        for(Entry entry: dog.getEntryList()){
+            dogShowingList.addAll(entry.getDogShowings());
+        }
+        List<DogJudgingDTO> judgingDTOList = new ArrayList<>();
+        for(DogShowing dogShowing: dogShowingList){
+            judgingDTOList.add(judgingMapper.dogJudgingToDto(dogShowing.getJudging()));
+        }
+
         return new DogDTO(
                 dog.getName(),
                 dog.getNickname(),
@@ -26,9 +43,10 @@ public class DogMapper {
                 dog.getSex().toString(),
                 dog.getColor(),
                 dog.getPicture(),
-                breedMapper.breedToDTO(dog.getBreed()),
+                dog.getBreed().getName(),
                 fciGroupMapper.dogFCIGroupToDTO(dog.getBreed().getFciGroup()),
-                breederMapper.breederToDTO(dog.getBreeder())
+                breederMapper.breederToDTO(dog.getBreeder()),
+                judgingDTOList
         );
     }
 }
