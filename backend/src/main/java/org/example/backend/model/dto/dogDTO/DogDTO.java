@@ -13,7 +13,7 @@ public record DogDTO(
         String Sex,
         String color,
         Byte[] picture,
-        BreedDTO breed,
+        String breed,
         DogFCIGroupDTO fciGroup,
         BreederDTO breeder
 ) {}
