@@ -3,6 +3,7 @@ package org.example.backend.model.show;
 import jakarta.persistence.*;
 import org.example.backend.model.Breed;
 import org.example.backend.model.enums.DogClass;
+import org.example.backend.model.enums.GradeScale;
 
 import java.time.LocalTime;
 
@@ -32,6 +33,9 @@ public class JudgingBlock {
 
     @Enumerated(EnumType.STRING)
     private DogClass dogClass;
+
+    @Enumerated(EnumType.STRING)
+    private GradeScale gradeScale;
 
 
     public int getId() {
@@ -90,6 +94,14 @@ public class JudgingBlock {
         this.dogClass = dogClass;
     }
 
+    public GradeScale getGradeScale() {
+        return gradeScale;
+    }
+
+    public void setGradeScale(GradeScale gradeScale) {
+        this.gradeScale = gradeScale;
+    }
+
     @Override
     public String toString() {
         return "JudgingBlock{" +
@@ -100,6 +112,7 @@ public class JudgingBlock {
                 ", ring=" + ring +
                 ", breed=" + breed +
                 ", showClass=" + dogClass +
+                ", gradeScale=" + gradeScale +
                 '}';
     }
 }
