@@ -22,6 +22,8 @@ public class Entry {
     private int id;
 
     private Integer entryNumber;
+
+    @Column(name = "catalogue_number")
     private Integer catalogueNumber;
     private LocalDateTime registeredAtDateTime;
 
