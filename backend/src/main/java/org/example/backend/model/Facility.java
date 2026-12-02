@@ -55,7 +55,7 @@ public class Facility {
         return showDay;
     }
 
-    public void setShowDayId(ShowDay showDayId) {
+    public void setShowDay(ShowDay showDayId) {
         this.showDay = showDayId;
     }
 }

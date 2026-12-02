@@ -14,7 +14,6 @@ public class InfoPost {
     private String body;
     private String imageUrl;
     private LocalDateTime publishedAt;
-    //TODO: many to one to show day
     @ManyToOne
     @JoinColumn(referencedColumnName = "show_day_id")
     private ShowDay showDay;
@@ -59,4 +58,11 @@ public class InfoPost {
         this.publishedAt = publishedAt;
     }
 
+    public ShowDay getShowDay() {
+        return showDay;
+    }
+
+    public void setShowDay(ShowDay showDay) {
+        this.showDay = showDay;
+    }
 }
