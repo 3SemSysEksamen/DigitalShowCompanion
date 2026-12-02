@@ -47,7 +47,6 @@ public class Award {
         return "Award{" +
                 "id=" + id +
                 ", awardType=" + awardType +
-                ", judging=" + judging +
                 '}';
     }
 }

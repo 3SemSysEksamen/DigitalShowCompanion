@@ -6,9 +6,9 @@ import java.util.List;
 public record DogJudgingDTO(
         String grade,
         List<String> awards,
-        int classPlacement,
+        Integer classPlacement,
         boolean hasCk,
-        int sexPlacement,
+        Integer sexPlacement,
         String critique,
         LocalDateTime judgedAt
 ) {}

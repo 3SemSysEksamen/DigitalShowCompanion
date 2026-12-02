@@ -6,6 +6,7 @@ import org.example.backend.model.enums.Grade;
 import org.example.backend.model.show.DogShowing;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -28,7 +29,7 @@ public class Judging {
     private StaffAssignment judge;
 
     @OneToMany(mappedBy = "judging", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Award> awards;
+    private Set<Award> awards = new HashSet<>();
 
     private Integer classPlacement;
     private boolean hasCk;
@@ -69,11 +70,11 @@ public class Judging {
         this.judge = judge;
     }
 
-    public int getClassPlacement() {
+    public Integer getClassPlacement() {
         return classPlacement;
     }
 
-    public void setClassPlacement(int classPlacement) {
+    public void setClassPlacement(Integer classPlacement) {
         this.classPlacement = classPlacement;
     }
 
@@ -85,11 +86,11 @@ public class Judging {
         this.hasCk = hasCk;
     }
 
-    public int getSexPlacement() {
+    public Integer getSexPlacement() {
         return sexPlacement;
     }
 
-    public void setSexPlacement(int sexPlacement) {
+    public void setSexPlacement(Integer sexPlacement) {
         this.sexPlacement = sexPlacement;
     }
 
@@ -116,11 +117,16 @@ public class Judging {
     public void setAwards(Set<Award> awards) {
         this.awards = awards;
     }
+
+    public void addAward(Award a) {
+        awards.add(a);
+        a.setJudging(this);
+    }
+
     @Override
     public String toString() {
         return "Judging{" +
                 "id=" + id +
-                ", dogShowing=" + dogShowing +
                 ", grade=" + grade +
                 ", judge=" + judge +
                 ", awards=" + awards +
