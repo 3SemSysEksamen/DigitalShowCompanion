@@ -71,7 +71,6 @@ public class ShowDay {
                 ", showDate=" + showDate +
                 ", description='" + description + '\'' +
                 ", dogShow=" + dogShow +
-                ", rings=" + rings +
                 '}';
     }
 }

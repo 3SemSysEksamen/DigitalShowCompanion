@@ -8,6 +8,11 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+@Table(uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"show_day", "catalogue_number"}),
+        @UniqueConstraint(columnNames = {"show_day", "dog"})
+})
+
 @Entity
 public class Entry {
 
@@ -16,10 +21,8 @@ public class Entry {
     @Column(name = "entry_id")
     private int id;
 
-    @Column(unique = true)
-    private int entryNumber;
-    @Column(unique = true)
-    private int catalogueNumber;
+    private Integer entryNumber;
+    private Integer catalogueNumber;
     private LocalDateTime registeredAtDateTime;
 
     @Enumerated(EnumType.STRING)
@@ -44,19 +47,19 @@ public class Entry {
         this.id = id;
     }
 
-    public int getEntryNumber() {
+    public Integer getEntryNumber() {
         return entryNumber;
     }
 
-    public void setEntryNumber(int entryNumber) {
+    public void setEntryNumber(Integer entryNumber) {
         this.entryNumber = entryNumber;
     }
 
-    public int getCatalogueNumber() {
+    public Integer getCatalogueNumber() {
         return catalogueNumber;
     }
 
-    public void setCatalogueNumber(int catalogueNumber) {
+    public void setCatalogueNumber(Integer catalogueNumber) {
         this.catalogueNumber = catalogueNumber;
     }
 
