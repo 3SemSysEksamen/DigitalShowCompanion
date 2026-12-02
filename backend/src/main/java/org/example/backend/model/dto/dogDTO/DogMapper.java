@@ -39,7 +39,7 @@ public class DogMapper {
         List<DogShowingDTO> dogShowingDTOList = new ArrayList<>();
         for(DogShowing dogShowing: dogShowingList){
             judgingDTOList.add(judgingMapper.dogJudgingToDto(dogShowing.getJudging()));
-            if(dogShowing.getJudging() != null){
+            if(dogShowing.getJudging() == null){
                 dogShowingDTOList.add(dogShowingMapper.DogShowingToDto(dogShowing));
             }
         }
