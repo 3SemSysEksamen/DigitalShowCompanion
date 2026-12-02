@@ -10,11 +10,12 @@ import java.util.List;
 @Entity
 public class StaffAssignment {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "staff_assignment_id")
     private int id;
     @ManyToOne
-    @JoinColumn(referencedColumnName = "staff_id")
-    private Staff staffId;
+    @JoinColumn(name = "staff", referencedColumnName = "staff_id")
+    private Staff staff;
     @Enumerated(EnumType.STRING)
     @Column(name = "staff_assignment_role")
     private StaffRole role;
@@ -22,11 +23,11 @@ public class StaffAssignment {
     private List<Judging> judgings;
 
     @ManyToOne
-    @JoinColumn(referencedColumnName = "show_day_id")
+    @JoinColumn(name = "show_day", referencedColumnName = "show_day_id")
     private ShowDay showDay;
 
     @ManyToOne
-    @JoinColumn(referencedColumnName = "judging_block_id")
+    @JoinColumn(name = "judging_block", referencedColumnName = "judging_block_id")
     private JudgingBlock judgingBlock;
 
     public int getId() {
@@ -37,12 +38,12 @@ public class StaffAssignment {
         this.id = id;
     }
 
-    public Staff getStaffId() {
-        return staffId;
+    public Staff getStaff() {
+        return staff;
     }
 
-    public void setStaffId(Staff staffId) {
-        this.staffId = staffId;
+    public void setStaff(Staff staff) {
+        this.staff = staff;
     }
 
     public StaffRole getRole() {
@@ -62,12 +63,12 @@ public class StaffAssignment {
         this.judgings = judgings;
     }
 
-    public ShowDay getShowDayId() {
+    public ShowDay getShowDay() {
         return showDay;
     }
 
-    public void setShowDayId(ShowDay showDayId) {
-        this.showDay = showDayId;
+    public void setShowDay(ShowDay showDay) {
+        this.showDay = showDay;
     }
 
     public JudgingBlock getJudgingBlock() {

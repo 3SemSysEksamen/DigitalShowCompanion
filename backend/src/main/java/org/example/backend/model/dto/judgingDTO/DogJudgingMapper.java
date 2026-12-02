@@ -12,10 +12,10 @@ public class DogJudgingMapper {
     public DogJudgingDTO dogJudgingToDto(Judging judging){
         List<String> awards = new ArrayList<>();
         for(Award award: judging.getAwards()){
-            awards.add(award.getName());
+            awards.add(award.getAwardType().name());
         }
         return new DogJudgingDTO(
-                judging.getGrade().getName(),
+                judging.getGrade() != null ? judging.getGrade().name() : null,
                 awards,
                 judging.getClassPlacement(),
                 judging.isHasCk(),

@@ -22,7 +22,7 @@ public class Breed {
     @ManyToOne
     @JoinColumn(name = "fciGroup", referencedColumnName = "fci_group_id")
     private FCIGroup fciGroup;
-    @OneToMany(mappedBy = "breed", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "breed")
     private List<Dog> dogs;
 
     @OneToMany(mappedBy = "breed")

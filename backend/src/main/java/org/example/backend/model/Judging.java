@@ -2,9 +2,11 @@ package org.example.backend.model;
 
 
 import jakarta.persistence.*;
+import org.example.backend.model.enums.Grade;
 import org.example.backend.model.show.DogShowing;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -15,31 +17,23 @@ public class Judging {
     @Column(name = "judging_id")
     private int id;
 
-    //TODO: Awaits implementation of dogshowing
     @OneToOne
     @JoinColumn(name = "dog_showing", referencedColumnName = "dog_showing_id")
     private DogShowing dogShowing;
 
-    @ManyToOne
-    @JoinColumn(name = "grade", referencedColumnName = "grade_id")
+    @Enumerated(EnumType.STRING)
     private Grade grade;
 
     @ManyToOne
     @JoinColumn(name = "staff_assignment", referencedColumnName = "staff_assignment_id")
     private StaffAssignment judge;
 
-    @ManyToMany
-    @JoinTable(
-            name = "judging_award",
-            joinColumns = @JoinColumn(name = "judging_id"),
-            inverseJoinColumns = @JoinColumn(name = "award_id")
-    )
-    private Set<Award> awards;
+    @OneToMany(mappedBy = "judging", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Award> awards = new HashSet<>();
 
-
-    private int classPlacement;
+    private Integer classPlacement;
     private boolean hasCk;
-    private int sexPlacement;
+    private Integer sexPlacement;
     private String critique;
     private LocalDateTime judgedAt;
 
@@ -76,11 +70,11 @@ public class Judging {
         this.judge = judge;
     }
 
-    public int getClassPlacement() {
+    public Integer getClassPlacement() {
         return classPlacement;
     }
 
-    public void setClassPlacement(int classPlacement) {
+    public void setClassPlacement(Integer classPlacement) {
         this.classPlacement = classPlacement;
     }
 
@@ -92,11 +86,11 @@ public class Judging {
         this.hasCk = hasCk;
     }
 
-    public int getSexPlacement() {
+    public Integer getSexPlacement() {
         return sexPlacement;
     }
 
-    public void setSexPlacement(int sexPlacement) {
+    public void setSexPlacement(Integer sexPlacement) {
         this.sexPlacement = sexPlacement;
     }
 
@@ -122,5 +116,25 @@ public class Judging {
 
     public void setAwards(Set<Award> awards) {
         this.awards = awards;
+    }
+
+    public void addAward(Award a) {
+        awards.add(a);
+        a.setJudging(this);
+    }
+
+    @Override
+    public String toString() {
+        return "Judging{" +
+                "id=" + id +
+                ", grade=" + grade +
+                ", judge=" + judge +
+                ", awards=" + awards +
+                ", classPlacement=" + classPlacement +
+                ", hasCk=" + hasCk +
+                ", sexPlacement=" + sexPlacement +
+                ", critique='" + critique + '\'' +
+                ", judgedAt=" + judgedAt +
+                '}';
     }
 }
