@@ -4,10 +4,12 @@ import org.example.backend.model.dto.showDTO.JudgingBlockDTO;
 import org.example.backend.model.dto.showDTO.JudgingBlockMapper;
 import org.example.backend.model.show.JudgingBlock;
 import org.example.backend.repository.showRepository.JudgingBlockRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Service
 public class JudgingBlockServiceImpl implements JudgingBlockService{
 
     private final JudgingBlockRepository judgingBlockRepository;
