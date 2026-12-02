@@ -8,12 +8,10 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class DogMapper {
-    private final BreedMapper breedMapper;
     private final DogFCIGroupMapper fciGroupMapper;
     private final BreederMapper breederMapper;
 
-    public DogMapper(BreedMapper breedMapper, DogFCIGroupMapper fciGroupMapper, BreederMapper breederMapper) {
-        this.breedMapper = breedMapper;
+    public DogMapper(DogFCIGroupMapper fciGroupMapper, BreederMapper breederMapper) {
         this.fciGroupMapper = fciGroupMapper;
         this.breederMapper = breederMapper;
     }
@@ -26,7 +24,7 @@ public class DogMapper {
                 dog.getSex().toString(),
                 dog.getColor(),
                 dog.getPicture(),
-                breedMapper.breedToDTO(dog.getBreed()),
+                dog.getBreed().getName(),
                 fciGroupMapper.dogFCIGroupToDTO(dog.getBreed().getFciGroup()),
                 breederMapper.breederToDTO(dog.getBreeder())
         );
