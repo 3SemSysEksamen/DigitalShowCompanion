@@ -11,7 +11,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/hello-world", "/error").permitAll()
+                .requestMatchers("/api/hello-world", "/error", "/actuator/health").permitAll()
                 .anyRequest().authenticated());
         return http.build();
     }
