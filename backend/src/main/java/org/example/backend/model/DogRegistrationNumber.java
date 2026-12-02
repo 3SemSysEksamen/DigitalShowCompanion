@@ -9,6 +9,7 @@ public class DogRegistrationNumber {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "dog_reg_id")
     private int id;
+    @Column(unique = true)
     private String registrationNumber;
     private String country;
     private boolean isCurrent;

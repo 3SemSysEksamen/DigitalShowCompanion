@@ -16,29 +16,23 @@ public class Judging {
     @Column(name = "judging_id")
     private int id;
 
-    //TODO: Awaits implementation of dogshowing
     @OneToOne
     @JoinColumn(name = "dog_showing", referencedColumnName = "dog_showing_id")
     private DogShowing dogShowing;
 
+    @Enumerated(EnumType.STRING)
     private Grade grade;
 
     @ManyToOne
     @JoinColumn(name = "staff_assignment", referencedColumnName = "staff_assignment_id")
     private StaffAssignment judge;
 
-    @ManyToMany
-    @JoinTable(
-            name = "judging_award",
-            joinColumns = @JoinColumn(name = "judging_id"),
-            inverseJoinColumns = @JoinColumn(name = "award_id")
-    )
+    @OneToMany(mappedBy = "judging", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Award> awards;
 
-
-    private int classPlacement;
+    private Integer classPlacement;
     private boolean hasCk;
-    private int sexPlacement;
+    private Integer sexPlacement;
     private String critique;
     private LocalDateTime judgedAt;
 

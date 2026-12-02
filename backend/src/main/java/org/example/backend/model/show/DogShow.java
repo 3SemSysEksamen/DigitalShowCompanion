@@ -19,6 +19,8 @@ public class DogShow {
     private String venue;
     private LocalDate startDate;
     private LocalDate endDate;
+
+    @Enumerated(EnumType.STRING)
     private ShowType showType;
 
     @OneToMany(mappedBy = "dogShow", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -89,7 +91,6 @@ public class DogShow {
                 ", startDate=" + startDate +
                 ", endDate=" + endDate +
                 ", showType=" + showType +
-                ", showDay=" + showDay +
                 '}';
     }
 }

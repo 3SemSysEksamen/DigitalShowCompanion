@@ -30,6 +30,7 @@ public class JudgingBlock {
     @JoinColumn(name = "breed", referencedColumnName = "breed_id")
     private Breed breed;
 
+    @Enumerated(EnumType.STRING)
     private DogClass dogClass;
 
 
