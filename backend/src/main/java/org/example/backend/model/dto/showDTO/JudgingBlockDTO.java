@@ -7,8 +7,8 @@ import java.time.LocalTime;
 
 public record JudgingBlockDTO(
         int sortOrder,
-        DogClass dogClass,
-        GradeScale gradeScale,
+        String dogClass,
+        String gradeScale,
         LocalTime plannedStart,
         LocalTime actualStart,
         String breedName
