@@ -37,6 +37,7 @@ public class DogMapper {
         }
 
         return new DogDTO(
+                dog.getId(),
                 dog.getName(),
                 dog.getNickname(),
                 dog.getBirthDate(),

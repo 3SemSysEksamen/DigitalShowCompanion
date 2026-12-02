@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public record DogDTO(
+        int id,
         String name,
         String nickName,
         LocalDate birthDate,
