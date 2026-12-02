@@ -15,7 +15,7 @@ import org.example.backend.service.judging.JudgingFacts;
  * Udskudt (jf. ERD "Stadig udskudt"): BIG, BIS, Dagens bedste baby/hvalp/veteran,
  * Racens bedste veteran, HP (avls- og opdrætsklasser).
  */
-public enum Award {
+public enum AwardType {
 
     // ---------- Klasseniveau ----------
     /** Til den bedst placerede junior med CK, som ikke allerede er juniorchampion. */
@@ -106,7 +106,7 @@ public enum Award {
 
     private final Level level;
 
-    Award(Level level) { this.level = level; }
+    AwardType(Level level) { this.level = level; }
 
     public Level level() { return level; }
 
@@ -118,7 +118,7 @@ public enum Award {
      * Implementeret som switch, fordi enum-konstanter ikke kan referere til senere konstanter i
      * konstruktøren (illegal forward reference).
      */
-    public Award exclusiveWith() {
+    public AwardType exclusiveWith() {
         return switch (this) {
             case JUNIOR_CERT -> JUNIOR_RES_CERT;     case JUNIOR_RES_CERT -> JUNIOR_CERT;
             case VETERAN_CERT -> VETERAN_RES_CERT;   case VETERAN_RES_CERT -> VETERAN_CERT;

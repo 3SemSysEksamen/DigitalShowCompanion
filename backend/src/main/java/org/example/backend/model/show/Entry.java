@@ -2,6 +2,7 @@ package org.example.backend.model.show;
 
 import jakarta.persistence.*;
 import org.example.backend.model.Dog;
+import org.example.backend.model.enums.DogClass;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -17,7 +18,8 @@ public class Entry {
 
     private int entryNumber;
     private int catalogueNumber;
-    private LocalDateTime registreredAtDateTime;
+    private LocalDateTime registeredAtDateTime;
+    private DogClass dogClass;
 
     @ManyToOne
     @JoinColumn(name = "show_day", referencedColumnName = "show_day_id")
@@ -26,10 +28,6 @@ public class Entry {
     @ManyToOne
     @JoinColumn(name = "dog", referencedColumnName = "dog_id")
     private Dog dog;
-
-    @ManyToOne
-    @JoinColumn(name = "show_class", referencedColumnName = "show_class_id")
-    private ShowClass showClass;
 
     @OneToMany(mappedBy =  "entry", cascade =  CascadeType.ALL, orphanRemoval = true)
     private Set<DogShowing> dogShowings = new HashSet<>();
@@ -58,12 +56,12 @@ public class Entry {
         this.catalogueNumber = catalogueNumber;
     }
 
-    public LocalDateTime getRegistreredAtDateTime() {
-        return registreredAtDateTime;
+    public LocalDateTime getRegisteredAtDateTime() {
+        return registeredAtDateTime;
     }
 
-    public void setRegistreredAtDateTime(LocalDateTime registreredAtDateTime) {
-        this.registreredAtDateTime = registreredAtDateTime;
+    public void setRegisteredAtDateTime(LocalDateTime registeredAtDateTime) {
+        this.registeredAtDateTime = registeredAtDateTime;
     }
 
     public ShowDay getShowDay() {
@@ -82,12 +80,12 @@ public class Entry {
         this.dog = dog;
     }
 
-    public ShowClass getShowClass() {
-        return showClass;
+    public DogClass getDogClass() {
+        return dogClass;
     }
 
-    public void setShowClass(ShowClass showClass) {
-        this.showClass = showClass;
+    public void setDogClass(DogClass dogClass) {
+        this.dogClass = dogClass;
     }
 
     public Set<DogShowing> getDogShowings() {
@@ -104,10 +102,10 @@ public class Entry {
                 "id=" + id +
                 ", entryNumber=" + entryNumber +
                 ", catalogueNumber=" + catalogueNumber +
-                ", registreredAtDateTime=" + registreredAtDateTime +
+                ", registeredAtDateTime=" + registeredAtDateTime +
                 ", showDay=" + showDay +
                 ", dog=" + dog +
-                ", showClass=" + showClass +
+                ", dogClass=" + dogClass +
                 ", dogShowings=" + dogShowings +
                 '}';
     }

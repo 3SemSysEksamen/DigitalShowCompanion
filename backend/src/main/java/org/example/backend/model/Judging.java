@@ -2,6 +2,7 @@ package org.example.backend.model;
 
 
 import jakarta.persistence.*;
+import org.example.backend.model.enums.Grade;
 import org.example.backend.model.show.DogShowing;
 
 import java.time.LocalDateTime;
@@ -20,8 +21,6 @@ public class Judging {
     @JoinColumn(name = "dog_showing", referencedColumnName = "dog_showing_id")
     private DogShowing dogShowing;
 
-    @ManyToOne
-    @JoinColumn(name = "grade", referencedColumnName = "grade_id")
     private Grade grade;
 
     @ManyToOne
@@ -60,7 +59,7 @@ public class Judging {
         this.dogShowing = dogShowing;
     }
 
-    public Grade getGrade() {
+    public Grade grade() {
         return grade;
     }
 
@@ -116,5 +115,19 @@ public class Judging {
         this.judgedAt = judgedAt;
     }
 
-
+    @Override
+    public String toString() {
+        return "Judging{" +
+                "id=" + id +
+                ", dogShowing=" + dogShowing +
+                ", grade=" + grade +
+                ", judge=" + judge +
+                ", awards=" + awards +
+                ", classPlacement=" + classPlacement +
+                ", hasCk=" + hasCk +
+                ", sexPlacement=" + sexPlacement +
+                ", critique='" + critique + '\'' +
+                ", judgedAt=" + judgedAt +
+                '}';
+    }
 }
