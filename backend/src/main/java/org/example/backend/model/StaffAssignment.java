@@ -2,6 +2,8 @@ package org.example.backend.model;
 
 import jakarta.persistence.*;
 import org.example.backend.model.enums.StaffRole;
+import org.example.backend.model.show.JudgingBlock;
+import org.example.backend.model.show.ShowDay;
 
 import java.util.List;
 
@@ -19,8 +21,13 @@ public class StaffAssignment {
     @OneToMany(mappedBy = "judge")
     private List<Judging> judgings;
 
-    //TODO: ManyToOne foreign key to show_day_id
-    //TODO: ManyToOne foreign key to judging_block_id
+    @ManyToOne
+    @JoinColumn(referencedColumnName = "show_day_id")
+    private ShowDay showDay;
+
+    @ManyToOne
+    @JoinColumn(referencedColumnName = "judging_block_id")
+    private JudgingBlock judgingBlock;
 
     public int getId() {
         return id;
@@ -53,5 +60,21 @@ public class StaffAssignment {
 
     public void setJudgings(List<Judging> judgings) {
         this.judgings = judgings;
+    }
+
+    public ShowDay getShowDayId() {
+        return showDay;
+    }
+
+    public void setShowDayId(ShowDay showDayId) {
+        this.showDay = showDayId;
+    }
+
+    public JudgingBlock getJudgingBlock() {
+        return judgingBlock;
+    }
+
+    public void setJudgingBlock(JudgingBlock judgingBlockId) {
+        this.judgingBlock = judgingBlockId;
     }
 }
