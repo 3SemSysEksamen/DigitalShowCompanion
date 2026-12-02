@@ -12,5 +12,6 @@ import java.util.List;
 public interface JudgingBlockRepository extends JpaRepository<JudgingBlock, Integer> {
 
     List<JudgingBlock> findByRing_IdOrderBySortOrder(int ringId);
+    List<JudgingBlock> findByRing_ShowDay_Id(int showDayId);
 
 }
