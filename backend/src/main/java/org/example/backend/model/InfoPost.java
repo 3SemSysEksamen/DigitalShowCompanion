@@ -2,12 +2,15 @@ package org.example.backend.model;
 
 import jakarta.persistence.*;
 import org.example.backend.model.show.ShowDay;
+import jakarta.persistence.*;
+import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
 
 import java.time.LocalDateTime;
 
 @Entity
 public class InfoPost {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "info_post_id")
     private int id;
     private String title;

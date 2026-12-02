@@ -6,7 +6,9 @@ import org.example.backend.model.show.ShowDay;
 
 @Entity
 public class Facility {
+
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "facility_id")
     private int facilityId;
     @Enumerated(EnumType.STRING)

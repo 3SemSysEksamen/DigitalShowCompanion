@@ -1,9 +1,6 @@
 package org.example.backend.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,20 +9,21 @@ import java.util.List;
 public class Staff {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "staff_id")
-    private int staffId;
+    private int id;
     private String staffName;
     private String country;
 
-    @OneToMany(mappedBy = "staffId")
+    @OneToMany(mappedBy = "staff")
     private List<StaffAssignment> assignments = new ArrayList<>();
 
-    public int getStaffId() {
-        return staffId;
+    public int getId() {
+        return id;
     }
 
-    public void setStaffId(int staffId) {
-        this.staffId = staffId;
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getStaffName() {
