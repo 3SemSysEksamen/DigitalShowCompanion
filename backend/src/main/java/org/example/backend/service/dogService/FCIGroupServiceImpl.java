@@ -6,7 +6,7 @@ import org.example.backend.model.dto.fciGroupDTO.BreedViewDTO;
 import org.example.backend.model.dto.fciGroupDTO.GroupViewDTO;
 import org.example.backend.model.show.JudgingBlock;
 import org.example.backend.repository.dogRepository.FCIGroupRepository;
-import org.example.backend.repository.show.JudgingBlockRepository;
+import org.example.backend.repository.showRepository.JudgingBlockRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
