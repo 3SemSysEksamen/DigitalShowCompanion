@@ -22,6 +22,6 @@ public class ShowRestController {
     @GetMapping("/judgingBlock/{ring_id}")
     @ResponseBody
     public List<JudgingBlockDTO> findJudgingBlockByRingId(@PathVariable int ring_id){
-        return JudgingBlockService.findJudgingBlocksByRingId(ring_id);
+        return judgingBlockService.findJudgingBlocksByRingId(ring_id);
     }
 }
