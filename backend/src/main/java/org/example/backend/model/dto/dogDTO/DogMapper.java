@@ -4,6 +4,8 @@ import org.example.backend.model.Dog;
 import org.example.backend.model.Judging;
 import org.example.backend.model.dto.breedDTO.BreedMapper;
 import org.example.backend.model.dto.breederDTO.BreederMapper;
+import org.example.backend.model.dto.dogShowingDTO.DogShowingDTO;
+import org.example.backend.model.dto.dogShowingDTO.DogShowingMapper;
 import org.example.backend.model.dto.fciGroupDTO.DogFCIGroupMapper;
 import org.example.backend.model.dto.judgingDTO.DogJudgingDTO;
 import org.example.backend.model.dto.judgingDTO.DogJudgingMapper;
@@ -19,11 +21,13 @@ public class DogMapper {
     private final DogFCIGroupMapper fciGroupMapper;
     private final BreederMapper breederMapper;
     private final DogJudgingMapper judgingMapper;
+    private final DogShowingMapper dogShowingMapper;
 
-    public DogMapper(DogFCIGroupMapper fciGroupMapper, BreederMapper breederMapper, DogJudgingMapper judgingMapper) {
+    public DogMapper(DogFCIGroupMapper fciGroupMapper, BreederMapper breederMapper, DogJudgingMapper judgingMapper, DogShowingMapper dogShowingMapper) {
         this.fciGroupMapper = fciGroupMapper;
         this.breederMapper = breederMapper;
         this.judgingMapper = judgingMapper;
+        this.dogShowingMapper = dogShowingMapper;
     }
 
     public DogDTO dogToDTO(Dog dog){
@@ -32,9 +36,14 @@ public class DogMapper {
             dogShowingList.addAll(entry.getDogShowings());
         }
         List<DogJudgingDTO> judgingDTOList = new ArrayList<>();
+        List<DogShowingDTO> dogShowingDTOList = new ArrayList<>();
         for(DogShowing dogShowing: dogShowingList){
             judgingDTOList.add(judgingMapper.dogJudgingToDto(dogShowing.getJudging()));
+            if(dogShowing.getJudging() != null){
+                dogShowingDTOList.add(dogShowingMapper.DogShowingToDto(dogShowing));
+            }
         }
+
 
         return new DogDTO(
                 dog.getId(),
@@ -47,7 +56,8 @@ public class DogMapper {
                 dog.getBreed().getName(),
                 fciGroupMapper.dogFCIGroupToDTO(dog.getBreed().getFciGroup()),
                 breederMapper.breederToDTO(dog.getBreeder()),
-                judgingDTOList
+                judgingDTOList,
+                dogShowingDTOList
         );
     }
 }
