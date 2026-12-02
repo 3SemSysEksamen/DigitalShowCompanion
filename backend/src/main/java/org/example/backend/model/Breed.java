@@ -18,7 +18,7 @@ public class Breed {
     private String name;
     @Lob
     @Column(name = "breed_picture")
-    private Byte[] picture;
+    private byte[] picture;
     @ManyToOne
     @JoinColumn(name = "fciGroup", referencedColumnName = "fci_group_id")
     private FCIGroup fciGroup;
@@ -30,7 +30,7 @@ public class Breed {
 
     public Breed() {
     }
-
+    
     public int getId() {
         return id;
     }
@@ -47,11 +47,11 @@ public class Breed {
         this.name = name;
     }
 
-    public Byte[] getPicture() {
+    public byte[] getPicture() {
         return picture;
     }
 
-    public void setPicture(Byte[] picture) {
+    public void setPicture(byte[] picture) {
         this.picture = picture;
     }
 
