@@ -116,5 +116,11 @@ public class Judging {
         this.judgedAt = judgedAt;
     }
 
+    public Set<Award> getAwards() {
+        return awards;
+    }
 
+    public void setAwards(Set<Award> awards) {
+        this.awards = awards;
+    }
 }
