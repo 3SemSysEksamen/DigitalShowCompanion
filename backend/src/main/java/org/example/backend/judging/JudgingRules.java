@@ -1,7 +1,7 @@
-package org.example.backend.service.judging;
+package org.example.backend.judging;
 
 
-import org.example.backend.model.enums.Award;
+import org.example.backend.model.enums.AwardType;
 import org.example.backend.model.enums.Grade;
 
 import java.util.ArrayList;
@@ -25,7 +25,7 @@ public final class JudgingRules {
      * @param excellentCountInClass antal hunde med Excellent (hvalpe: Særdeles lovende)
      *                              i samme race/klasse/køn. Afgør om Very Good må konkurrere.
      */
-    public static List<String> validate(JudgingFacts f, Set<Award> awards, int excellentCountInClass) {
+    public static List<String> validate(JudgingFacts f, Set<AwardType> awardTypes, int excellentCountInClass) {
         List<String> errors = new ArrayList<>();
         Grade grade = f.grade();
 
@@ -64,13 +64,13 @@ public final class JudgingRules {
         }
 
         // 5. Hver præmie kender sine egne betingelser
-        for (Award award : awards) {
-            if (!award.allowedFor(f)) {
-                errors.add(award + " kan ikke gives til denne bedømmelse");
+        for (AwardType awardType : awardTypes) {
+            if (!awardType.allowedFor(f)) {
+                errors.add(awardType + " kan ikke gives til denne bedømmelse");
             }
-            Award other = award.exclusiveWith();
-            if (other != null && awards.contains(other) && award.ordinal() < other.ordinal()) {
-                errors.add(award + " og " + other + " kan ikke gives til samme hund");
+            AwardType other = awardType.exclusiveWith();
+            if (other != null && awardTypes.contains(other) && awardType.ordinal() < other.ordinal()) {
+                errors.add(awardType + " og " + other + " kan ikke gives til samme hund");
             }
         }
 
