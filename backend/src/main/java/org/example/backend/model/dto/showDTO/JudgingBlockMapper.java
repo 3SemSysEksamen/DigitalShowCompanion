@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class JudgingBlockMapper {
-    public JudgingBlockDTO toDTO(JudgingBlock judgingBlock) {
+    public JudgingBlockDTO judgingBlockToDTO(JudgingBlock judgingBlock) {
         return new JudgingBlockDTO(
                 judgingBlock.getSortOrder(),
                 judgingBlock.getDogClass().name(),
