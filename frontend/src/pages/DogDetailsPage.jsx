@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import DogPage from "../features/DogPage.jsx"
 
-export default function dogPage(){
+export default function DogPage(){
     const [foundDog, setDog] = useState([])
     useEffect(() =>{
 
