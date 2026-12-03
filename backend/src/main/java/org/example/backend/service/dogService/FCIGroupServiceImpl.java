@@ -41,6 +41,7 @@ public class FCIGroupServiceImpl implements FCIGroupService {
     }
 
     // henter 1 dto pr gruppe for den gældende dag
+    // TODO: flyt mapping i egen klasse
     public List<GroupViewDTO> getCatalogueForShowDay(int showDayId) {
         List<FCIGroup> groups = fciGroupRepository.findAll();
         // JPA derived query =  judgingblock -> ring -> showday -> id -> showdayid
