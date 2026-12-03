@@ -18,7 +18,7 @@ public class InfoPost {
     private String imageUrl;
     private LocalDateTime publishedAt;
     @ManyToOne
-    @JoinColumn(referencedColumnName = "show_day_id")
+    @JoinColumn(name = "show_day_id")
     private ShowDay showDay;
 
     public int getId() {

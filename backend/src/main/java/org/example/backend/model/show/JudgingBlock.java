@@ -20,7 +20,7 @@ public class JudgingBlock {
     private LocalTime actualStart;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ring", referencedColumnName = "ring_id")
+    @JoinColumn(name = "ring_id")
     private Ring ring;
 
     /* TODO: Er det nødvendigt med OneToMany ovre i Breed-tabellen, hvis man aldrig
@@ -28,7 +28,7 @@ public class JudgingBlock {
     */
 
     @ManyToOne
-    @JoinColumn(name = "breed", referencedColumnName = "breed_id")
+    @JoinColumn(name = "breed_id")
     private Breed breed;
 
     @Enumerated(EnumType.STRING)

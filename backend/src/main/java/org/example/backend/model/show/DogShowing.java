@@ -18,11 +18,11 @@ public class DogShowing {
     private LocalTime actualEntrance;
 
     @ManyToOne
-    @JoinColumn(name = "judging_block", referencedColumnName = "judging_block_id")
+    @JoinColumn(name = "judging_block_id")
     private JudgingBlock judgingBlock;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "entry", referencedColumnName = "entry_id")
+    @JoinColumn(name = "entry_id")
     private Entry entry;
 
     // TODO: Tjek relation til judging
