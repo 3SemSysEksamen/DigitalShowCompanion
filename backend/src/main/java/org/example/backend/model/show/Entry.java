@@ -31,11 +31,11 @@ public class Entry {
     private DogClass dogClass;
 
     @ManyToOne
-    @JoinColumn(name = "show_day", referencedColumnName = "show_day_id")
+    @JoinColumn(name = "show_day_id")
     private ShowDay showDay;
 
     @ManyToOne
-    @JoinColumn(name = "dog", referencedColumnName = "dog_id")
+    @JoinColumn(name = "dog_id")
     private Dog dog;
 
     @OneToMany(mappedBy =  "entry", cascade =  CascadeType.ALL, orphanRemoval = true)

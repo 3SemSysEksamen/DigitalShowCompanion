@@ -26,12 +26,12 @@ public class Dog {
     @Column(name = "dog_picture")
     private byte[] picture;
     @ManyToOne
-    @JoinColumn(name = "breed", referencedColumnName = "breed_id")
+    @JoinColumn(name = "breed_id")
     private Breed breed;
     @OneToMany(mappedBy = "dog")
     private List<DogRegistrationNumber> dogRegistrationNumbers;
     @ManyToOne
-    @JoinColumn(name = "breeder", referencedColumnName = "breeder_id")
+    @JoinColumn(name = "breeder_id")
     private Breeder breeder;
     @OneToMany(mappedBy ="dog")
     List<Entry> entryList;

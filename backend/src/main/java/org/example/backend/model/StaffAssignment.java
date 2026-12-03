@@ -14,7 +14,7 @@ public class StaffAssignment {
     @Column(name = "staff_assignment_id")
     private int id;
     @ManyToOne
-    @JoinColumn(name = "staff", referencedColumnName = "staff_id")
+    @JoinColumn(name = "staff_id")
     private Staff staff;
     @Enumerated(EnumType.STRING)
     @Column(name = "staff_assignment_role")
@@ -23,11 +23,11 @@ public class StaffAssignment {
     private List<Judging> judgings;
 
     @ManyToOne
-    @JoinColumn(name = "show_day", referencedColumnName = "show_day_id")
+    @JoinColumn(name = "show_day_id")
     private ShowDay showDay;
 
     @ManyToOne
-    @JoinColumn(name = "judging_block", referencedColumnName = "judging_block_id")
+    @JoinColumn(name = "judging_block_id")
     private JudgingBlock judgingBlock;
 
     public int getId() {

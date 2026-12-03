@@ -1,6 +1,7 @@
 package org.example.backend.model;
 
 import jakarta.persistence.*;
+import org.example.backend.model.address.Address;
 
 import java.util.List;
 
@@ -13,9 +14,12 @@ public class Breeder {
     private int id;
     @Column(name = "breeder_name")
     private String name;
-    private String adress;
+
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "address_id")
+    private Address address;
     private String phone;
-    private String country;
+    private String link;
 
     @OneToMany(mappedBy = "breeder")
     private List<Dog> dogs;
@@ -39,12 +43,12 @@ public class Breeder {
         this.name = name;
     }
 
-    public String getAdress() {
-        return adress;
+    public Address getAddress() {
+        return address;
     }
 
-    public void setAdress(String adress) {
-        this.adress = adress;
+    public void setAddress(Address address) {
+        this.address = address;
     }
 
     public String getPhone() {
@@ -55,12 +59,12 @@ public class Breeder {
         this.phone = phone;
     }
 
-    public String getCountry() {
-        return country;
+    public String getLink() {
+        return link;
     }
 
-    public void setCountry(String country) {
-        this.country = country;
+    public void setLink(String link) {
+        this.link = link;
     }
 
     public List<Dog> getDogs() {
