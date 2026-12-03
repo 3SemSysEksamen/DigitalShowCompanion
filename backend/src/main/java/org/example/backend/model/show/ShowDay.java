@@ -18,7 +18,7 @@ public class ShowDay {
     private String description;
 
     @ManyToOne
-    @JoinColumn(name = "dog_show", referencedColumnName = "dog_show_id")
+    @JoinColumn(name = "dog_show_id")
     private DogShow dogShow;
 
     @OneToMany(mappedBy = "showDay", cascade = CascadeType.ALL, orphanRemoval = true)

@@ -15,7 +15,7 @@ public class Award {
     private AwardType awardType;
 
     @ManyToOne
-    @JoinColumn(name = "judging", referencedColumnName = "judging_id")
+    @JoinColumn(name = "judging_id")
     private Judging judging;
 
     public int getId() {
