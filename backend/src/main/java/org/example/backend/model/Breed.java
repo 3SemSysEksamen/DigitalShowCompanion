@@ -20,7 +20,7 @@ public class Breed {
     @Column(name = "breed_picture")
     private byte[] picture;
     @ManyToOne
-    @JoinColumn(name = "fciGroup", referencedColumnName = "fci_group_id")
+    @JoinColumn(name = "fci_group_id")
     private FCIGroup fciGroup;
     @OneToMany(mappedBy = "breed")
     private List<Dog> dogs;

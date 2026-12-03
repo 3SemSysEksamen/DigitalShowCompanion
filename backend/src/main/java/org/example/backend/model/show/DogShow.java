@@ -16,12 +16,15 @@ public class DogShow {
     private int id;
 
     private String name;
-    private String venue;
     private LocalDate startDate;
     private LocalDate endDate;
 
     @Enumerated(EnumType.STRING)
     private ShowType showType;
+
+    @ManyToOne
+    @JoinColumn(name = "venue_id")
+    private Venue venue;
 
     @OneToMany(mappedBy = "dogShow", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ShowDay> showDay = new ArrayList<>();
@@ -42,11 +45,11 @@ public class DogShow {
         this.name = name;
     }
 
-    public String getVenue() {
+    public Venue getVenue() {
         return venue;
     }
 
-    public void setVenue(String venue) {
+    public void setVenue(Venue venue) {
         this.venue = venue;
     }
 

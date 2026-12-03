@@ -1,6 +1,7 @@
 package org.example.backend.model;
 
 import jakarta.persistence.*;
+import org.example.backend.model.address.Country;
 import org.example.backend.model.enums.AppUserRole;
 
 import java.util.Set;
@@ -16,7 +17,10 @@ public class AppUser {
     private String passwordHash;
     @Column(name = "app_user_name")
     private String name;
-    private String nationality;
+
+    @ManyToOne
+    @JoinColumn(name = "nationality_country_code")
+    private Country nationality;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "app_user_role")
@@ -66,11 +70,11 @@ public class AppUser {
         this.name = name;
     }
 
-    public String getNationality() {
+    public Country getNationality() {
         return nationality;
     }
 
-    public void setNationality(String nationality) {
+    public void setNationality(Country nationality) {
         this.nationality = nationality;
     }
 

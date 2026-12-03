@@ -3,6 +3,7 @@ package org.example.backend.model;
 import jakarta.persistence.*;
 import org.example.backend.model.enums.Type;
 import org.example.backend.model.show.ShowDay;
+import org.example.backend.model.show.VenueLocation;
 
 @Entity
 public class Facility {
@@ -15,10 +16,13 @@ public class Facility {
     private Type type;
     @Column(name = "facility_name")
     private String name;
-    private String location;
 
     @ManyToOne
-    @JoinColumn(referencedColumnName = "show_day_id")
+    @JoinColumn(name = "venue_location_id")
+    private VenueLocation location;
+
+    @ManyToOne
+    @JoinColumn(name = "show_day_id")
     private ShowDay showDay;
 
     public int getFacilityId() {
@@ -45,11 +49,11 @@ public class Facility {
         this.name = name;
     }
 
-    public String getLocation() {
+    public VenueLocation getLocation() {
         return location;
     }
 
-    public void setLocation(String location) {
+    public void setLocation(VenueLocation location) {
         this.location = location;
     }
 
