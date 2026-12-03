@@ -14,7 +14,7 @@ public class RingMapper {
 
     }
 
-    public RingViewDTO mapRingViewDTO() {
+    public RingOverviewDTO mapRingOverviewDTO() {
 
     }
 }
