@@ -6,7 +6,7 @@ export default function GroupsPage() {
     const [groups, setGroups] = useState([]);
 
     useEffect(() => {
-        // fake for nu. Skal bruge Api fetch senere
+        // TODO: fake for nu. Skal bruge Api fetch senere
         setGroups(groupsMock);
     }, []);
 
