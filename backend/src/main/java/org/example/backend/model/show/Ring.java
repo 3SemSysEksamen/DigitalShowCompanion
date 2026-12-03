@@ -54,6 +54,10 @@ public class Ring {
         this.location = location;
     }
 
+    public List<JudgingBlock> getJudgingBlocks() {
+        return judgingBlocks;
+    }
+
     @Override
     public String toString() {
         return "Ring{" +
@@ -63,4 +67,5 @@ public class Ring {
                 ", location='" + location + '\'' +
                 '}';
     }
+
 }
