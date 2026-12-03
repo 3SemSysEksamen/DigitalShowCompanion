@@ -4,7 +4,7 @@ import org.example.backend.model.Staff;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public record RingViewDTO(
+public record RingOverviewDTO(
         String ringName,
         String ringLocation,
         List<Staff> judgesInRing,
