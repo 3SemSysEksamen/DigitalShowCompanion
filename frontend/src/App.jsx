@@ -4,6 +4,7 @@ import GroupsPage from './pages/GroupsPage';
 import RingPage from './pages/RingPage';
 import DogDetailsPage from './pages/DogDetailsPage';
 import StyleGuide from './pages/StyleGuide';
+import RingListPage from './pages/RingListPage';
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -45,6 +46,9 @@ function App() {
             break;
         case '#/ring':
             PageComponent = <RingPage />;
+            break;
+        case '#/ring-list':
+            PageComponent = <RingListPage />;
             break;
         case '#/dog':
             PageComponent = <DogDetailsPage />;
