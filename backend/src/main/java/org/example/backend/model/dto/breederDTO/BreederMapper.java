@@ -8,9 +8,9 @@ public class BreederMapper {
     public BreederDTO breederToDTO(Breeder breeder){
         return new BreederDTO(
                 breeder.getName(),
-                breeder.getAdress(),
+                breeder.getAddress(),
                 breeder.getPhone(),
-                breeder.getCountry()
+                breeder.getLink()
         );
     }
 }

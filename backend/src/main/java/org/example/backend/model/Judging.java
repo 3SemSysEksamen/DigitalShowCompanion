@@ -18,14 +18,14 @@ public class Judging {
     private int id;
 
     @OneToOne
-    @JoinColumn(name = "dog_showing", referencedColumnName = "dog_showing_id")
+    @JoinColumn(name = "dog_showing_id")
     private DogShowing dogShowing;
 
     @Enumerated(EnumType.STRING)
     private Grade grade;
 
     @ManyToOne
-    @JoinColumn(name = "staff_assignment", referencedColumnName = "staff_assignment_id")
+    @JoinColumn(name = "staff_assignment_id")
     private StaffAssignment judge;
 
     @OneToMany(mappedBy = "judging", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -34,6 +34,7 @@ public class Judging {
     private Integer classPlacement;
     private boolean hasCk;
     private Integer sexPlacement;
+    @Column(length = 2000)
     private String critique;
     private LocalDateTime judgedAt;
 

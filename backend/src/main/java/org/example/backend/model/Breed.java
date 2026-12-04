@@ -16,11 +16,18 @@ public class Breed {
     private int id;
     @Column(name = "breed_name")
     private String name;
+
+    /** FCI-standardnummer, fx "342". "Non-FCI" for racer, DKK anerkender uden FCI-standard. */
+    @Column(name = "fci_number", length = 10)
+    private String fciNumber;
+
+    @Column(name = "english_name")
+    private String englishName;
     @Lob
     @Column(name = "breed_picture")
     private byte[] picture;
     @ManyToOne
-    @JoinColumn(name = "fciGroup", referencedColumnName = "fci_group_id")
+    @JoinColumn(name = "fci_group_id")
     private FCIGroup fciGroup;
     @OneToMany(mappedBy = "breed")
     private List<Dog> dogs;
@@ -45,6 +52,22 @@ public class Breed {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getFciNumber() {
+        return fciNumber;
+    }
+
+    public void setFciNumber(String fciNumber) {
+        this.fciNumber = fciNumber;
+    }
+
+    public String getEnglishName() {
+        return englishName;
+    }
+
+    public void setEnglishName(String englishName) {
+        this.englishName = englishName;
     }
 
     public byte[] getPicture() {

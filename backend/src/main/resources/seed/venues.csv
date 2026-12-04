@@ -1,0 +1,22 @@
+key;name;street;house;postal;city;verified;locations
+mch;MCH Messecenter Herning;Vardevej;1;7400;Herning;1;Hal J|Hal K|Hal L|Hal M
+ballerup;Ballerup Super Arena;Ballerup Idrætsby;4;2750;Ballerup;1;Arenaen|Hal 1|Hal 2
+messec;Messe C;Vestre Ringvej;101;7000;Fredericia;1;Hal A|Hal C|Hal D|Hal E
+brorup;Brørup Hallerne;Byagervej;3;6650;Brørup;1;Hal 1|Hal 2
+gorlev;Gørlevhallen;Kalundborgvej;29;4281;Gørlev;1;Hallen|Udendørs
+herlufmagle;Herlufmagle-Hallen;Ravnstrupvej;1;4160;Herlufmagle;1;Hal 1|Hal 2
+stenlille;Stenlille-Hallen;Idrætsvej;4;4295;Stenlille;1;Hallen
+gelsted;Gelsted Hallen;Gelsted Hallen;0;5591;Gelsted;0;Hallen
+koege;Køge Idrætspark;Køge Idrætspark;0;4600;Køge;0;Hal III|Udendørs
+kalundborg;Kalundborg Hallerne;Kalundborg Hallerne;0;4400;Kalundborg;0;Hallen
+taulov;Elbohallen Taulov;Elbohallen;0;7000;Fredericia;0;Hal 1|Hal 2
+aarslev;Årslevhallen;Årslevhallen;0;5792;Årslev;0;Hallen
+taastrup;Tåstrup Hallerne;Tåstrup Hallerne;0;2630;Taastrup;0;Hal 1|Hal 2
+gjern;Gjern Hallen;Gjern Hallen;0;8883;Gjern;0;Hallen
+nyborg;Nyborg Idrætscenter;Nyborg Idrætscenter;0;5800;Nyborg;0;Hal 1|Hal 2
+norager;Sortebakkehallerne;Sortebakkehallerne;0;9610;Nørager;0;Hal 1|Hal 2
+aunslev;Aunslev Hallen;Aunslev Hallen;0;5800;Nyborg;0;Hallen
+bredsten;Bredsten Hallen;Bredsten Hallen;0;7182;Bredsten;0;Hal 1|Hal 2
+vonge;Vonge-Kollemorten Hallen;Vonge-Kollemorten Hallen;0;7173;Vonge;0;Hallen
+knabstrup;Knabstrup Hallen;Knabstrup Hallen;0;4440;Mørkøv;0;Hallen
+vipperod;Vipperød Hallen;Vipperød Hallen;0;4390;Vipperød;0;Hal 1|Hal 2
