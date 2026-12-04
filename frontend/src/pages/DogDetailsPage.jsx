@@ -6,16 +6,8 @@ export default function DogDetailsPage(dog_id){
     const [foundDog, setDog] = useState([])
 
     useEffect(() =>{
-        setDog(load)
+        setDog(getDogDetails(dog_id))
     }, [])
-
-    async function load(dog_id){
-        try{
-            return await getDogDetails(dog_id)
-        }catch (e) {
-            return e.message
-        }
-    }
 
     return(
         <div className="dog-page">
