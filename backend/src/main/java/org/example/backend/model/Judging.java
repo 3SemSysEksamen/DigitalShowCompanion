@@ -34,6 +34,7 @@ public class Judging {
     private Integer classPlacement;
     private boolean hasCk;
     private Integer sexPlacement;
+    @Column(length = 2000)
     private String critique;
     private LocalDateTime judgedAt;
 
