@@ -1,24 +1,68 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react';
+import Navbar from './components/Navbar';
+import GroupsPage from './pages/GroupsPage';
+import RingPage from './pages/RingPage';
+import DogDetailsPage from './pages/DogDetailsPage';
+import StyleGuide from './pages/StyleGuide';
 
-function App() {
-  const [message, setMessage] = useState('Henter...')
+// ------------------------------------------------------------------
+// DEV: Style Guide / Kitchen Sink
+// Tilgængelig på /styleguide når du kører `npm run dev`.
+// Bliver IKKE med i production-builds.
+// Slet ikke noget her — bare gå til http://localhost:5173/styleguide
+// ------------------------------------------------------------------
+const isStyleGuide =
+    import.meta.env.DEV && window.location.pathname === '/styleguide'
 
-  useEffect(() => {
-      fetch('/api/hello-world')
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`)
-          return res.text()
-        })
-        .then(setMessage)
-        .catch((err) => setMessage(`Fejl: ${err.message}`))
-  }, [])
+// Det oprindelige indhold er flyttet ned i sin egen funktion.
+// Nedenfor er vores prod.
+// zero-dependency hash router
+function useHashRoute() {
+    const [route, setRoute] = useState(window.location.hash || '#/groups');
 
-  return (
-      <main>
-        <h1>Digital Show Companion</h1>
-        <p>{message}</p>
-      </main>
-  )
+    useEffect(() => {
+        const handleHashChange = () => setRoute(window.location.hash || '#/groups');
+        window.addEventListener('hashchange', handleHashChange);
+        return () => window.removeEventListener('hashchange', handleHashChange);
+    }, []);
+
+    return route;
 }
 
-export default App
+function App() {
+    const route = useHashRoute();
+
+    // Styleguide vises KUN i development
+    if (route === '#/styleguide' && import.meta.env.DEV) {
+        return <StyleGuide />;
+    }
+
+    // Router logic
+    let PageComponent;
+    switch (route) {
+        case '#/groups':
+            PageComponent = <GroupsPage />;
+            break;
+        case '#/ring':
+            PageComponent = <RingPage />;
+            break;
+        case '#/dog':
+            PageComponent = <DogDetailsPage />;
+            break;
+        default:
+            // Fallback hvis hash er tom eller ukendt
+            PageComponent = <GroupsPage />;
+            break;
+    }
+
+    return (
+        <>
+            <Navbar />
+            <main className="app-container">
+                {PageComponent}
+            </main>
+        </>
+    );
+}
+
+export default App;

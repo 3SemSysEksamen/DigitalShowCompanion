@@ -9,8 +9,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Table(uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"show_day", "catalogue_number"}),
-        @UniqueConstraint(columnNames = {"show_day", "dog"})
+        @UniqueConstraint(columnNames = {"show_day_id", "catalogue_number"}),
+        @UniqueConstraint(columnNames = {"show_day_id", "dog_id"})
 })
 
 @Entity
@@ -31,11 +31,11 @@ public class Entry {
     private DogClass dogClass;
 
     @ManyToOne
-    @JoinColumn(name = "show_day", referencedColumnName = "show_day_id")
+    @JoinColumn(name = "show_day_id")
     private ShowDay showDay;
 
     @ManyToOne
-    @JoinColumn(name = "dog", referencedColumnName = "dog_id")
+    @JoinColumn(name = "dog_id")
     private Dog dog;
 
     @OneToMany(mappedBy =  "entry", cascade =  CascadeType.ALL, orphanRemoval = true)
