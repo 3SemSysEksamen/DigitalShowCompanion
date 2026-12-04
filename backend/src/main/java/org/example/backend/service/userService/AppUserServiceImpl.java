@@ -29,4 +29,16 @@ public class AppUserServiceImpl implements AppUserService {
         user.getDogsIFollow().add(dog);
         appUserRepository.save(user);
     }
+
+    @Override
+    @Transactional
+    public void unfollowDog(int userId, int dogId) {
+        AppUser user = appUserRepository.findById(userId)
+                .orElseThrow(() -> new AppUserNotFoundException("user not found"));
+
+        Dog dog = dogService.getDogEntityById(dogId);
+
+        user.getDogsIFollow().add(dog);
+        appUserRepository.save(user);
+    }
 }
