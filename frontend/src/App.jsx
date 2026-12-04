@@ -47,7 +47,7 @@ function App() {
             PageComponent = <RingPage />;
             break;
         case '#/dog':
-            PageComponent = <DogDetailsPage />;
+            PageComponent = <DogDetailsPage dog_id={2} />;
             break;
         default:
             // Fallback hvis hash er tom eller ukendt
