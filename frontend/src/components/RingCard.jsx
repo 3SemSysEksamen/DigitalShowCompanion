@@ -4,12 +4,11 @@ import LocationBadge from './LocationBadge';
 export default function RingCard({ ring }) {
     return (
         <article className="ring-card">
-            <LocationBadge label={ring.location.name} />
+            <LocationBadge label={ring.location} />
             <header className="ring-card__header">
                 <p className="ring-card__start">
                     Start kl. {ring.plannedStart}
                 </p>
-
 
                 <h3 className="ring-card__title">
                     {ring.ringName}
@@ -24,13 +23,7 @@ export default function RingCard({ ring }) {
                 ))}
             </ul>
 
-            <Button
-                className="ring-card__btn"
-                onClick={() => {
-                    console.log("Klikket ring ID:", ring.ringId);
-                    window.location.hash = `/ring/${ring.ringId}`;
-                }}
-            >
+            <Button className="ring-card__btn">
                 Gå til ringen
             </Button>
         </article>

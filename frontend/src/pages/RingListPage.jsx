@@ -1,81 +1,43 @@
 
-import { useEffect, useState } from "react";
-import {getRingList} from "../api/RingApi";
+import { useState } from "react";
+import { mockRingList, mockShowDate } from "../mocks/mockRingList";
 import RingCard from "../components/RingCard";
 
 export default function RingListPage() {
-    const [rings, setRings] = useState([]);
-    const [showDate, setShowDate] = useState(null);
     const [selectedLocations, setSelectedLocations] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
 
-    const showDayId = 13;
-
-    useEffect(() => {
-        async function fetchRings() {
-            try {
-                setLoading(true);
-                setError(null);
-
-                const data = await getRingList(showDayId);
-                setRings(data.rings);
-                setShowDate(data.showDate);
-
-            } catch (error) {
-                console.error("Fejl ved hentning af ringe:", error);
-                setError("Kunne ikke hente ringene fra serveren.");
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        fetchRings();
-    }, []);
-
-    if (loading) {
-        return <p>Henter ringoversigt...</p>;
-    }
-
-    if (error) {
-        return <p>{error}</p>;
-    }
-
-    const date = new Date(showDate + "T12:00:00");
-
+    const showDate = new Date(mockShowDate + "T12:00:00");
 
     const formattedDate = new Intl.DateTimeFormat("da-DK", {
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric"
-    }).format(date);
+    }).format(showDate);
 
     const capitalizedDate =
         formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
 
-    // Find alle unikke lokationer
+    // Find all unique locations
     const locations = [...new Set(
-        rings.map((ring) => ring.location.name)
+        mockRingList.map((ring) => ring.location)
     )];
 
-    // Tilføj eller fjern en lokation fra filteret
+    // Add or remove location from filter
     function toggleLocation(location) {
         if (selectedLocations.includes(location)) {
             setSelectedLocations(
-                selectedLocations.filter(
-                    (selected) => selected !== location
-                )
+                selectedLocations.filter((selected) => selected !== location)
             );
         } else {
             setSelectedLocations([...selectedLocations, location]);
         }
     }
 
-    // Filtrer ringene efter valgte lokationer
-    const filteredRings = rings.filter((ring) => {
+    // Filter rings by chosen locations
+    const filteredRings = mockRingList.filter((ring) => {
         return selectedLocations.length === 0 ||
-            selectedLocations.includes(ring.location.name);
+            selectedLocations.includes(ring.location);
     });
 
     return (
@@ -92,7 +54,7 @@ export default function RingListPage() {
                     className="ring-filters__button ring-filters__clear"
                     onClick={() => setSelectedLocations([])}
                 >
-                    Ryd filtre
+                    Ryd filter
                 </button>
 
                 {locations.map((location) => (
@@ -113,10 +75,7 @@ export default function RingListPage() {
 
             <div className="ring-grid">
                 {filteredRings.map((ring) => (
-                    <RingCard
-                        key={ring.ringId}
-                        ring={ring}
-                    />
+                    <RingCard key={ring.ringId} ring={ring} />
                 ))}
             </div>
         </section>
