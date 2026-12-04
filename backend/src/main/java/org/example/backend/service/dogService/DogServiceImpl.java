@@ -53,4 +53,11 @@ public class DogServiceImpl implements DogService{
         return dogMapper.dogToDTO(foundDog);
     }
 
+    @Override
+    public Dog getDogEntityById(int id) {
+        return dogRepository.findById(id)
+                .orElseThrow(() -> new DogNotFoundException("Dog not found."));
+    }
+
+
 }
