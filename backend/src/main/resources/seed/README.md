@@ -36,7 +36,9 @@ Med `seed.today=2026-12-06` har dag 1 resultater, mens dag 2 kun har katalog.
 | `ejer@dkk.test` | hundeejer | Ejer 3 hunde fra den seneste udstilling med katalog |
 | `foelger@dkk.test` | bruger | Følger 4 hunde fra samme udstilling |
 
-Alle hunde har ejere (AppUser). Cirka 20 % af ejerne har email (`@example.com`) og password.
+Alle hunde har ejere (AppUser via `dog_owner`), men **udadtil vises kun opdrætteren** (`Breeder`: navn og fuld adresse),
+som i DKK's online-katalog, der ikke længere viser ejeren. Cirka 30 % af hundene ejes af opdrætteren selv
+(en AppUser med samme navn som opdrætteren; "EO" i det trykte katalog). Cirka 20 % af ejerne har email (`@example.com`) og password.
 
 ## Filer
 
