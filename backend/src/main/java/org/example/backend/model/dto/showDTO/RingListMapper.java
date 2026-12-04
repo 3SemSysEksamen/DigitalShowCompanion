@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
-public class RingMapper {
+public class RingListMapper {
     public RingDTO ringToDTO(Ring ring) {
 
         LocalTime plannedStart = null;

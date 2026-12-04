@@ -11,10 +11,10 @@ import java.util.List;
 @Component
 public class RingViewMapper {
 
-    private final RingMapper ringMapper;
+    private final RingListMapper ringListMapper;
 
-    public RingViewMapper(RingMapper ringMapper) {
-        this.ringMapper = ringMapper;
+    public RingViewMapper(RingListMapper ringListMapper) {
+        this.ringListMapper = ringListMapper;
     }
 
     public RingViewDTO showDayToRingViewDTO(ShowDay showDay) {
@@ -22,7 +22,7 @@ public class RingViewMapper {
         List<RingDTO> ringDTOs = new ArrayList<>();
 
         for (Ring ring : showDay.getRings()) {
-            ringDTOs.add(ringMapper.ringToDTO(ring));
+            ringDTOs.add(ringListMapper.ringToDTO(ring));
         }
 
         return new RingViewDTO(
