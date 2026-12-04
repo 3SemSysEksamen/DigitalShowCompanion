@@ -5,6 +5,6 @@ import java.util.List;
 public record BreedViewDTO(
         int id,
         String name,
-        byte[] picture,
+        String imageUrl,
         List<String> rings
 ) {}

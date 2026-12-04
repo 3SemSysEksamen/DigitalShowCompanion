@@ -21,7 +21,7 @@ public class DogMapper {
     private final BreederMapper breederMapper;
     private final DogJudgingMapper judgingMapper;
     private final DogShowingMapper dogShowingMapper;
-    @Value("${app.images.base-url:")
+    @Value("${app.images.base-url:}")
     private String imageBaseUrl;
 
 
