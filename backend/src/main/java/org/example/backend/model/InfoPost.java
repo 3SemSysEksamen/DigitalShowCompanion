@@ -14,11 +14,12 @@ public class InfoPost {
     @Column(name = "info_post_id")
     private int id;
     private String title;
+    @Column(length = 2000)
     private String body;
     private String imageUrl;
     private LocalDateTime publishedAt;
     @ManyToOne
-    @JoinColumn(referencedColumnName = "show_day_id")
+    @JoinColumn(name = "show_day_id")
     private ShowDay showDay;
 
     public int getId() {

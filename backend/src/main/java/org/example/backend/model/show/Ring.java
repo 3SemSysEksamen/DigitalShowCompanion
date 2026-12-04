@@ -14,10 +14,13 @@ public class Ring {
     private int id;
 
     @ManyToOne
-    @JoinColumn(name = "show_day", referencedColumnName = "show_day_id")
+    @JoinColumn(name = "show_day_id")
     private ShowDay showDay;
     private String ringName;
-    private String location;
+
+    @ManyToOne
+    @JoinColumn(name = "venue_location_id")
+    private VenueLocation location;
 
     @OneToMany(mappedBy = "ring", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<JudgingBlock> judgingBlocks = new ArrayList<>();
@@ -46,12 +49,16 @@ public class Ring {
         this.ringName = ringName;
     }
 
-    public String getLocation() {
+    public VenueLocation getLocation() {
         return location;
     }
 
-    public void setLocation(String location) {
+    public void setLocation(VenueLocation location) {
         this.location = location;
+    }
+
+    public List<JudgingBlock> getJudgingBlocks() {
+        return judgingBlocks;
     }
 
     @Override
@@ -63,4 +70,5 @@ public class Ring {
                 ", location='" + location + '\'' +
                 '}';
     }
+
 }
