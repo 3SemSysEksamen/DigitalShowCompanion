@@ -3,6 +3,7 @@ package org.example.backend.model;
 import jakarta.persistence.*;
 import org.example.backend.model.enums.AppUserRole;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -32,7 +33,7 @@ public class AppUser {
     @JoinTable(name = "dog_follow",
     joinColumns = @JoinColumn(name = "app_user_id"),
     inverseJoinColumns = @JoinColumn(name = "dog_id"))
-    private Set<Dog> dogsIFollow;
+    private Set<Dog> dogsIFollow = new HashSet<>();
 
     public int getId() {
         return id;
