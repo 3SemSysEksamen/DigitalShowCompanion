@@ -1,6 +1,5 @@
 package org.example.backend.model.dto.dogDTO;
 
-import org.example.backend.model.dto.breedDTO.BreedDTO;
 import org.example.backend.model.dto.breederDTO.BreederDTO;
 import org.example.backend.model.dto.dogShowingDTO.DogShowingDTO;
 import org.example.backend.model.dto.fciGroupDTO.DogFCIGroupDTO;
@@ -16,7 +15,7 @@ public record DogDTO(
         LocalDate birthDate,
         String Sex,
         String color,
-        byte[] picture,
+        String imageUrl,
         String breed,
         DogFCIGroupDTO fciGroup,
         BreederDTO breeder,

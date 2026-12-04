@@ -6,6 +6,6 @@ import java.util.List;
 
 public record BreedDTO(
         String name,
-        byte[] picture,
+        String imageUrl,
         List<DogDTO> dogsInBreed
 ) { }
