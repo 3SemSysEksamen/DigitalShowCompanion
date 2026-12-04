@@ -333,7 +333,71 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
    ========================================= */
 .breed-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 15px;
-  padding: 15px 0;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px; /* større gap */
+  padding: 20px 0;
+}
+
+/* =========================================
+   12. BREED CARDS
+   ========================================= */
+.breed-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+}
+
+.breed-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.breed-card__image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 4px;
+  background-color: #e0e0e0; /* Fallback farve hvis foto mangler */
+  margin-bottom: 10px;
+}
+
+.breed-card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.breed-card__desc {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: 15px;
+  flex-grow: 1; /* Ringe er i bunden af kortet */
+  line-height: 1.4;
+}
+
+.breed-card__rings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* =========================================
+   13. RING BADGES
+   ========================================= */
+.ring-badge {
+  display: inline-block;
+  background-color: #333333; /* mørk grå fra wireframe, skal rettes */
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
