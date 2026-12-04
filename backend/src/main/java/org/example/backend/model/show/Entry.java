@@ -9,8 +9,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Table(uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"show_day", "catalogue_number"}),
-        @UniqueConstraint(columnNames = {"show_day", "dog"})
+        @UniqueConstraint(columnNames = {"show_day_id", "catalogue_number"}),
+        @UniqueConstraint(columnNames = {"show_day_id", "dog_id"})
 })
 
 @Entity
