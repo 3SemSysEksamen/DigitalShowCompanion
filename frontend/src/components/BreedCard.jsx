@@ -2,6 +2,11 @@ import RingBadge from './RingBadge';
 
 export default function BreedCard({ breed }) {
     // antaget picture er en base64 string fra backend? spørg iso
+    // hvis vi bruger mimetype:
+    // const imgSrc = breed.picture && breed.pictureMimeType
+      //  ? `data:${breed.pictureMimeType};base64,${breed.picture}`
+        // : null;
+
     const imgSrc = breed.picture
         ? `data:image/jpeg;base64,${breed.picture}`
         : '/placeholder-dog.png'; // placeholder
