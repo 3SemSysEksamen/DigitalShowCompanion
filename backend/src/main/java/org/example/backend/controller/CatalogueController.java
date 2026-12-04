@@ -31,8 +31,6 @@ public class CatalogueController {
     }
 
     /** Katalog for Ring **/
-
-
     @GetMapping("/show-day/{showDayId}/ring-view")
     public RingViewDTO getRingViewByShowDayId(@PathVariable int showDayId) {
 

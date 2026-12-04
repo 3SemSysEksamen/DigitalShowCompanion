@@ -1,6 +1,5 @@
 package org.example.backend.service.showService;
 
-import jakarta.transaction.Transactional;
 import org.example.backend.model.dto.showDTO.RingViewDTO;
 import org.example.backend.model.dto.showDTO.RingViewMapper;
 import org.example.backend.model.show.ShowDay;
@@ -27,35 +26,35 @@ public class RingServiceImpl implements RingService {
     private final StaffAssignmentRepository staffAssignmentRepo;
     private final RingMapper ringMapper;
     private final StaffMapper staffMapper;
-
     private final ShowDayService showDayService;
     private final RingViewMapper ringViewMapper;
 
-    public RingServiceImpl(
-            ShowDayService showDayService,
-            RingViewMapper ringViewMapper) {
-
-        this.showDayService = showDayService;
-        this.ringViewMapper = ringViewMapper;
     public RingServiceImpl(RingRepository ringRepo,
                            DogShowingRepository showingRepo,
                            StaffAssignmentRepository staffAssignmentRepo,
                            RingMapper mapper,
-                           StaffMapper staffMapper) {
+                           StaffMapper staffMapper,
+                           ShowDayService showDayService,
+                           RingViewMapper ringViewMapper) {
         this.ringRepo = ringRepo;
         this.showingRepo = showingRepo;
         this.staffAssignmentRepo = staffAssignmentRepo;
         this.ringMapper = mapper;
         this.staffMapper = staffMapper;
+        this.showDayService = showDayService;
+        this.ringViewMapper = ringViewMapper;
     }
 
     @Override
     @Transactional
-    public RingViewDTO findRingViewByShowDayId(int showDayId) {
+    public RingViewDTO findRingViewByShowDayId(int showDayId){
 
-        ShowDay foundShowDay = showDayService.findShowDayById(showDayId);
+            ShowDay foundShowDay = showDayService.findShowDayById(showDayId);
 
-        return ringViewMapper.showDayToRingViewDTO(foundShowDay);
+            return ringViewMapper.showDayToRingViewDTO(foundShowDay);
+
+    }
+
     @Transactional(readOnly = true)
     public RingOverviewDTO getRingOverview(int ringId) {
         Ring ring = ringRepo.findById(ringId)
