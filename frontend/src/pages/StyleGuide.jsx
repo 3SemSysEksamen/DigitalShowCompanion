@@ -6,7 +6,7 @@ import RingBadge from '../components/RingBadge';
 import Accordion from '../components/Accordion';
 import BreedCard from '../components/BreedCard';
 import DogRow from '../features/ring/DogRow';
-import GroupAccordion from '../features/ring/GroupAccordion';
+import GroupAccordion from '../features/GroupAccordion';
 
 // To this:
 import { mockRingsList } from '../mocks/mockRingsList';
