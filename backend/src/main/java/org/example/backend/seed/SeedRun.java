@@ -79,6 +79,9 @@ class SeedRun {
     final List<DogSeed> usedDogs = new ArrayList<>();
     private final Set<String> usedRegNumbers = new HashSet<>();
     private final Map<String, Breeder> breeders = new HashMap<>();
+    private final Map<Breeder, String> breederCountry = new HashMap<>();
+    /** Opdrættere, der også ejer hunde ("EO" i kataloget), som AppUser. */
+    private final Map<Breeder, AppUser> breederOwners = new HashMap<>();
     private final List<AppUser> owners = new ArrayList<>();
     private final Map<String, List<AppUser>> ownersByBreed = new HashMap<>();
     private final Set<String> usedEmails = new HashSet<>();
@@ -230,7 +233,8 @@ class SeedRun {
         dog.setSex(d.sex);
         dog.setColor(d.color);
         dog.setBreed(d.breed);
-        dog.setBreeder(breederFor(d));
+        Breeder breeder = breederFor(d);
+        dog.setBreeder(breeder);
         em.persist(dog);
 
         DogRegistrationNumber reg = new DogRegistrationNumber();
@@ -242,7 +246,7 @@ class SeedRun {
 
         d.entity = dog;
         usedDogs.add(d);
-        assignOwners(d);
+        assignOwners(d, breeder);
         return dog;
     }
 
@@ -312,16 +316,23 @@ class SeedRun {
             b.setAddress(newAddress(a[0], a[1], a[2], a[3], a[4]));
             b.setPhone(SeedNames.phone(random));
             em.persist(b);
+            breederCountry.put(b, country);
             return b;
         });
     }
 
-    /** 1-3 hunde pr. ejer, gerne samme race. 15 % af hundene har en medejer. */
-    private void assignOwners(DogSeed d) {
+    /**
+     * Ca. 30 % ejes af opdrætteren selv ("EO" i kataloget). Ellers 1-3 hunde pr. ejer, gerne samme race.
+     * 15 % af hundene har en medejer.
+     */
+    private void assignOwners(DogSeed d, Breeder breeder) {
         String breedKey = d.breed.getName();
         List<AppUser> sameBreed = ownersByBreed.computeIfAbsent(breedKey, k -> new ArrayList<>());
         AppUser owner = null;
-        if (!sameBreed.isEmpty() && random.nextDouble() < 0.45) {
+        if (random.nextDouble() < 0.30) {
+            owner = breederOwners.computeIfAbsent(breeder,
+                    b -> newOwner(breederCountry.getOrDefault(b, "DK"), b.getName()));
+        } else if (!sameBreed.isEmpty() && random.nextDouble() < 0.45) {
             AppUser candidate = sameBreed.get(random.nextInt(sameBreed.size()));
             if (candidate.getDogsIOwn().size() < 3) owner = candidate;
         }
@@ -337,9 +348,13 @@ class SeedRun {
     }
 
     private AppUser newOwner(String country) {
+        return newOwner(country, null);
+    }
+
+    private AppUser newOwner(String country, String name) {
         String nationality = countries.containsKey(country) ? country : "DK";
         AppUser u = new AppUser();
-        u.setName(SeedNames.fullName(random, nationality));
+        u.setName(name != null ? name : SeedNames.fullName(random, nationality));
         u.setNationality(countries.get(nationality));
         u.setRole(AppUserRole.hundeejer);
         u.setDogsIOwn(new HashSet<>());
