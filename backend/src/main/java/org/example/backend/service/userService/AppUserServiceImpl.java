@@ -2,10 +2,8 @@ package org.example.backend.service.userService;
 
 import jakarta.transaction.Transactional;
 import org.example.backend.exceptions.AppUserNotFoundException;
-import org.example.backend.exceptions.DogNotFoundException;
 import org.example.backend.model.AppUser;
 import org.example.backend.model.Dog;
-import org.example.backend.repository.dogRepository.DogRepository;
 import org.example.backend.repository.userRepository.AppUserRepository;
 import org.example.backend.service.dogService.DogService;
 import org.springframework.stereotype.Service;

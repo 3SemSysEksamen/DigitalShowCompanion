@@ -56,7 +56,7 @@ public class DogServiceImpl implements DogService{
     @Override
     public Dog getDogEntityById(int id) {
         return dogRepository.findById(id)
-                .orElseThrow(() -> DogNotFoundException("Dog not found."));
+                .orElseThrow(() -> new DogNotFoundException("Dog not found."));
     }
 
 

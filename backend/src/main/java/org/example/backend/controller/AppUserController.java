@@ -1,23 +1,24 @@
 package org.example.backend.controller;
 
 import org.example.backend.repository.userRepository.AppUserRepository;
+import org.example.backend.service.userService.AppUserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping
+@RequestMapping("/api/users")
 @CrossOrigin("*")
 public class AppUserController {
 
-    private final AppUserRepository appUserRepository;
+    private final AppUserService appUserService;
 
-    public AppUserController(AppUserRepository appUserRepository) {
-        this.appUserRepository = appUserRepository;
+    public AppUserController(AppUserService appUserService) {
+        this.appUserService = appUserService;
     }
 
-@PostMapping("/{dogId}/follow")
-    public ResponseEntity<Void> follow(@PathVariable int dogId, @RequestParam int userId) {
-        appUserRepository.follow(userId, dogId);
+    @PostMapping("/{userId}/follows/{dogId}")
+    public ResponseEntity<Void> followDog(@PathVariable int dogId, @RequestParam int userId) {
+        appUserService.followDog(userId, dogId);
         return ResponseEntity.noContent().build();
     }
 
