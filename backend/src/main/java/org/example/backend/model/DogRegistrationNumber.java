@@ -1,6 +1,7 @@
 package org.example.backend.model;
 
 import jakarta.persistence.*;
+import org.example.backend.model.address.Country;
 
 @Entity
 public class DogRegistrationNumber {
@@ -11,10 +12,13 @@ public class DogRegistrationNumber {
     private int id;
     @Column(unique = true)
     private String registrationNumber;
-    private String country;
+
+    @ManyToOne
+    @JoinColumn(name = "country_code")
+    private Country country;
     private boolean isCurrent;
     @ManyToOne
-    @JoinColumn(name = "dog", referencedColumnName = "dog_id")
+    @JoinColumn(name = "dog_id")
     private Dog dog;
 
     public DogRegistrationNumber() {
@@ -36,11 +40,11 @@ public class DogRegistrationNumber {
         this.registrationNumber = registrationNumber;
     }
 
-    public String getCountry() {
+    public Country getCountry() {
         return country;
     }
 
-    public void setCountry(String country) {
+    public void setCountry(Country country) {
         this.country = country;
     }
 
