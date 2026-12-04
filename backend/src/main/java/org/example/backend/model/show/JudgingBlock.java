@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import org.example.backend.model.Breed;
 import org.example.backend.model.enums.DogClass;
 import org.example.backend.model.enums.GradeScale;
+import org.example.backend.model.enums.Sex;
 
 import java.time.LocalTime;
 
@@ -30,6 +31,10 @@ public class JudgingBlock {
     @ManyToOne
     @JoinColumn(name = "breed_id")
     private Breed breed;
+
+    /** En blok er race + køn + klasse, fx "Beagle, hanner, juniorklasse". */
+    @Enumerated(EnumType.STRING)
+    private Sex sex;
 
     @Enumerated(EnumType.STRING)
     private DogClass dogClass;
@@ -86,6 +91,14 @@ public class JudgingBlock {
         this.breed = breed;
     }
 
+    public Sex getSex() {
+        return sex;
+    }
+
+    public void setSex(Sex sex) {
+        this.sex = sex;
+    }
+
     public DogClass getDogClass() {
         return dogClass;
     }
@@ -111,6 +124,7 @@ public class JudgingBlock {
                 ", actualStart=" + actualStart +
                 ", ring=" + ring +
                 ", breed=" + breed +
+                ", sex=" + sex +
                 ", showClass=" + dogClass +
                 ", gradeScale=" + gradeScale +
                 '}';
