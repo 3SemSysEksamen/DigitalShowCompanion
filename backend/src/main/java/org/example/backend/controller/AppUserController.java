@@ -1,6 +1,5 @@
 package org.example.backend.controller;
 
-import org.example.backend.repository.userRepository.AppUserRepository;
 import org.example.backend.service.userService.AppUserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,8 +16,14 @@ public class AppUserController {
     }
 
     @PostMapping("/{userId}/follows/{dogId}")
-    public ResponseEntity<Void> followDog(@PathVariable int dogId, @RequestParam int userId) {
+    public ResponseEntity<Void> followDog(@PathVariable int userId, @PathVariable int dogId) {
         appUserService.followDog(userId, dogId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{userId}/follows/{dogId}")
+    public ResponseEntity<Void> unfollowDog(@PathVariable int userId, @PathVariable int dogId) {
+        appUserService.unfollowDog(userId, dogId);
         return ResponseEntity.noContent().build();
     }
 
