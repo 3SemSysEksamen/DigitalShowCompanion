@@ -1,0 +1,39 @@
+key;name;start_date;end_date;show_type;organisation;venue;breeds;target_dogs;rings_per_day;day_groups
+herning26;Herning - Cacib;2026-11-07;2026-11-08;INTERNATIONAL_CACIB;Dansk Kennel Klub;mch;ALL;400;8;1,4,6,8,9|2,3,5,7,10
+kss-brorup26;Brørup Hallerne;2026-11-21;2026-11-21;NATIONAL_CAC;Klubben For Små Selskabshunde;brorup;Bichon Havanais|Bichon Frisé|Bolognese|Coton de Tulear|Chihuahua, korthåret|Chihuahua, langhåret|Japanese Chin|Pekingeser|Malteser|Lhasa Apso|Shih Tzu|Löwchen|Griffon Belge|Griffon Bruxellois|Petit Brabançon|Pražský Krysarík|Russisk Toy, korthåret|Russisk Toy, langhåret|Tibetansk Spaniel|Chinese Crested;60;2;
+berner-gorlev26;Gørlevhallen;2026-11-21;2026-11-21;NATIONAL_CAC;Dansk Berner Sennen Klub;gorlev;Berner Sennenhund;45;2;
+spaniel-gelsted26;Gelsted, Fyn;2026-11-28;2026-11-28;NATIONAL_CAC;Spaniel Klubben;gelsted;Engelsk Cocker Spaniel|Engelsk Springer Spaniel|Welsh Springer Spaniel|Field Spaniel|Sussex Spaniel|Clumber Spaniel|Amerikansk Cocker Spaniel;55;2;
+retriever-koege26;Køge - Sjælland;2026-11-29;2026-11-29;NATIONAL_CAC;Dansk Retriever Klub;koege;Labrador Retriever|Golden Retriever|Flat Coated Retriever|Nova Scotia Duck Tolling Retriever|Chesapeake Bay Retriever|Curly Coated Retriever;65;3;
+dkk-ballerup26;Ballerup - Cacib;2026-12-05;2026-12-06;INTERNATIONAL_CACIB;Dansk Kennel Klub;ballerup;ALL;500;8;1,4,6,8,9|2,3,5,7,10
+beagle-2027-01-16-0;Kalundborg;2027-01-16;2027-01-16;NATIONAL_CAC;Beagle Klubben;kalundborg;Beagle;40;1;
+bulldog-2027-01-16-1;Stenlille Hallen, Sorø;2027-01-16;2027-01-16;NATIONAL_CAC;Bulldog Klubben;stenlille;Engelsk Bulldog;40;1;
+khkg-2027-01-16-2;Taulov Udstilling 1;2027-01-16;2027-01-16;NATIONAL_CAC;Klubben for Hyrde-, Kvæg- og Gårdhunde uden specialklub;taulov;Australsk Kelpie|Australsk Cattledog|Beauceron|Briard|Picard|Kuvasz|Komondor|Mudi|Pumi|Puli, hvid|Puli, øvrige farver|Lancashire Heeler|Polski Owczarek Nizinny|Chodský Pes|Gos d'Atura Catala|Cane da Pastore Bergamasco|Bouvier des Flandres;40;1;
+khkg-2027-01-16-3;Elbohallen Taulov Udst. 2;2027-01-16;2027-01-16;NATIONAL_CAC;Klubben for Hyrde-, Kvæg- og Gårdhunde uden specialklub;taulov;Australsk Kelpie|Australsk Cattledog|Beauceron|Briard|Picard|Kuvasz|Komondor|Mudi|Pumi|Puli, hvid|Puli, øvrige farver|Lancashire Heeler|Polski Owczarek Nizinny|Chodský Pes|Gos d'Atura Catala|Cane da Pastore Bergamasco|Bouvier des Flandres;40;1;
+broholmer-2027-01-17-4;Årslevhallen;2027-01-17;2027-01-17;NATIONAL_CAC;Broholmerselskabet;aarslev;Broholmer;40;1;
+dvaergschnauzer-2027-01-23-5;Tåstrup Hallerne;2027-01-23;2027-01-23;NATIONAL_CAC;Dværgschnauzerklubben;taastrup;Dværgschnauzer, hvid|Dværgschnauzer, peber/salt|Dværgschnauzer, sort|Dværgschnauzer, sort/sølv;40;1;
+chow-2027-01-23-6;Gjern;2027-01-23;2027-01-23;NATIONAL_CAC;Dansk Chow Chow Klub;gjern;Chow Chow;40;1;
+newf-2027-01-23-7;Vinter Specialty, Nyborg;2027-01-23;2027-01-23;NATIONAL_CAC;Newfoundlandklubben i Danmark;nyborg;Newfoundland|Landseer;40;1;
+gd-2027-01-23-8;Nyborg;2027-01-23;2027-01-23;NATIONAL_CAC;Grand Danois Klubben i Danmark;nyborg;Grand Danois, blå|Grand Danois, gul/tigret|Grand Danois, sort/harlekin;40;1;
+dspk-2027-01-23-9;Herlufmagle-Hallen 1;2027-01-23;2027-01-23;NATIONAL_CAC;Dansk Schnauzer og Pinscher Klub;herlufmagle;Schnauzer, peber/salt|Schnauzer, sort|Riesenschnauzer, peber/salt|Riesenschnauzer,sort|Riesenschnauzer,sort/sølv|Tysk Pinscher|Dværgpinscher|Affenpinscher|Østrigsk Pinscher;40;1;
+dspk-2027-01-23-10;Herlufmagle-Hallen 2;2027-01-23;2027-01-23;NATIONAL_CAC;Dansk Schnauzer og Pinscher Klub;herlufmagle;Schnauzer, peber/salt|Schnauzer, sort|Riesenschnauzer, peber/salt|Riesenschnauzer,sort|Riesenschnauzer,sort/sølv|Tysk Pinscher|Dværgpinscher|Affenpinscher|Østrigsk Pinscher;40;1;
+kss-2027-01-23-11;Nørager;2027-01-23;2027-01-23;NATIONAL_CAC;Klubben For Små Selskabshunde;norager;Bichon Havanais|Bichon Frisé|Bolognese|Coton de Tulear|Chihuahua, korthåret|Chihuahua, langhåret|Japanese Chin|Pekingeser|Malteser|Lhasa Apso|Shih Tzu|Löwchen|Griffon Belge|Griffon Bruxellois|Petit Brabançon|Pražský Krysarík|Russisk Toy, korthåret|Russisk Toy, langhåret|Tibetansk Spaniel|Chinese Crested;40;1;
+berner-2027-01-23-12;Taulov;2027-01-23;2027-01-23;NATIONAL_CAC;Dansk Berner Sennen Klub;taulov;Berner Sennenhund;40;1;
+cav-2027-01-23-13;Aunslev Hallen;2027-01-23;2027-01-23;NATIONAL_CAC;Cavalierklubben i Danmark;aunslev;Cavalier King Charles Spaniel|King Charles Spaniel;40;1;
+collie-2027-01-24-14;Herlufmagle Udstilling 1;2027-01-24;2027-01-24;NATIONAL_CAC;Dansk Collie Klub;herlufmagle;Collie|Collie, korthåret;40;1;
+collie-2027-01-24-15;Herlufmagle Udstilling 2;2027-01-24;2027-01-24;NATIONAL_CAC;Dansk Collie Klub;herlufmagle;Collie|Collie, korthåret;40;1;
+berner-2027-01-24-16;Taulov;2027-01-24;2027-01-24;NATIONAL_CAC;Dansk Berner Sennen Klub;taulov;Berner Sennenhund;40;1;
+kss-2027-01-24-17;Nørager;2027-01-24;2027-01-24;NATIONAL_CAC;Klubben For Små Selskabshunde;norager;Bichon Havanais|Bichon Frisé|Bolognese|Coton de Tulear|Chihuahua, korthåret|Chihuahua, langhåret|Japanese Chin|Pekingeser|Malteser|Lhasa Apso|Shih Tzu|Löwchen|Griffon Belge|Griffon Bruxellois|Petit Brabançon|Pražský Krysarík|Russisk Toy, korthåret|Russisk Toy, langhåret|Tibetansk Spaniel|Chinese Crested;40;1;
+gd-2027-01-24-18;Nyborg;2027-01-24;2027-01-24;NATIONAL_CAC;Grand Danois Klubben i Danmark;nyborg;Grand Danois, blå|Grand Danois, gul/tigret|Grand Danois, sort/harlekin;40;1;
+newf-2027-01-24-19;Nyborg;2027-01-24;2027-01-24;NATIONAL_CAC;Newfoundlandklubben i Danmark;nyborg;Newfoundland|Landseer;40;1;
+dvaergschnauzer-2027-01-24-20;Tåstrup Hallerne;2027-01-24;2027-01-24;NATIONAL_CAC;Dværgschnauzerklubben;taastrup;Dværgschnauzer, hvid|Dværgschnauzer, peber/salt|Dværgschnauzer, sort|Dværgschnauzer, sort/sølv;40;1;
+spaniel-2027-01-24-21;Bredsten / Agria Spaniel Vinder;2027-01-24;2027-01-24;NATIONAL_CAC;Spaniel Klubben;bredsten;Engelsk Cocker Spaniel|Engelsk Springer Spaniel|Welsh Springer Spaniel|Field Spaniel|Sussex Spaniel|Clumber Spaniel|Amerikansk Cocker Spaniel;40;1;
+spaniel-2027-01-24-22;Bredsten, Udstilling 2;2027-01-24;2027-01-24;NATIONAL_CAC;Spaniel Klubben;bredsten;Engelsk Cocker Spaniel|Engelsk Springer Spaniel|Welsh Springer Spaniel|Field Spaniel|Sussex Spaniel|Clumber Spaniel|Amerikansk Cocker Spaniel;40;1;
+papillon-2027-01-30-23;Herlufmagle, Udstilling 1;2027-01-30;2027-01-30;NATIONAL_CAC;Papillon-Phaléne Klubben;herlufmagle;Papillon|Phalène;40;1;
+papillon-2027-01-30-24;Herlufmagle, Udstilling 2;2027-01-30;2027-01-30;NATIONAL_CAC;Papillon-Phaléne Klubben;herlufmagle;Papillon|Phalène;40;1;
+toller-2027-01-31-25;Vonge-Kollemorten Hallen;2027-01-31;2027-01-31;NATIONAL_CAC;Dansk Nova Scotia Duck Tolling Retriever Klub;vonge;Nova Scotia Duck Tolling Retriever;40;1;
+munster-2027-02-06-26;Gelsted Hallen;2027-02-06;2027-02-06;NATIONAL_CAC;Dansk Münsterländer Klub;gelsted;Grosser Münsterländer|Kleiner Münsterländer;40;1;
+munster-2027-02-06-27;Gelsted Hallen 2;2027-02-06;2027-02-06;NATIONAL_CAC;Dansk Münsterländer Klub;gelsted;Grosser Münsterländer|Kleiner Münsterländer;40;1;
+dkk-fredericia27;Fredericia - Cacib;2027-02-13;2027-02-14;INTERNATIONAL_CACIB;Dansk Kennel Klub;messec;ALL;500;8;1,4,6,8,9|2,3,5,7,10
+grav-2027-02-27-28;Knabstrup;2027-02-27;2027-02-27;NATIONAL_CAC;Dansk Gravhundeklub;knabstrup;Korthåret Dværg Gravhund|Korthåret Gravhund|Korthåret Kanin Gravhund|Langhåret Dværg Gravhund|Langhåret Gravhund|Langhåret Kanin Gravhund|Ruhåret Dværg Gravhund|Ruhåret Gravhund|Ruhåret Kanin Gravhund;40;1;
+corgi-2027-02-27-29;Vipperød;2027-02-27;2027-02-27;NATIONAL_CAC;Welsh Corgi Klubben;vipperod;Welsh Corgi Pembroke|Welsh Corgi Cardigan;40;1;
+corgi-2027-02-27-30;Vipperød 2;2027-02-27;2027-02-27;NATIONAL_CAC;Welsh Corgi Klubben;vipperod;Welsh Corgi Pembroke|Welsh Corgi Cardigan;40;1;
