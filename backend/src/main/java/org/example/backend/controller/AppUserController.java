@@ -16,14 +16,14 @@ public class AppUserController {
     }
 
     @PostMapping("/{userId}/follows/{dogId}")
-    public ResponseEntity<Void> followDog(@PathVariable int userId, @RequestParam int dogId) {
+    public ResponseEntity<Void> followDog(@PathVariable int userId, @PathVariable int dogId) {
         appUserService.followDog(userId, dogId);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/{userId}/unfollows/{dogId}")
-    public ResponseEntity<Void> unfollowDog(@PathVariable int userId, @RequestParam int dogId) {
-        appUserService.followDog(userId, dogId);
+    @DeleteMapping("/{userId}/follows/{dogId}")
+    public ResponseEntity<Void> unfollowDog(@PathVariable int userId, @PathVariable int dogId) {
+        appUserService.unfollowDog(userId, dogId);
         return ResponseEntity.noContent().build();
     }
 
