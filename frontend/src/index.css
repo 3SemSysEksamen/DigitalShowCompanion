@@ -31,7 +31,7 @@ body {
    2. LAYOUT & CONTAINERS
    ========================================= */
 .app-container {
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -292,6 +292,7 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 .ring-card {
@@ -301,6 +302,9 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   box-shadow: 0 2px 5px rgba(0,0,0,0.05);
   display: flex;
   flex-direction: column;
+  position: relative;
+  min-height: 280px;
+  box-sizing: border-box;
 }
 
 .ring-card__header {
@@ -308,15 +312,22 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 }
 
 .ring-card__title {
-  font-size: 1.25rem;
-  margin-bottom: 5px;
+  font-size: 2rem;
+  margin-bottom: 0px;
+  font-weight: 600;
+}
+
+.ring-card__start {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
 }
 
 .ring-card__breed-list {
   list-style-type: disc;
   padding-left: 20px;
   margin-bottom: 20px;
-  flex-grow: 1; /* Knappen er altid i bunden */
+  flex-grow: 1;
   color: var(--color-text-muted);
 }
 
@@ -326,6 +337,22 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 
 .ring-card__btn {
   width: 100%;
+  margin-top: auto;
+}
+
+.ring-card__location-badge {
+  display: inline-block;
+  background-color: rgba(128, 128, 128, 0.35);
+  color: #222222;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
 }
 
 /* =========================================
@@ -403,124 +430,56 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 }
 
 /* =========================================
-   14. TABS
+   14. RING LIST PAGE
    ========================================= */
-.tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+
+.ring-list__date {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-top: -10px;
+  margin-bottom: 24px;
 }
 
-.tabs__tab {
+.ring-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.ring-filters__button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
   background-color: white;
   color: var(--color-text-main);
-  border: 1px solid var(--color-border);
-  padding: 8px 16px;
-  border-radius: 4px;
   cursor: pointer;
-  font-family: inherit;
   font-size: 0.9rem;
+  font-weight: bold;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.tabs__tab--active {
+.ring-filters__button:hover {
+  background-color: #f2f2f2;
+}
+
+.ring-filters__button--active {
   background-color: var(--color-primary);
   color: white;
   border-color: var(--color-primary);
 }
 
-.tabs__tab:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.ring-filters__button--active:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
-/* =========================================
-   15. DOG CARDS & GRID
-   ========================================= */
-.dog-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
+.ring-filters__clear {
+  background-color: white;
+  color: var(--color-text-main);
+  border: 1px solid var(--color-border);
 }
 
-.dog-card {
-  position: relative;
-  background-color: var(--color-bg-card);
-  border: 5px solid var(--color-border);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
-
-.dog-card:hover {
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-.dog-card--male { border-color: #3E6DB8; }               /* Blå = han */
-.dog-card--female { border-color: var(--color-primary); } /* Rød = tæve */
-
-.dog-card__image {
-  width: 75%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 6px;
-  background-color: #e0e0e0;
-  margin-bottom: 12px;
-}
-
-.dog-card__image--empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-muted);
-  font-size: 0.8rem;
-}
-
-.dog-card__name {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 2px;
-}
-
-.dog-card__cat-num {
-  font-weight: 700;
-  margin-right: 8px;
-}
-
-.dog-card__detail { line-height: 1.2; }
-
-.dog-card__muted { color: var(--color-text-muted); font-size: 0.85rem; }
-
-.status-badge {
-  margin-top: 16px;
-  padding: 6px 20px;
-  border-radius: 6px;
-  background-color: #b3b3b3;
-  color: white;
-  text-transform: uppercase;
-}
-
-.status-badge--judged { background-color: #96c099; }
-
-.dog-card__certificates {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 16px;
-}
-
-.dog-card__follow {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-}
-
-/* =========================================
-   16. FOLLOW BUTTON
-   ========================================= */
-
-.follow-button {
-  padding: 4px 10px;
-  font-size: 0.8rem;
+.ring-filters__clear:hover {
+  background-color: #f2f2f2;
 }
