@@ -14,6 +14,7 @@ public class InfoPost {
     @Column(name = "info_post_id")
     private int id;
     private String title;
+    @Column(length = 2000)
     private String body;
     private String imageUrl;
     private LocalDateTime publishedAt;

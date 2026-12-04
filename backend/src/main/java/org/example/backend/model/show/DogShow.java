@@ -1,6 +1,7 @@
 package org.example.backend.model.show;
 
 import jakarta.persistence.*;
+import org.example.backend.model.Organisation;
 import org.example.backend.model.enums.ShowType;
 
 import java.time.LocalDate;
@@ -25,6 +26,10 @@ public class DogShow {
     @ManyToOne
     @JoinColumn(name = "venue_id")
     private Venue venue;
+
+    @ManyToOne
+    @JoinColumn(name = "organisation_id")
+    private Organisation organisation;
 
     @OneToMany(mappedBy = "dogShow", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ShowDay> showDay = new ArrayList<>();
@@ -51,6 +56,14 @@ public class DogShow {
 
     public void setVenue(Venue venue) {
         this.venue = venue;
+    }
+
+    public Organisation getOrganisation() {
+        return organisation;
+    }
+
+    public void setOrganisation(Organisation organisation) {
+        this.organisation = organisation;
     }
 
     public LocalDate getStartDate() {
@@ -91,6 +104,7 @@ public class DogShow {
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", venue='" + venue + '\'' +
+                ", organisation='" + organisation + '\'' +
                 ", startDate=" + startDate +
                 ", endDate=" + endDate +
                 ", showType=" + showType +
