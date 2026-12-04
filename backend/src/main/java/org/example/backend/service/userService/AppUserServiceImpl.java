@@ -38,7 +38,7 @@ public class AppUserServiceImpl implements AppUserService {
 
         Dog dog = dogService.getDogEntityById(dogId);
 
-        user.getDogsIFollow().add(dog);
+        user.getDogsIFollow().remove(dog);
         appUserRepository.save(user);
     }
 }
