@@ -1,6 +1,7 @@
 package org.example.backend.model;
 
 import jakarta.persistence.*;
+import org.example.backend.model.address.Country;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +14,10 @@ public class Staff {
     @Column(name = "staff_id")
     private int id;
     private String staffName;
-    private String country;
+
+    @ManyToOne
+    @JoinColumn(name = "country_code")
+    private Country country;
 
     @OneToMany(mappedBy = "staff")
     private List<StaffAssignment> assignments = new ArrayList<>();
@@ -34,11 +38,11 @@ public class Staff {
         this.staffName = staffName;
     }
 
-    public String getCountry() {
+    public Country getCountry() {
         return country;
     }
 
-    public void setCountry(String country) {
+    public void setCountry(Country country) {
         this.country = country;
     }
 

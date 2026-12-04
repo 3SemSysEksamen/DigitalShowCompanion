@@ -1,6 +1,6 @@
 package org.example.backend.model.enums;
 
+/** Roller på en StaffAssignment, jf. ringlisten i udstillingskataloget. */
 public enum StaffRole {
-    //TODO: correct this as needed
-    skriver, dommer
+    dommer, ringpersonale, aspirant, elev
 }
