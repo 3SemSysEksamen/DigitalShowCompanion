@@ -30,7 +30,6 @@ function useHashRoute() {
     return route;
 }
 
-
 function App() {
     const route = useHashRoute();
 
@@ -41,30 +40,21 @@ function App() {
 
     // Router logic
     let PageComponent;
-
-    switch (true) {
-        case route === '#/groups':
+    switch (route) {
+        case '#/groups':
             PageComponent = <GroupsPage />;
             break;
-
-        case route === '#/ring-list':
-            PageComponent = <RingListPage />;
-            break;
-
-        case /^#\/ring\/\d+$/.test(route):
-            const ringId = Number(route.split('/')[2]);
-            PageComponent = <RingPage ringId={ringId} />;
-            break;
-
-        case route === '#/ring':
+        case '#/ring':
             PageComponent = <RingPage />;
             break;
-
-        case route === '#/dog':
+        case '#/ring-list':
+            PageComponent = <RingListPage />;
+            break;
+        case '#/dog':
             PageComponent = <DogDetailsPage />;
             break;
-
         default:
+            // Fallback hvis hash er tom eller ukendt
             PageComponent = <GroupsPage />;
             break;
     }
