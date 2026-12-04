@@ -1,5 +1,9 @@
-import { useEffect, useState } from 'react'
-import StyleGuide from './pages/StyleGuide'
+import { useEffect, useState } from 'react';
+import Navbar from './components/Navbar';
+import GroupsPage from './pages/GroupsPage';
+import RingPage from './pages/RingPage';
+import DogDetailsPage from './pages/DogDetailsPage';
+import StyleGuide from './pages/StyleGuide';
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -10,37 +14,55 @@ import StyleGuide from './pages/StyleGuide'
 const isStyleGuide =
     import.meta.env.DEV && window.location.pathname === '/styleguide'
 
-function App() {
-    // Early return: hvis vi er på /styleguide, vis KUN styleguiden.
-    if (isStyleGuide) {
-        return <StyleGuide />
-    }
-
-    // ... ellers: det oprindelige indhold, urørt
-    return <HelloWorldCheck />
-}
-
 // Det oprindelige indhold er flyttet ned i sin egen funktion.
 // Nedenfor er vores prod.
-function HelloWorldCheck() {
-    const [message, setMessage] = useState('Henter...')
+// zero-dependency hash router
+function useHashRoute() {
+    const [route, setRoute] = useState(window.location.hash || '#/groups');
 
     useEffect(() => {
-        fetch('/api/hello-world')
-            .then((res) => {
-                if (!res.ok) throw new Error(`HTTP ${res.status}`)
-                return res.text()
-            })
-            .then(setMessage)
-            .catch((err) => setMessage(`Fejl: ${err.message}`))
-    }, [])
+        const handleHashChange = () => setRoute(window.location.hash || '#/groups');
+        window.addEventListener('hashchange', handleHashChange);
+        return () => window.removeEventListener('hashchange', handleHashChange);
+    }, []);
 
-    return (
-        <main>
-            <h1>Digital Show Companion</h1>
-            <p>{message}</p>
-        </main>
-    )
+    return route;
 }
 
-export default App
+function App() {
+    const route = useHashRoute();
+
+    // Styleguide vises KUN i development
+    if (route === '#/styleguide' && import.meta.env.DEV) {
+        return <StyleGuide />;
+    }
+
+    // Router logic
+    let PageComponent;
+    switch (route) {
+        case '#/groups':
+            PageComponent = <GroupsPage />;
+            break;
+        case '#/ring':
+            PageComponent = <RingPage />;
+            break;
+        case '#/dog':
+            PageComponent = <DogDetailsPage />;
+            break;
+        default:
+            // Fallback hvis hash er tom eller ukendt
+            PageComponent = <GroupsPage />;
+            break;
+    }
+
+    return (
+        <>
+            <Navbar />
+            <main className="app-container">
+                {PageComponent}
+            </main>
+        </>
+    );
+}
+
+export default App;
