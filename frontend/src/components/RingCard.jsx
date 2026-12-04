@@ -23,13 +23,7 @@ export default function RingCard({ ring }) {
                 ))}
             </ul>
 
-            <Button
-                className="ring-card__btn"
-                onClick={() => {
-                    console.log("Klikket ring ID:", ring.ringId);
-                    window.location.hash = `/ring/${ring.ringId}`;
-                }}
-            >
+            <Button className="ring-card__btn">
                 Gå til ringen
             </Button>
         </article>
