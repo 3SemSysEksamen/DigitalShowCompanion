@@ -4,26 +4,37 @@ import jakarta.transaction.Transactional;
 import org.example.backend.exceptions.AppUserNotFoundException;
 import org.example.backend.model.AppUser;
 import org.example.backend.model.Dog;
+import org.example.backend.model.dto.followDTO.FollowedDogDTO;
+import org.example.backend.model.dto.followDTO.FollowedDogMapper;
 import org.example.backend.repository.userRepository.AppUserRepository;
 import org.example.backend.service.dogService.DogService;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class AppUserServiceImpl implements AppUserService {
     private final AppUserRepository appUserRepository;
     private final DogService dogService;
+    private final FollowedDogMapper followedDogMapper;
 
-    public AppUserServiceImpl(AppUserRepository appUserRepository, DogService dogService) {
+    public AppUserServiceImpl(AppUserRepository appUserRepository, DogService dogService, FollowedDogMapper followedDogMapper) {
         this.appUserRepository = appUserRepository;
         this.dogService = dogService;
+        this.followedDogMapper = followedDogMapper;
+    }
+
+    private AppUser getAppUserEntityById(int userId) {
+        return appUserRepository.findById(userId)
+                .orElseThrow(() -> new AppUserNotFoundException("User not found."));
     }
 
     @Override
     @Transactional
     public void followDog(int userId, int dogId) {
-        AppUser user = appUserRepository.findById(userId)
-                .orElseThrow(() -> new AppUserNotFoundException("user not found"));
-
+        AppUser user = getAppUserEntityById(userId);
         Dog dog = dogService.getDogEntityById(dogId);
 
         user.getDogsIFollow().add(dog);
@@ -40,5 +51,19 @@ public class AppUserServiceImpl implements AppUserService {
 
         user.getDogsIFollow().remove(dog);
         appUserRepository.save(user);
+    }
+
+    @Override
+    @Transactional
+    public List<FollowedDogDTO> getFollowedDogs(int userId) {
+        AppUser user = getAppUserEntityById(userId);
+        LocalDate today = LocalDate.now();
+
+       List<FollowedDogDTO> result = new ArrayList<>();
+       for (Dog dog : user.getDogsIFollow()) {
+           result.add(followedDogMapper.toDTO(dog, today));
+       }
+
+        return result;
     }
 }
