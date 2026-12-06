@@ -18,9 +18,10 @@ import java.io.IOException;
 public class FileController {
     String lastFoundImageType;
 
-    @GetMapping("/breed/{filename}")
-    public ResponseEntity<byte[]> getBreedImage(@PathVariable("filename") String fileName) throws FileNotFoundException{
-        byte[] image = readFile("breeds/" + fileName);
+    @GetMapping("/{type}/{filename}")
+    public ResponseEntity<byte[]> getBreedImage(@PathVariable String type,
+                                                @PathVariable("filename") String fileName) throws FileNotFoundException{
+        byte[] image = readFile(type + "/" + fileName);
         if(lastFoundImageType.equals(".png")){
             return ResponseEntity.ok().contentType(MediaType.IMAGE_PNG).body(image);
         }
@@ -29,16 +30,7 @@ public class FileController {
         }
     }
 
-    @GetMapping("/dog/{filename}")
-    public ResponseEntity<byte[]> getDogImage(@PathVariable("filename") String fileName) throws FileNotFoundException{
-        byte[] image = readFile("dogs/" + fileName);
-        if(lastFoundImageType.equals(".png")){
-            return ResponseEntity.ok().contentType(MediaType.IMAGE_PNG).body(image);
-        }
-        else{
-            return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG).body(image);
-        }
-    }
+
 
 
         private byte[] readFile(String fileName) throws ImageNotFoundException {
