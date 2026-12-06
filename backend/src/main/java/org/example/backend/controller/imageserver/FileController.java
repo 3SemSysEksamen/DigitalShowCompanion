@@ -30,10 +30,7 @@ public class FileController {
         }
     }
 
-
-
-
-        private byte[] readFile(String fileName) throws ImageNotFoundException {
+    private byte[] readFile(String fileName) throws ImageNotFoundException {
         final String filePathRoot = "src/main/java/org/example/backend/controller/imageserver/images/";
         byte[] bytes;
         try{
