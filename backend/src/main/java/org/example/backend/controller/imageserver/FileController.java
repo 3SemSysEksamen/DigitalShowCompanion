@@ -18,9 +18,9 @@ import java.io.IOException;
 public class FileController {
     String lastFoundImageType;
 
-    @GetMapping("/{filename}")
-    public ResponseEntity<byte[]> getImage(@PathVariable("filename") String fileName) throws FileNotFoundException{
-        byte[] image = readFile(fileName);
+    @GetMapping("/breed/{filename}")
+    public ResponseEntity<byte[]> getBreedImage(@PathVariable("filename") String fileName) throws FileNotFoundException{
+        byte[] image = readFile("breeds/" + fileName);
         if(lastFoundImageType.equals(".png")){
             return ResponseEntity.ok().contentType(MediaType.IMAGE_PNG).body(image);
         }
@@ -29,7 +29,19 @@ public class FileController {
         }
     }
 
-    private byte[] readFile(String fileName) throws ImageNotFoundException {
+    @GetMapping("/dog/{filename}")
+    public ResponseEntity<byte[]> getDogImage(@PathVariable("filename") String fileName) throws FileNotFoundException{
+        byte[] image = readFile("dogs/" + fileName);
+        if(lastFoundImageType.equals(".png")){
+            return ResponseEntity.ok().contentType(MediaType.IMAGE_PNG).body(image);
+        }
+        else{
+            return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG).body(image);
+        }
+    }
+
+
+        private byte[] readFile(String fileName) throws ImageNotFoundException {
         final String filePathRoot = "src/main/java/org/example/backend/controller/imageserver/images/";
         byte[] bytes;
         try{
