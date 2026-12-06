@@ -11,8 +11,8 @@ import java.util.List;
 public record FollowedDogDTO (
         int id,
         String name,
-        String nickName,
-        String Sex,
+        String nickname,
+        String sex,
         String imageUrl,
         String breed,
         FollowedDogEntryDTO entry
