@@ -9,6 +9,7 @@ import org.example.backend.model.dto.judgingDTO.JudgingDTO;
 import org.example.backend.model.dto.judgingDTO.JudgingMapper;
 import org.example.backend.model.show.DogShowing;
 import org.example.backend.model.show.Entry;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -20,6 +21,10 @@ public class DogMapper {
     private final BreederMapper breederMapper;
     private final JudgingMapper judgingMapper;
     private final DogShowingMapper dogShowingMapper;
+    @Value("${app.images.base-url:}")
+    private String imageBaseUrl;
+
+
 
     public DogMapper(DogFCIGroupMapper fciGroupMapper, BreederMapper breederMapper, JudgingMapper judgingMapper, DogShowingMapper dogShowingMapper) {
         this.fciGroupMapper = fciGroupMapper;
@@ -50,7 +55,9 @@ public class DogMapper {
                 dog.getBirthDate(),
                 dog.getSex().toString(),
                 dog.getColor(),
-                dog.getPicture(),
+                (dog.getImagePath() != null
+                ? imageBaseUrl + dog.getImagePath()
+                : null),
                 dog.getBreed().getName(),
                 fciGroupMapper.dogFCIGroupToDTO(dog.getBreed().getFciGroup()),
                 breederMapper.breederToDTO(dog.getBreeder()),
