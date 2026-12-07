@@ -1,9 +1,8 @@
 package org.example.backend.controller;
 
 import org.example.backend.model.dto.fciGroupDTO.GroupViewDTO;
-import org.example.backend.model.dto.showDTO.RingViewDTO;
+import org.example.backend.model.dto.ringDTO.RingListDTO;
 import org.example.backend.service.dogService.FCIGroupService;
-import org.example.backend.service.dogService.FCIGroupServiceImpl;
 import org.example.backend.service.showService.RingService;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,9 +31,9 @@ public class CatalogueController {
 
     /** Katalog for Ring **/
     @GetMapping("/show-day/{showDayId}/ring-view")
-    public RingViewDTO getRingViewByShowDayId(@PathVariable int showDayId) {
+    public RingListDTO getRingViewByShowDayId(@PathVariable int showDayId) {
 
-        return ringService.findRingViewByShowDayId(showDayId);
+        return ringService.getRingList(showDayId);
     }
 
 }

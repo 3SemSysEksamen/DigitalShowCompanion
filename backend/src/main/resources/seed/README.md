@@ -51,6 +51,9 @@ som i DKK's online-katalog, der ikke længere viser ejeren. Cirka 30 % af hunden
 | `shows.csv` | Herning (7.-8.11) og fire klubudstillinger fra november, den fiktive "Ballerup - Cacib" (5.-6.12) samt officielle udstillinger januar-februar 2027 fra Hundeweb. |
 | `venues.csv` | Haller. `verified=1` er slået op. `verified=0` har pladsholder-vej (hallens navn) og husnummer `0`, men rigtigt postnummer. |
 | `organisations.csv` | DKK og de specialklubber, der optræder i `shows.csv`. |
+| `dog_image_pool.csv` | Ekstra dog.ceo-billeder pr. mappe til genererede hunde (hvalpe m.m.). |
+
+**Billeder:** `image_path` i `breeds.csv` og `dogs.csv` er en sti relativt til `app.images.base-url` (fx `husky/n02110185_1469.jpg`), valgt fra dog.ceo med `scripts/gen_dog_images.py` (seed 42). Racer uden et dog.ceo-match har tom `image_path` (NULL). Farve- og pelsvarianter deler racens billeder, og racer med få billeder genbruger dem. Billederne stammer fra Stanford Dogs/ImageNet og må kun bruges til undervisning.
 
 Alle personer (ejere, opdrættere, ringpersonale, aspiranter og elever) er opdigtede, og det samme gælder deres adresser og telefonnumre.
 Genererede hvalpe og supplerende hunde får kennelnavn fra en rigtig hund af samme race og et fiktivt reg.nr.

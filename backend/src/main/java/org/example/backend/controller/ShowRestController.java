@@ -1,16 +1,13 @@
 package org.example.backend.controller;
 
-import org.example.backend.model.dto.dogDTO.DogDTO;
-import org.example.backend.model.dto.showDTO.JudgingBlockDTO;
-import org.example.backend.model.show.JudgingBlock;
+import org.example.backend.model.dto.judgingDTO.JudgingBlockDTO;
 import org.example.backend.service.showService.JudgingBlockService;
-import org.example.backend.service.showService.JudgingBlockServiceImpl;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/show")
+@RequestMapping("/api/show")
 @CrossOrigin
 public class ShowRestController {
     private final JudgingBlockService judgingBlockService;
