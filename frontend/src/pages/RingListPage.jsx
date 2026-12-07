@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { getRingView } from "../api/RingApi";
+import {getRingList} from "../api/RingApi";
 import RingCard from "../components/RingCard";
 
 export default function RingListPage() {
@@ -18,7 +18,7 @@ export default function RingListPage() {
                 setLoading(true);
                 setError(null);
 
-                const data = await getRingView(showDayId);
+                const data = await getRingList(showDayId);
                 setRings(data.rings);
                 setShowDate(data.showDate);
 
