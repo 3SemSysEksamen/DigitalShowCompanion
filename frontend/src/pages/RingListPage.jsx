@@ -43,6 +43,7 @@ export default function RingListPage() {
 
     const date = new Date(showDate + "T12:00:00");
 
+
     const formattedDate = new Intl.DateTimeFormat("da-DK", {
         weekday: "long",
         day: "numeric",
