@@ -40,21 +40,30 @@ function App() {
 
     // Router logic
     let PageComponent;
-    switch (route) {
-        case '#/groups':
+
+    switch (true) {
+        case route === '#/groups':
             PageComponent = <GroupsPage />;
             break;
-        case '#/ring':
-            PageComponent = <RingPage />;
-            break;
-        case '#/ring-list':
+
+        case route === '#/ring-list':
             PageComponent = <RingListPage />;
             break;
-        case '#/dog':
-            PageComponent = <DogDetailsPage dog_id={2} />;
+
+        case /^#\/ring\/\d+$/.test(route):
+            const ringId = Number(route.split('/')[2]);
+            PageComponent = <RingPage ringId={ringId} />;
             break;
+
+        case route === '#/ring':
+            PageComponent = <RingPage />;
+            break;
+
+        case route === '#/dog':
+            PageComponent = <DogDetailsPage />;
+            break;
+
         default:
-            // Fallback hvis hash er tom eller ukendt
             PageComponent = <GroupsPage />;
             break;
     }
