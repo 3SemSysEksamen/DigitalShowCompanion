@@ -10,6 +10,7 @@ export default function Navbar() {
                     <li><a href="#/groups" className="navbar__link">Grupper</a></li>
                     <li><a href="#/ring" className="navbar__link">Ringe</a></li>
                     <li><a href="#/styleguide" className="navbar__link">Style Guide</a></li>
+                    <li><a href="#/follows" className="navbar__link">Fulgte hunde</a></li>
                 </ul>
             </nav>
 
