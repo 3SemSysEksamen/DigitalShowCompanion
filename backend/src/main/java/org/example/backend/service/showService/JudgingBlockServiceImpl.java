@@ -1,7 +1,7 @@
 package org.example.backend.service.showService;
 
-import org.example.backend.model.dto.showDTO.JudgingBlockDTO;
-import org.example.backend.model.dto.showDTO.JudgingBlockMapper;
+import org.example.backend.model.dto.judgingDTO.JudgingBlockDTO;
+import org.example.backend.model.dto.judgingDTO.JudgingBlockMapper;
 import org.example.backend.model.show.JudgingBlock;
 import org.example.backend.repository.showRepository.JudgingBlockRepository;
 import org.springframework.stereotype.Service;

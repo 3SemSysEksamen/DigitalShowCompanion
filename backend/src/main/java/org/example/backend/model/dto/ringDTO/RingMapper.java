@@ -3,12 +3,11 @@ package org.example.backend.model.dto.ringDTO;
 import org.example.backend.model.Breed;
 import org.example.backend.model.Dog;
 import org.example.backend.model.Judging;
+import org.example.backend.model.dto.judgingDTO.JudgingMapper;
 import org.example.backend.model.dto.staff.JudgeDTO;
 import org.example.backend.model.enums.DogClass;
 import org.example.backend.model.enums.Sex;
-import org.example.backend.model.show.DogShowing;
-import org.example.backend.model.show.Entry;
-import org.example.backend.model.show.Ring;
+import org.example.backend.model.show.*;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalTime;
@@ -18,100 +17,89 @@ import java.util.stream.Collectors;
 @Component
 public class RingMapper {
 
-    /** Ud fra en Showing, henter vi et Entry, hvorfra vi henter en Dog, og udleder dets Judging
-     * Derefter mapper vi dette på vores DTO -> disse fremgår i accordion view. **/
-    public DogEntryDTO mapDogEntryDTO(DogShowing showing) {
-        Entry entry = showing.getEntry();
-        Dog dog = entry.getDog();
-        Judging judging = showing.getJudging();
+    private static final Comparator<RingDogDTO> BY_CATALOGUE_NUMBER =
+            Comparator.comparing(RingDogDTO::catalogueNumber, Comparator.nullsLast(Comparator.naturalOrder()));
 
-        List<String> awards = judging == null ? List.of()
-                : judging.getAwards().stream()
-                .map(a -> a.getAwardType().name())
-                .toList();
+    private final JudgingMapper judgingMapper;
 
-        return new DogEntryDTO(
-                dog.getId(),
-                dog.getName(),
-                entry.getCatalogueNumber(),
-                judging != null && judging.getGrade() != null ? judging.getGrade().name() : null,
-                awards,
-                judging != null ? judging.getClassPlacement() : null,
-                judging != null && judging.isHasCk(),
-                judging != null ? judging.getSexPlacement() : null,
-                judging != null ? judging.getCritique() : null,
-                judging != null ? judging.getJudgedAt() : null,
-                showing.getPlannedEntrance(),
-                showing.getActualEntrance()
-        );
+    public RingMapper(JudgingMapper judgingMapper) {
+        this.judgingMapper = judgingMapper;
     }
 
-    /** Vi gemmer den første tilgængelige tid fra vores fremvisninger i klasserne..
-     * Klasserne bliver sorteret efter katalognr. **/
-    public ClassViewDTO mapClassViewDTO(DogClass dogClass, Sex sex, List<DogShowing> showings) {
-        LocalTime plannedStart = showings.get(0).getJudgingBlock().getPlannedStart();
-        List<DogEntryDTO> dogs = showings.stream()
-                .map(this::mapDogEntryDTO)
-                .sorted(Comparator.comparing(
-                        d -> d.catalogueNumber() == null ? Integer.MAX_VALUE : d.catalogueNumber()))
-                .toList();
-        return new ClassViewDTO(dogClass.name(), plannedStart, sex, dogs);
+    // ---------- List (en show dag, mange ringe) ----------
+
+    public RingListDTO toList(ShowDay showDay) {
+        List<RingListItemDTO> rings = showDay.getRings().stream().map(this::toListItem).toList();
+        return new RingListDTO(showDay.getId(), showDay.getShowDate(), rings);
     }
 
-    /** Grupperet efter køn + race.
-     * LinkedHashMap beholder rækkefølgen disse er indsat i db -> skal undersøges.**/
-    public BreedListViewDTO mapBreedListViewDTO(Breed breed, List<DogShowing> showings) {
-        Map<Sex, List<DogShowing>> bySex = showings.stream()
-                .collect(Collectors.groupingBy(
-                        s -> s.getEntry().getDog().getSex(),
-                        LinkedHashMap::new, Collectors.toList()));
-
-        List<ClassViewDTO> classes = new ArrayList<>();
-        for (var sexEntry : bySex.entrySet()) {
-            Map<DogClass, List<DogShowing>> byClass = sexEntry.getValue().stream()
-                    .collect(Collectors.groupingBy(
-                            s -> s.getJudgingBlock().getDogClass(),
-                            () -> new TreeMap<>(), // lambda expression til at bruge enums egen rækkefølge -> rækkefølge de bedømmes i
-                            Collectors.toList()));
-            for (var classEntry : byClass.entrySet()) {
-                classes.add(mapClassViewDTO(
-                        classEntry.getKey(), sexEntry.getKey(), classEntry.getValue()));
-            }
-        }
-        return new BreedListViewDTO(breed.getName(), classes);
+    public RingListItemDTO toListItem(Ring ring) {
+        List<JudgingBlock> blocks = ring.getJudgingBlocks();
+        return new RingListItemDTO(
+                ring.getId(), ring.getRingName(), ring.getLocation(),
+                earliestStart(blocks), distinctBreedNames(blocks));
     }
 
-    /** Til sidst samles de.
-     * Dommer gemmes som sin egen DTO -> til genanvendelighed.
-     * Vi mapper de racer som er i ringen -> først finder vi showings for den dag.
-     * Disse populater vores BreedListDTO,
-     * Denne populater ClassViewDTO,
-     * som populater DogEntryDTO...
-     * Til sidst streamer vi til den første starttid. Denne gemmes i RingOverviewDTO.**/
-    public RingOverviewDTO mapRingOverviewDTO(
-            Ring ring, List<DogShowing> showings, List<JudgeDTO> judges) {
+    // ---------- Details (en ring) ----------
 
-        Map<Breed, List<DogShowing>> byBreed = showings.stream()
-                .collect(Collectors.groupingBy(
-                        s -> s.getJudgingBlock().getBreed(),
-                        LinkedHashMap::new, Collectors.toList()));
+    public RingDetailsDTO toDetails(Ring ring, List<DogShowing> showings, List<JudgeDTO> judges) {
+        Map<Integer, List<DogShowing>> showingsByBlockId = groupByBlockId(showings);
 
-        List<BreedListViewDTO> breeds = byBreed.entrySet().stream()
-                .map(e -> mapBreedListViewDTO(e.getKey(), e.getValue()))
+        List<RingBreedDTO> breeds = blocksInJudgingOrder(ring).stream()
+                .collect(Collectors.groupingBy(JudgingBlock::getBreed, LinkedHashMap::new, Collectors.toList()))
+                .entrySet().stream()
+                .map(e -> toBreed(e.getKey(), e.getValue(), showingsByBlockId))
                 .toList();
 
-        LocalTime ringStart = showings.stream()
-                .map(s -> s.getJudgingBlock().getPlannedStart())
-                .filter(Objects::nonNull)
-                .min(Comparator.naturalOrder())
-                .orElse(null);
-
-        return new RingOverviewDTO(
+        return new RingDetailsDTO(
+                ring.getId(),
                 ring.getRingName(),
                 ring.getLocation(),
                 judges,
-                ringStart,
-                breeds
-        );
+                earliestStart(ring.getJudgingBlocks()),
+                breeds);
+    }
+
+    private RingBreedDTO toBreed(Breed breed, List<JudgingBlock> blocks,
+                                 Map<Integer, List<DogShowing>> showingsByBlockId) {
+        List<RingClassDTO> classes = blocks.stream()
+                .map(b -> toClass(b, showingsByBlockId.getOrDefault(b.getId(), List.of())))
+                .toList();
+        return new RingBreedDTO(breed.getName(), classes);
+    }
+
+    private RingClassDTO toClass(JudgingBlock block, List<DogShowing> showings) {
+        List<RingDogDTO> dogs = showings.stream().map(this::toDog).sorted(BY_CATALOGUE_NUMBER).toList();
+        return new RingClassDTO(block.getDogClass().name(), block.getSex(), block.getPlannedStart(), dogs);
+    }
+
+    private RingDogDTO toDog(DogShowing showing) {
+        Entry entry = showing.getEntry();
+        Dog dog = entry.getDog();
+        return new RingDogDTO(
+                dog.getId(), dog.getName(), entry.getCatalogueNumber(),
+                showing.getPlannedEntrance(), showing.getActualEntrance(),
+                judgingMapper.toDTO(showing.getJudging()));
+    }
+
+    // ---------- Hjælpemetoder ----------
+
+    private List<JudgingBlock> blocksInJudgingOrder(Ring ring) {
+        return ring.getJudgingBlocks().stream()
+                .sorted(Comparator.comparingInt(JudgingBlock::getSortOrder))
+                .toList();
+    }
+
+    private Map<Integer, List<DogShowing>> groupByBlockId(List<DogShowing> showings) {
+        return showings.stream().collect(Collectors.groupingBy(s -> s.getJudgingBlock().getId()));
+    }
+
+    private LocalTime earliestStart(List<JudgingBlock> blocks) {
+        return blocks.stream().map(JudgingBlock::getPlannedStart)
+                .filter(Objects::nonNull).min(Comparator.naturalOrder()).orElse(null);
+    }
+
+    private List<String> distinctBreedNames(List<JudgingBlock> blocks) {
+        return blocks.stream().map(b -> b.getBreed().getName()).distinct().toList();
     }
 }

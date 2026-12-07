@@ -1,9 +1,10 @@
 import React from 'react';
 import Accordion from '../components/Accordion';
-import { mockRingOverview } from '../mocks/mockRingOverview';
+import {mockRingOverview, mockRingOverviews} from '../mocks/mockRingOverview';
 
-export default function RingPage() {
-    const data = mockRingOverview;
+export default function RingPage({ ringId }) {
+
+    const data = mockRingOverviews[ringId];
 
     return (
         <div className="app-container">
