@@ -36,6 +36,7 @@ public class RingViewMapper {
             return Integer.compare(numberA, numberB);
         });
 
+
         return new RingViewDTO(
                 showDay.getId(),
                 showDay.getShowDate(),

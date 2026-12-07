@@ -10,6 +10,7 @@ export default function RingCard({ ring }) {
                     Start kl. {ring.plannedStart}
                 </p>
 
+
                 <h3 className="ring-card__title">
                     {ring.ringName}
                 </h3>
