@@ -22,9 +22,9 @@ public class Dog {
     @Enumerated(EnumType.STRING)
     private Sex sex;
     private String color;
-    @Lob
+
     @Column(name = "dog_picture")
-    private byte[] picture;
+    private String imagePath;
     @ManyToOne
     @JoinColumn(name = "breed_id")
     private Breed breed;
@@ -87,12 +87,12 @@ public class Dog {
         this.color = color;
     }
 
-    public byte[] getPicture() {
-        return picture;
+    public String getImagePath() {
+        return imagePath;
     }
 
-    public void setPicture(byte[] picture) {
-        this.picture = picture;
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 
     public Breed getBreed() {

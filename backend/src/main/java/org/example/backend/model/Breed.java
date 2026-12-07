@@ -23,9 +23,9 @@ public class Breed {
 
     @Column(name = "english_name")
     private String englishName;
-    @Lob
-    @Column(name = "breed_picture")
-    private byte[] picture;
+
+    @Column(name = "breed_image_path")
+    private String imagePath;
     @ManyToOne
     @JoinColumn(name = "fci_group_id")
     private FCIGroup fciGroup;
@@ -70,12 +70,12 @@ public class Breed {
         this.englishName = englishName;
     }
 
-    public byte[] getPicture() {
-        return picture;
+    public String getImagePath() {
+        return imagePath;
     }
 
-    public void setPicture(byte[] picture) {
-        this.picture = picture;
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 
     public FCIGroup getFciGroup() {
