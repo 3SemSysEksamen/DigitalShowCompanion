@@ -1,11 +1,11 @@
-package org.example.backend.model.dto.showDTO;
+package org.example.backend.model.dto.ringDTO;
 
 import org.example.backend.model.show.VenueLocation;
 
 import java.time.LocalTime;
 import java.util.List;
 
-public record RingDTO(
+public record RingListItemDTO(
         int ringId,
         String ringName,
         VenueLocation location,
