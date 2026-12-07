@@ -30,6 +30,7 @@ function useHashRoute() {
     return route;
 }
 
+
 function App() {
     const route = useHashRoute();
 
