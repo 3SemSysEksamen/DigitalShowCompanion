@@ -4,6 +4,7 @@ import GroupsPage from './pages/GroupsPage';
 import RingPage from './pages/RingPage';
 import DogDetailsPage from './pages/DogDetailsPage';
 import StyleGuide from './pages/StyleGuide';
+import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
