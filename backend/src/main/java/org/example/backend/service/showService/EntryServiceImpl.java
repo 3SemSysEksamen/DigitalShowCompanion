@@ -1,6 +1,6 @@
 package org.example.backend.service.showService;
 
-import org.example.backend.model.dto.ringDTO.ClassViewDTO;
+
 import org.example.backend.model.show.Entry;
 import org.example.backend.model.show.ShowDay;
 import org.example.backend.repository.EntryRepository;
