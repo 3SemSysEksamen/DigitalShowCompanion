@@ -18,12 +18,23 @@ public class RingViewMapper {
     }
 
     public RingViewDTO showDayToRingViewDTO(ShowDay showDay) {
-
         List<RingDTO> ringDTOs = new ArrayList<>();
 
         for (Ring ring : showDay.getRings()) {
             ringDTOs.add(ringListMapper.ringToDTO(ring));
         }
+
+        ringDTOs.sort((a, b) -> {
+            int numberA = Integer.parseInt(
+                    a.ringName().replaceAll("\\D+", "")
+            );
+
+            int numberB = Integer.parseInt(
+                    b.ringName().replaceAll("\\D+", "")
+            );
+
+            return Integer.compare(numberA, numberB);
+        });
 
         return new RingViewDTO(
                 showDay.getId(),
