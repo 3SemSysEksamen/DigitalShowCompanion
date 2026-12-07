@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/show")
+@RequestMapping("/api/show")
 @CrossOrigin
 public class ShowRestController {
     private final JudgingBlockService judgingBlockService;

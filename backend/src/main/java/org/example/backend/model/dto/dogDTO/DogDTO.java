@@ -15,7 +15,7 @@ public record DogDTO(
         LocalDate birthDate,
         String Sex,
         String color,
-        byte[] picture,
+        String imageUrl,
         String breed,
         DogFCIGroupDTO fciGroup,
         BreederDTO breeder,

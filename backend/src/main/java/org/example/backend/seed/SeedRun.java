@@ -23,7 +23,9 @@ import org.slf4j.LoggerFactory;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -86,6 +88,8 @@ class SeedRun {
     private final Map<String, List<AppUser>> ownersByBreed = new HashMap<>();
     private final Set<String> usedEmails = new HashSet<>();
     private int syntheticRegCounter = 30000;
+    /** Billeder til genererede hunde pr. dog.ceo-mappe (fra dog_image_pool.csv). Hentes første gang, de skal bruges. */
+    private Map<String, Deque<String>> imagePool;
 
     int judgingCount;
     int ruleViolations;
@@ -136,6 +140,7 @@ class SeedRun {
             b.setEnglishName(row.get("name_en"));
             b.setFciNumber(row.get("fci_number"));
             b.setFciGroup(groups.get(Integer.parseInt(row.get("fci_group"))));
+            b.setImagePath(blankToNull(row.get("image_path")));
             em.persist(b);
             breeds.put(b.getName(), b);
         }
@@ -216,6 +221,7 @@ class SeedRun {
             d.champion = "1".equals(row.get("champion"));
             d.working = "1".equals(row.get("working"));
             d.regCountry = countries.containsKey(row.get("reg_country")) ? row.get("reg_country") : "DK";
+            d.imagePath = blankToNull(row.get("image_path"));
             candidates.add(d);
             usedRegNumbers.add(d.regNo);
         }
@@ -233,6 +239,7 @@ class SeedRun {
         dog.setSex(d.sex);
         dog.setColor(d.color);
         dog.setBreed(d.breed);
+        dog.setImagePath(d.imagePath);
         Breeder breeder = breederFor(d);
         dog.setBreeder(breeder);
         em.persist(dog);
@@ -275,7 +282,29 @@ class SeedRun {
         d.sex = sex;
         d.color = null;
         d.regNo = nextRegNo(d.regCountry, birthDate);
+        d.imagePath = nextPoolImage(breed);
         return d;
+    }
+
+    /**
+     * Næste billede til en genereret hund af racen. Puljen findes via mappen i racens eget billede
+     * ("husky/xyz.jpg" -> "husky"). Billedet lægges bagerst igen, så puljen genbruges, når den er brugt op.
+     * Racer uden billede giver null.
+     */
+    private String nextPoolImage(Breed breed) {
+        if (breed.getImagePath() == null) return null;
+        if (imagePool == null) {
+            imagePool = new HashMap<>();
+            for (Map<String, String> row : SeedCsv.read("dog_image_pool.csv")) {
+                imagePool.computeIfAbsent(row.get("folder"), k -> new ArrayDeque<>()).add(row.get("image_path"));
+            }
+        }
+        String folder = breed.getImagePath().substring(0, breed.getImagePath().indexOf('/'));
+        Deque<String> pool = imagePool.get(folder);
+        if (pool == null || pool.isEmpty()) return breed.getImagePath();
+        String img = pool.pollFirst();
+        pool.addLast(img);
+        return img;
     }
 
     private String nextRegNo(String country, LocalDate birthDate) {
@@ -473,6 +502,7 @@ class SeedRun {
         boolean champion;
         boolean working;
         String regCountry;
+        String imagePath;
         Dog entity;
     }
 }
