@@ -1,4 +1,4 @@
-package org.example.backend.model.dto.showDTO;
+package org.example.backend.model.dto.judgingDTO;
 
 import org.example.backend.model.show.JudgingBlock;
 import org.springframework.stereotype.Component;
