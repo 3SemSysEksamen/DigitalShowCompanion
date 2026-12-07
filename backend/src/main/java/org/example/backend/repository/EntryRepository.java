@@ -7,6 +7,8 @@ import java.util.List;
 
 public interface EntryRepository extends JpaRepository<Entry, Integer> {
 
-    List<Entry> findByDog_IdAndShowDay_Id(int dogId, int shoDayId);
+    List<Entry> findByDog_IdAndShowDay_Id(int dogId, int showDayId);
+    List<Entry> findByShowDay_Id(int showDayId);
+
 
 }
