@@ -4,7 +4,7 @@ import GroupsPage from './pages/GroupsPage';
 import RingPage from './pages/RingPage';
 import DogDetailsPage from './pages/DogDetailsPage';
 import StyleGuide from './pages/StyleGuide';
-import RingListPage from './pages/RingListPage';
+import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -40,30 +40,21 @@ function App() {
 
     // Router logic
     let PageComponent;
-
-    switch (true) {
-        case route === '#/groups':
+    switch (route) {
+        case '#/groups':
             PageComponent = <GroupsPage />;
             break;
-
-        case route === '#/ring-list':
-            PageComponent = <RingListPage />;
-            break;
-
-        case /^#\/ring\/\d+$/.test(route):
-            const ringId = Number(route.split('/')[2]);
-            PageComponent = <RingPage ringId={ringId} />;
-            break;
-
-        case route === '#/ring':
+        case '#/ring':
             PageComponent = <RingPage />;
             break;
-
-        case route === '#/dog':
+        case '#/dog':
             PageComponent = <DogDetailsPage />;
             break;
-
+        case '#/follows':
+            PageComponent = <FollowedDogPage />;
+            break;
         default:
+            // Fallback hvis hash er tom eller ukendt
             PageComponent = <GroupsPage />;
             break;
     }
