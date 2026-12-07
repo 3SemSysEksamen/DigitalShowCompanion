@@ -1,12 +1,12 @@
-package org.example.backend.model.dto.showDTO;
+package org.example.backend.model.dto.ringDTO;
 
 import java.time.LocalDate;
 import java.util.List;
 
-public record RingViewDTO(
+public record RingListDTO(
         int showDayId,
         LocalDate showDate,
-        List<RingDTO> rings
+        List<RingListItemDTO> rings
 
 
 )

@@ -1,15 +1,15 @@
 package org.example.backend.model.dto.ringDTO;
-import org.example.backend.model.Staff;
 import org.example.backend.model.dto.staff.JudgeDTO;
 import org.example.backend.model.show.VenueLocation;
 
 import java.time.LocalTime;
 import java.util.List;
 
-public record RingOverviewDTO(
+public record RingDetailsDTO(
+        int id,
         String ringName,
         VenueLocation ringLocation,
         List<JudgeDTO> judgesInRing,
         LocalTime plannedStart,
-        List<BreedListViewDTO> breedsInRing
+        List<RingBreedDTO> breedsInRing
 ) {}
