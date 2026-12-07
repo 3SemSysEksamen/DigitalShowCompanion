@@ -3,6 +3,7 @@ package org.example.backend.model.dto.ringDTO;
 import org.example.backend.model.Breed;
 import org.example.backend.model.Dog;
 import org.example.backend.model.Judging;
+import org.example.backend.model.dto.adressDTO.AddressMapper;
 import org.example.backend.model.dto.judgingDTO.JudgingMapper;
 import org.example.backend.model.dto.staff.JudgeDTO;
 import org.example.backend.model.enums.DogClass;
@@ -21,9 +22,11 @@ public class RingMapper {
             Comparator.comparing(RingDogDTO::catalogueNumber, Comparator.nullsLast(Comparator.naturalOrder()));
 
     private final JudgingMapper judgingMapper;
+    private final AddressMapper addressMapper;
 
-    public RingMapper(JudgingMapper judgingMapper) {
+    public RingMapper(JudgingMapper judgingMapper, AddressMapper addressMapper) {
         this.judgingMapper = judgingMapper;
+        this.addressMapper = addressMapper;
     }
 
     // ---------- List (en show dag, mange ringe) ----------
@@ -56,7 +59,7 @@ public class RingMapper {
     public RingListItemDTO toListItem(Ring ring) {
         List<JudgingBlock> blocks = ring.getJudgingBlocks();
         return new RingListItemDTO(
-                ring.getId(), ring.getRingName(), ring.getLocation(),
+                ring.getId(), ring.getRingName(), addressMapper.ringLocationToDTO(ring),
                 earliestStart(blocks), distinctBreedNames(blocks));
     }
 
@@ -74,7 +77,7 @@ public class RingMapper {
         return new RingDetailsDTO(
                 ring.getId(),
                 ring.getRingName(),
-                ring.getLocation(),
+                addressMapper.ringLocationToDTO(ring),
                 judges,
                 earliestStart(ring.getJudgingBlocks()),
                 breeds);
