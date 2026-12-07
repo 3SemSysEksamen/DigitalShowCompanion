@@ -4,7 +4,7 @@ import LocationBadge from './LocationBadge';
 export default function RingCard({ ring }) {
     return (
         <article className="ring-card">
-            <LocationBadge label={ring.location} />
+            <LocationBadge label={ring.location.name} />
             <header className="ring-card__header">
                 <p className="ring-card__start">
                     Start kl. {ring.plannedStart}
