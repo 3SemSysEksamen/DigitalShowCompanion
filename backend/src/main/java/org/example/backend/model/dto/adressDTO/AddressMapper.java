@@ -1,6 +1,7 @@
 package org.example.backend.model.dto.adressDTO;
 
 import org.example.backend.model.address.Address;
+import org.example.backend.model.show.Ring;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -22,6 +23,17 @@ public class AddressMapper {
                 a.getPostalCode().getCountry().getCountryCode(),
                 a.getPostalCode().getCountry().getName()
 
+        );
+    }
+
+    public RingLocationDTO ringLocationToDTO(Ring ring) {
+
+        return new RingLocationDTO(
+                ring.getLocation().getId(),
+                ring.getLocation().getName(),
+                ring.getLocation().getVenue().getId(),
+                ring.getLocation().getVenue().getName(),
+                addressToDTO(ring.getLocation().getVenue().getAddress())
         );
     }
 }
