@@ -29,8 +29,28 @@ public class RingMapper {
     // ---------- List (en show dag, mange ringe) ----------
 
     public RingListDTO toList(ShowDay showDay) {
-        List<RingListItemDTO> rings = showDay.getRings().stream().map(this::toListItem).toList();
-        return new RingListDTO(showDay.getId(), showDay.getShowDate(), rings);
+        List<RingListItemDTO> rings = new ArrayList<>();
+
+        for (Ring ring : showDay.getRings()) {
+            rings.add(toListItem(ring));
+        }
+
+        rings.sort((a, b) -> {
+            int numberA = Integer.parseInt(
+                    a.ringName().replaceAll("\\D+", "")
+            );
+            int numberB = Integer.parseInt(
+                    b.ringName().replaceAll("\\D+", "")
+            );
+
+            return Integer.compare(numberA, numberB);
+        });
+
+        return new RingListDTO(
+                showDay.getId(),
+                showDay.getShowDate(),
+                rings
+        );
     }
 
     public RingListItemDTO toListItem(Ring ring) {

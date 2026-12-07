@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { getRingView } from "../api/RingApi";
+import {getRingList} from "../api/RingApi";
 import RingCard from "../components/RingCard";
 
 export default function RingListPage() {
@@ -18,7 +18,7 @@ export default function RingListPage() {
                 setLoading(true);
                 setError(null);
 
-                const data = await getRingView(showDayId);
+                const data = await getRingList(showDayId);
                 setRings(data.rings);
                 setShowDate(data.showDate);
 
@@ -42,6 +42,7 @@ export default function RingListPage() {
     }
 
     const date = new Date(showDate + "T12:00:00");
+
 
     const formattedDate = new Intl.DateTimeFormat("da-DK", {
         weekday: "long",
