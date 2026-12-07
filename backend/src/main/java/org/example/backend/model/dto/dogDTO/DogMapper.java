@@ -1,14 +1,12 @@
 package org.example.backend.model.dto.dogDTO;
 
 import org.example.backend.model.Dog;
-import org.example.backend.model.Judging;
-import org.example.backend.model.dto.breedDTO.BreedMapper;
 import org.example.backend.model.dto.breederDTO.BreederMapper;
 import org.example.backend.model.dto.dogShowingDTO.DogShowingDTO;
 import org.example.backend.model.dto.dogShowingDTO.DogShowingMapper;
 import org.example.backend.model.dto.fciGroupDTO.DogFCIGroupMapper;
-import org.example.backend.model.dto.judgingDTO.DogJudgingDTO;
-import org.example.backend.model.dto.judgingDTO.DogJudgingMapper;
+import org.example.backend.model.dto.judgingDTO.JudgingDTO;
+import org.example.backend.model.dto.judgingDTO.JudgingMapper;
 import org.example.backend.model.show.DogShowing;
 import org.example.backend.model.show.Entry;
 import org.springframework.stereotype.Component;
@@ -20,10 +18,10 @@ import java.util.List;
 public class DogMapper {
     private final DogFCIGroupMapper fciGroupMapper;
     private final BreederMapper breederMapper;
-    private final DogJudgingMapper judgingMapper;
+    private final JudgingMapper judgingMapper;
     private final DogShowingMapper dogShowingMapper;
 
-    public DogMapper(DogFCIGroupMapper fciGroupMapper, BreederMapper breederMapper, DogJudgingMapper judgingMapper, DogShowingMapper dogShowingMapper) {
+    public DogMapper(DogFCIGroupMapper fciGroupMapper, BreederMapper breederMapper, JudgingMapper judgingMapper, DogShowingMapper dogShowingMapper) {
         this.fciGroupMapper = fciGroupMapper;
         this.breederMapper = breederMapper;
         this.judgingMapper = judgingMapper;
@@ -35,7 +33,7 @@ public class DogMapper {
         for(Entry entry: dog.getEntryList()){
             dogShowingList.addAll(entry.getDogShowings());
         }
-        List<DogJudgingDTO> judgingDTOList = new ArrayList<>();
+        List<JudgingDTO> judgingDTOList = new ArrayList<>();
         List<DogShowingDTO> dogShowingDTOList = new ArrayList<>();
         for(DogShowing dogShowing: dogShowingList){
             judgingDTOList.add(judgingMapper.dogJudgingToDto(dogShowing.getJudging()));

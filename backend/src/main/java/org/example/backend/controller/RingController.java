@@ -1,6 +1,6 @@
 package org.example.backend.controller;
 
-import org.example.backend.model.dto.ringDTO.RingOverviewDTO;
+import org.example.backend.model.dto.ringDTO.RingDetailsDTO;
 import org.example.backend.service.showService.RingService;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +17,7 @@ public class RingController {
 
 
     @GetMapping("/{ringId}/overview")
-    public RingOverviewDTO getRingOverview(@PathVariable int ringId) {
-        return ringService.getRingOverview(ringId);
+    public RingDetailsDTO getRingOverview(@PathVariable int ringId) {
+        return ringService.getRingDetails(ringId);
     }
 }

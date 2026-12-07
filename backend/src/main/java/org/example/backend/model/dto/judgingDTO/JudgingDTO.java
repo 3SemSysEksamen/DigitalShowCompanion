@@ -3,7 +3,7 @@ package org.example.backend.model.dto.judgingDTO;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public record DogJudgingDTO(
+public record JudgingDTO(
         String grade,
         List<String> awards,
         Integer classPlacement,
@@ -11,4 +11,9 @@ public record DogJudgingDTO(
         Integer sexPlacement,
         String critique,
         LocalDateTime judgedAt
-) {}
+)
+{
+    public static JudgingDTO notJudged() {
+        return new JudgingDTO(null, List.of(), null, false, null, null, null);
+    }
+}

@@ -1,6 +1,6 @@
 package org.example.backend.service.showService;
 
-import org.example.backend.model.dto.showDTO.JudgingBlockDTO;
+import org.example.backend.model.dto.judgingDTO.JudgingBlockDTO;
 import org.example.backend.model.show.JudgingBlock;
 
 import java.util.List;
