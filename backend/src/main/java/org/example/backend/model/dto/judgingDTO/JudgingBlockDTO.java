@@ -1,7 +1,5 @@
-package org.example.backend.model.dto.showDTO;
+package org.example.backend.model.dto.judgingDTO;
 
-import org.example.backend.model.enums.DogClass;
-import org.example.backend.model.enums.GradeScale;
 import java.time.LocalTime;
 
 
