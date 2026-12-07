@@ -9,7 +9,7 @@ import DogRow from '../features/ring/DogRow';
 import GroupAccordion from '../features/GroupAccordion';
 
 // To this:
-import { mockRingsList } from '../mocks/mockRingsList';
+import { mockRingList } from '../mocks/mockRingList.js';
 import { groupsMock } from '../mocks/groupsMock';
 import { mockRingOverview } from '../mocks/mockRingOverview';
 
@@ -60,7 +60,7 @@ export default function StyleGuide() {
                 <section style={{ marginTop: 48 }}>
                     <h2>4. Ring Cards</h2>
                     <div className="ring-grid">
-                        {mockRingsList.slice(0, 3).map(ring => (
+                        {mockRingList.slice(0, 3).map(ring => (
                             <RingCard
                                 key={ring.ringId}
                                 ring={{
