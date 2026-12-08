@@ -5,6 +5,7 @@ import RingPage from './pages/RingPage';
 import DogDetailsPage from './pages/DogDetailsPage';
 import StyleGuide from './pages/StyleGuide';
 import RingListPage from './pages/RingListPage';
+import BreedEntryPage from "./pages/BreedEntryPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -63,6 +64,13 @@ function App() {
         case route === '#/dog':
             PageComponent = <DogDetailsPage />;
             break;
+
+        // fx #/showday/7/breed/420
+        case /^#\/showday\/\d+\/breed\/\d+$/.test(route): {
+            const [, , showDayId, , breedId] = route.split('/');
+            PageComponent = <BreedEntryPage showDayId={Number(showDayId)} breedId={Number(breedId)} />;
+            break;
+        }
 
         default:
             PageComponent = <GroupsPage />;
