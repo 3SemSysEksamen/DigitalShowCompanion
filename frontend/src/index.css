@@ -483,3 +483,42 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 .ring-filters__clear:hover {
   background-color: #f2f2f2;
 }
+
+/* =========================================
+   6. BREED PAGE
+   ========================================= */
+.breed-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.breed-header__image {
+  width: 320px;
+  max-width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.breed-header__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breed-header__info h1 {
+  margin: 0;
+}
+
+.breed-header__link {
+  color: inherit;
+  font-weight: 600;
+}
+
+.dog-row__status {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
