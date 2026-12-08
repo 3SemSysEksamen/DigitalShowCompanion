@@ -713,6 +713,49 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* =========================================
+   SHOW DETAILS PAGE
+   ========================================= */
+.show-details { display: flex; flex-direction: column; gap: 24px; }
+
+.show-details__back { font-size: 0.9rem; }
+
+.show-details__hero,
+.show-details__section {
+  background-color: var(--color-bg-card);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.show-details__kicker {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.show-details__day + .show-details__day {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.show-details__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.show-details__post + .show-details__post { margin-top: 16px; }
+
+.show-details__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+}
+
+.show-details__facts dt { font-weight: 600; }
+
 /* =========================================
    6. BREED PAGE
    ========================================= */
