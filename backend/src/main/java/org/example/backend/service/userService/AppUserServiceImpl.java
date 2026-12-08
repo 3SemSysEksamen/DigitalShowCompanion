@@ -53,6 +53,7 @@ public class AppUserServiceImpl implements AppUserService {
         appUserRepository.save(user);
     }
 
+
     @Override
     @Transactional
     public List<FollowedDogDTO> getFollowedDogs(int userId) {
