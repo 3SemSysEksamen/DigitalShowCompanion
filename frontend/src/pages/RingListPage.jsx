@@ -3,14 +3,15 @@ import { useEffect, useState } from "react";
 import {getRingList} from "../api/RingApi";
 import RingCard from "../components/RingCard";
 
-export default function RingListPage() {
+export default function RingListPage({ showDayId }) {
     const [rings, setRings] = useState([]);
     const [showDate, setShowDate] = useState(null);
     const [selectedLocations, setSelectedLocations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const showDayId = 7;
+
+
 
     useEffect(() => {
         async function fetchRings() {
@@ -31,7 +32,7 @@ export default function RingListPage() {
         }
 
         fetchRings();
-    }, []);
+    }, [showDayId]);
 
     if (loading) {
         return <p>Henter ringoversigt...</p>;

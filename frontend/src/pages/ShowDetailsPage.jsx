@@ -56,9 +56,8 @@ export default function ShowDetailsPage({ showId }) {
                         <h3>{formatLongDate(day.date)}</h3>
                         {day.description && <p className="text-muted">{day.description}</p>}
                         <div className="show-details__buttons">
-                            <a href={`#/show-day/${day.id}/groups`} className="btn">Grupper</a>
-                            <a href={`#/show-day/${day.id}/breeds`} className="btn">Racer</a>
-                            <a href={`#/show-day/${day.id}/rings`} className="btn">Ringe</a>
+                            <a href={`#/showday/${day.id}/groups`} className="btn">Grupper og racer</a>
+                            <a href={`#/showday/${day.id}/rings`} className="btn">Ringe</a>
                         </div>
                     </div>
                 ))}
