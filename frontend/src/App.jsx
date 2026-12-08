@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import GroupsPage from './pages/GroupsPage';
-import RingPage from './pages/RingPage';
+import RingDetailsPage from './pages/RingDetailsPage.jsx';
 import DogDetailsPage from './pages/DogDetailsPage';
 import StyleGuide from './pages/StyleGuide';
 import RingListPage from './pages/RingListPage';
@@ -16,11 +16,8 @@ import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
 // Bliver IKKE med i production-builds.
 // Slet ikke noget her — bare gå til http://localhost:5173/styleguide
 // ------------------------------------------------------------------
-const isStyleGuide =
-    import.meta.env.DEV && window.location.pathname === '/styleguide'
+// (DEAD CODE, fjernet — se note nedenfor)
 
-// Det oprindelige indhold er flyttet ned i sin egen funktion.
-// Nedenfor er vores prod.
 // zero-dependency hash router
 function useHashRoute() {
     const [route, setRoute] = useState(window.location.hash || '#/shows');
@@ -60,13 +57,20 @@ function App() {
 
         case /^#\/ring\/\d+$/.test(route):
             const ringId = Number(route.split('/')[2]);
-            PageComponent = <RingPage ringId={ringId} />;
+            PageComponent = <RingDetailsPage ringId={ringId} />;
             break;
 
-        case route === '#/ring':
-            PageComponent = <RingPage />;
+        // NYT: #/dog/:id — samme mønster som ring-ruten ovenfor.
+        // ÅBENT SPØRGSMÅL: Skal den gamle `#/dog` (uden id) stadig virke?
+        // Hvis ikke, slet de to linjer i den efterfølgende case.
+        case /^#\/dog\/\d+$/.test(route):
+            const dogId = Number(route.split('/')[2]);
+            PageComponent = <DogDetailsPage dogId={dogId} />;
             break;
 
+        // Beholdes så #/dog ikke falder til GroupsPage.
+        // ÅBENT SPØRGSMÅL: Skal vi redirecte til #/groups i stedet, nu hvor
+        // den ikke længere har et id at slå op på?
         case route === '#/dog':
             PageComponent = <DogDetailsPage dog_id={2}/>;
             break;
