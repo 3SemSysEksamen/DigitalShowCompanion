@@ -2,14 +2,11 @@ package org.example.backend.service.showService;
 
 
 import org.example.backend.exceptions.ShowNotFoundException;
-import org.example.backend.model.InfoPost;
-import org.example.backend.model.dto.ShowDTO.DogShowMapper;
-import org.example.backend.model.dto.ShowDTO.DogShowDTO;
-import org.example.backend.model.dto.ShowDTO.ShowDetailsDTO;
+import org.example.backend.model.dto.showDTO.DogShowMapper;
+import org.example.backend.model.dto.showDTO.DogShowDTO;
 import org.example.backend.model.show.DogShow;
 import org.example.backend.repository.DogShowRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 

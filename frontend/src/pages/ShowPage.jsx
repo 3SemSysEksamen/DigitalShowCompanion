@@ -63,10 +63,10 @@ export default function ShowsPage() {
 
             <div className="shows-page__toolbar">
                 <div className="tabs">
-                    <button className={activeTab === "upcoming" ? "tabs__tab is-active" : "tabs__tab"}
+                    <button className={activeTab === "upcoming" ? "tabs__tab tabs__tab--active" : "tabs__tab"}
                             aria-pressed={activeTab === "upcoming"}
                             onClick={() => changeTab("upcoming")}>Kommende</button>
-                    <button className={activeTab === "past" ? "tabs__tab is-active" : "tabs__tab"}
+                    <button className={activeTab === "past" ? "tabs__tab tabs__tab--active" : "tabs__tab"}
                             aria-pressed={activeTab === "past"}
                             onClick={() => changeTab("past")}>Tidligere</button>
                 </div>

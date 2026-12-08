@@ -1,7 +1,7 @@
 package org.example.backend.controller;
 
-import org.example.backend.model.dto.ShowDTO.DogShowDTO;
-import org.example.backend.model.dto.ShowDTO.ShowDetailsDTO;
+import org.example.backend.model.dto.showDTO.DogShowDTO;
+import org.example.backend.model.dto.showDTO.ShowDetailsDTO;
 import org.example.backend.model.dto.entryDTO.EntryBreedDTO;
 import org.example.backend.model.dto.judgingDTO.JudgingBlockDTO;
 import org.example.backend.service.showService.DogShowService;

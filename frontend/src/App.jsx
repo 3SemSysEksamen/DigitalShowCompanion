@@ -23,10 +23,10 @@ const isStyleGuide =
 // Nedenfor er vores prod.
 // zero-dependency hash router
 function useHashRoute() {
-    const [route, setRoute] = useState(window.location.hash || '#/groups');
+    const [route, setRoute] = useState(window.location.hash || '#/shows');
 
     useEffect(() => {
-        const handleHashChange = () => setRoute(window.location.hash || '#/groups');
+        const handleHashChange = () => setRoute(window.location.hash || '#/shows');
         window.addEventListener('hashchange', handleHashChange);
         return () => window.removeEventListener('hashchange', handleHashChange);
     }, []);
@@ -58,10 +58,6 @@ function App() {
             break;
         }
 
-        case route === '#/ring-list':
-            PageComponent = <RingListPage />;
-            break;
-
         case /^#\/ring\/\d+$/.test(route):
             const ringId = Number(route.split('/')[2]);
             PageComponent = <RingPage ringId={ringId} />;
@@ -74,7 +70,8 @@ function App() {
         case route === '#/dog':
             PageComponent = <DogDetailsPage dog_id={2}/>;
             break;
-        case '#/follows':
+
+        case route === '#/follows':
             PageComponent = <FollowedDogPage />;
             break;
 

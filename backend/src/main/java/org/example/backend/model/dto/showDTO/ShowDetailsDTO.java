@@ -1,4 +1,4 @@
-package org.example.backend.model.dto.ShowDTO;
+package org.example.backend.model.dto.showDTO;
 
 import org.example.backend.model.dto.adressDTO.AddressDTO;
 import org.example.backend.model.enums.ShowType;
