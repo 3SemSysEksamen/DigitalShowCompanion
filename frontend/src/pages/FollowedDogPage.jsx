@@ -3,7 +3,7 @@ import DogCard from "../components/DogCard.jsx";
 import { getFollowedDog, unfollowDog } from "../api/UserApi.js";
 
 //TODO: midlertidigt, til login er lavet.
-const CURRENT_USER_ID = 4830;
+const CURRENT_USER_ID = 966;
 
 export default function FollowedDogPage() {
     const [dogs, setDogs] = useState([]);

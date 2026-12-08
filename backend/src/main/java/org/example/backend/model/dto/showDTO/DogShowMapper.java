@@ -1,4 +1,4 @@
-package org.example.backend.model.dto.ShowDTO;
+package org.example.backend.model.dto.showDTO;
 
 import org.example.backend.model.InfoPost;
 import org.example.backend.model.Organisation;

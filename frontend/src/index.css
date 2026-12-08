@@ -619,24 +619,6 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   margin: 20px 0 16px;
 }
 
-.tabs { display: flex; gap: 4px; }
-
-.tabs__tab {
-  font: inherit;
-  font-weight: 600;
-  padding: 10px 20px;
-  border: none;
-  border-bottom: 3px solid transparent;
-  background: none;
-  cursor: pointer;
-  color: var(--color-text-muted);
-}
-
-.tabs__tab.is-active {
-  color: var(--color-primary);
-  border-bottom-color: var(--color-primary);
-}
-
 .shows-page__filter {
   display: flex;
   flex-direction: column;

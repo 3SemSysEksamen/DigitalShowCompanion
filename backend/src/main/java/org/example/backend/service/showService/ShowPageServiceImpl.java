@@ -1,7 +1,7 @@
 package org.example.backend.service.showService;
 
-import org.example.backend.model.dto.ShowDTO.DogShowMapper;
-import org.example.backend.model.dto.ShowDTO.ShowDetailsDTO;
+import org.example.backend.model.dto.showDTO.DogShowMapper;
+import org.example.backend.model.dto.showDTO.ShowDetailsDTO;
 import org.example.backend.model.show.DogShow;
 import org.example.backend.model.show.ShowDay;
 import org.springframework.stereotype.Service;
