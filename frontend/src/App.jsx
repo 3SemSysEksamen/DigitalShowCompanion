@@ -14,11 +14,8 @@ import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 // Bliver IKKE med i production-builds.
 // Slet ikke noget her — bare gå til http://localhost:5173/styleguide
 // ------------------------------------------------------------------
-const isStyleGuide =
-    import.meta.env.DEV && window.location.pathname === '/styleguide'
+// (DEAD CODE, fjernet — se note nedenfor)
 
-// Det oprindelige indhold er flyttet ned i sin egen funktion.
-// Nedenfor er vores prod.
 // zero-dependency hash router
 function useHashRoute() {
     const [route, setRoute] = useState(window.location.hash || '#/groups');
@@ -58,14 +55,22 @@ function App() {
             PageComponent = <RingDetailsPage ringId={ringId} />;
             break;
 
-        case route === '#/ring':
-            PageComponent = <RingDetailsPage />;
+        // NYT: #/dog/:id — samme mønster som ring-ruten ovenfor.
+        // ÅBENT SPØRGSMÅL: Skal den gamle `#/dog` (uden id) stadig virke?
+        // Hvis ikke, slet de to linjer i den efterfølgende case.
+        case /^#\/dog\/\d+$/.test(route):
+            const dogId = Number(route.split('/')[2]);
+            PageComponent = <DogDetailsPage dogId={dogId} />;
             break;
 
+        // Beholdes så #/dog ikke falder til GroupsPage.
+        // ÅBENT SPØRGSMÅL: Skal vi redirecte til #/groups i stedet, nu hvor
+        // den ikke længere har et id at slå op på?
         case route === '#/dog':
             PageComponent = <DogDetailsPage />;
             break;
-        case '#/follows':
+
+        case route === '#/follows':
             PageComponent = <FollowedDogPage />;
             break;
 
