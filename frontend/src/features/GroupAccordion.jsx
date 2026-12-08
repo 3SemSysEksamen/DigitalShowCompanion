@@ -8,7 +8,7 @@ export default function GroupAccordion({ group, defaultOpen = false }) {
         <Accordion title={title} defaultOpen={defaultOpen}>
             <div className="breed-grid">
                 {group.breeds.map(breed => (
-                    <BreedCard key={breed.id} breed={breed} />
+                     <BreedCard key={breed.id} breed={breed} />
                 ))}
             </div>
         </Accordion>
