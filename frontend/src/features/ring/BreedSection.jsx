@@ -1,4 +1,3 @@
-import Button from '../../components/Button';
 import GroupBySex from './GroupBySex.jsx';
 
 const SEXES = ['M', 'F'];
@@ -10,7 +9,18 @@ export default function BreedSection({ breed }) {
         <section className="breed-section">
             <header className="breed-section__header">
                 <h2>{breed.breedName}</h2>
-                <Button>Gå til race</Button>
+                {/*
+                    ÆNDRET: dead button fjernet — den havde ingen onClick og
+                    gjorde ingenting når man klikkede.
+
+                    ERIK: (kræver backend-ændring for at kunne
+                    genindsættes): for at "Gå til race" kan virke, skal
+                    RingBreedDTO have breedId + showDayId med. I dag har den
+                    kun breedName som streng. Overvej:
+                      record RingBreedDTO(int breedId, String breedName, List<RingClassDTO> classes)
+                    og send showDayId med fra RingDetailsDTO. Så kan knappen
+                    blive <a href="#/showday/{showDayId}/breed/{breedId}">.
+                */}
             </header>
 
             {SEXES.map(sex => {
