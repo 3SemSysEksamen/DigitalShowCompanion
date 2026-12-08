@@ -10,7 +10,7 @@ export default function RingListPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const showDayId = 13;
+    const showDayId = 7;
 
     useEffect(() => {
         async function fetchRings() {
