@@ -6,6 +6,7 @@ import DogDetailsPage from './pages/DogDetailsPage';
 import StyleGuide from './pages/StyleGuide';
 import RingListPage from './pages/RingListPage';
 import BreedEntryPage from "./pages/BreedEntryPage.jsx";
+import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -64,6 +65,9 @@ function App() {
         case route === '#/dog':
             PageComponent = <DogDetailsPage />;
             break;
+        case '#/follows':
+            PageComponent = <FollowedDogPage />;
+            break;
 
         // fx #/showday/7/breed/420
         case /^#\/showday\/\d+\/breed\/\d+$/.test(route): {
@@ -73,6 +77,7 @@ function App() {
         }
 
         default:
+            // Fallback hvis hash er tom eller ukendt
             PageComponent = <GroupsPage />;
             break;
     }

@@ -11,6 +11,7 @@ export default function Navbar() {
                     <li><a href="#/ring-list" className="navbar__link">Ringe</a></li>
                     <li><a href="#/breed-entry" className="navbar__link">Racer</a></li>
                     <li><a href="#/styleguide" className="navbar__link">Style Guide</a></li>
+                    <li><a href="#/follows" className="navbar__link">Fulgte hunde</a></li>
                 </ul>
             </nav>
 
