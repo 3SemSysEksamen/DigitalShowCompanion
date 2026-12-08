@@ -1,9 +1,8 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import DogCard from "../components/DogCard.jsx";
+// ÆNDRET: bruger den fælles CURRENT_USER_ID fra utils/currentUser.js
 import { getFollowedDog, unfollowDog } from "../api/UserApi.js";
-
-//TODO: midlertidigt, til login er lavet.
-const CURRENT_USER_ID = 4830;
+import { CURRENT_USER_ID } from "../utils/currentUser.js";
 
 export default function FollowedDogPage() {
     const [dogs, setDogs] = useState([]);
@@ -24,7 +23,7 @@ export default function FollowedDogPage() {
             }
         }
         loadDogs();
-    },[]);
+    }, []);
 
     async function handleUnfollow(dog) {
         try {
