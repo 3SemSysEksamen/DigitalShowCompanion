@@ -7,6 +7,7 @@ export default function Navbar() {
 
             <nav aria-label="Hovedmenu">
                 <ul className="navbar__list">
+                    <li><a href="#/shows" className="navbar__link">Udstillinger</a></li>
                     <li><a href="#/groups" className="navbar__link">Grupper</a></li>
                     <li><a href="#/ring-list" className="navbar__link">Ringe</a></li>
                     <li><a href="#/breed-entry" className="navbar__link">Racer</a></li>

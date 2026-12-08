@@ -7,6 +7,7 @@ import StyleGuide from './pages/StyleGuide';
 import RingListPage from './pages/RingListPage';
 import BreedEntryPage from "./pages/BreedEntryPage.jsx";
 import FollowedDogPage from "./pages/FollowedDogPage.jsx";
+import ShowsPage from "./pages/ShowPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -47,6 +48,10 @@ function App() {
     switch (true) {
         case route === '#/groups':
             PageComponent = <GroupsPage />;
+            break;
+
+        case route === '#/shows':
+            PageComponent = <ShowsPage />;
             break;
 
         case route === '#/ring-list':
