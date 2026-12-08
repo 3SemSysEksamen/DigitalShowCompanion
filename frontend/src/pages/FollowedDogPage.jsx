@@ -1,13 +1,15 @@
 import {useEffect, useState} from "react";
-import {getFollowedDog} from "../api/UserApi.js";
+import DogCard from "../components/DogCard.jsx";
+import { getFollowedDog, unfollowDog } from "../api/UserApi.js";
 
 //TODO: midlertidigt, til login er lavet.
-const CURRENT_USER_ID = 2898;
+const CURRENT_USER_ID = 4830;
 
 export default function FollowedDogPage() {
     const [dogs, setDogs] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [message, setMessage] = useState(null);
 
     useEffect(() => {
         async function loadDogs() {
@@ -24,6 +26,17 @@ export default function FollowedDogPage() {
         loadDogs();
     },[]);
 
+    async function handleUnfollow(dog) {
+        try {
+            await unfollowDog(CURRENT_USER_ID, dog.id);
+            setDogs(dogs.filter((d) => d.id !== dog.id));
+            setMessage(`No longer following ${dog.name}`);
+        } catch (err) {
+            console.error(err);
+            setMessage(`Could not unfollow ${dog.name}.`);
+        }
+    }
+
     return (
         <section className="followed-page">
             <div className="tabs">
@@ -34,12 +47,13 @@ export default function FollowedDogPage() {
             {loading && <p>Henter hunde...</p>}
             {error && <p className="error">{error}</p>}
             {!loading && !error && dogs.length === 0 && <p>Du følger ingen hunde endnu.</p>}
+            {message && <p className="followed-page__message">{message}</p>}
 
-            <ul>
+            <div className="dog-grid">
                 {dogs.map((dog) => (
-                    <li key={dog.id}>{dog.name} – {dog.breed}</li>
+                    <DogCard key={dog.id} dog={dog} onUnfollow={handleUnfollow} />
                 ))}
-            </ul>
+            </div>
         </section>
     );
 }
