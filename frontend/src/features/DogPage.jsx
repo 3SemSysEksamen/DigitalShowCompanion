@@ -1,19 +1,21 @@
 import Profile from "../components/Profile.jsx"
+import { toImageSrc } from "../utils/imageSrc.js"
 
-export default function DogPage({dog}){
-    //const imageBuffer = new Blob([dog.picture])
-    const imageURL ="https://images.dog.ceo/breeds/beagle/n02088364_16588.jpg" //URL.createObjectURL(imageBuffer)
-    const header = (dog.nickName !== null) ? dog.name + " - " + dog.nickName : dog.name
-    console.log(dog.name)
+export default function DogPage({ dog, defaultOpen = false }) {
+    // ÆNDRET: Blob-konstruktionen er fjernet. toImageSrc returnerer
+    // null hvis der ikke er et billede — vi håndterer det i JSX'en.
+    const imageSrc = toImageSrc(dog.picture)
 
-    return(
-            <Profile title={header}>
-                <span>
-                    <img alt={imageURL}></img>
-                    {dog.birthDate}
-                    {dog.sex}
-                </span>
-            </Profile>
+    const header = dog.name + " - " + dog.nickName
 
-        );
+    return (
+        <Profile title={header}>
+            {/* ÆNDRET: img fik et rigtigt src-attribut. Før sad URL'en i alt. */}
+            {imageSrc
+                ? <img src={imageSrc} alt={dog.name} />
+                : <p className="text-muted">Intet billede</p>}
+            <p>{dog.birthDate}</p>
+            <p>{dog.sex}</p>
+        </Profile>
+    );
 }

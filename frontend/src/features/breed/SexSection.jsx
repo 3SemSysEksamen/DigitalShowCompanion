@@ -1,5 +1,5 @@
 import Accordion from '../../components/Accordion';
-import DogSummaryRow from '../../components/DogSummaryRow.jsx';
+import DogRow from '../../components/DogRow';
 import { CLASS_LABELS, SEX_LABELS, toDogRow } from './breedEntryMapper';
 
 // "Hanner" / "Tæver" + én accordion pr. klasse.
@@ -18,7 +18,7 @@ export default function SexSection({ sex, classes, followedIds, onToggleFollow }
                 >
                     <div className="dog-list">
                         {cls.dogs.map(dog => (
-                            <DogSummaryRow
+                            <DogRow
                                 key={dog.id}
                                 dog={toDogRow(dog)}
                                 isFollowing={followedIds.has(dog.id)}
