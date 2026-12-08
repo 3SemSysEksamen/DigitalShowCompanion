@@ -1,5 +1,5 @@
 import Accordion from '../../components/Accordion';
-import DogRow from './DogRow';
+import DogRow from '../../components/DogRow.jsx';
 import { formatClock } from '../../utils/time';
 
 export default function ClassAccordion({ ringClass }) {
@@ -9,9 +9,9 @@ export default function ClassAccordion({ ringClass }) {
     return (
         <Accordion title={dogClass} trailing={trailing} defaultOpen={dogs.length > 0}>
             {dogs.length === 0
-                ? <p className="text-muted dog-list__empty">Ingen hunde tilmeldt</p>
+                ? <p className="text-muted dog-list__empty" style={{padding: '15px'}}>Ingen hunde tilmeldt</p>
                 : <ul className="dog-list">
-                    {dogs.map(dog => <DogRow key={dog.dogId} dog={dog} />)}
+                    {dogs.map(dog => <DogRow key={dog.id || dog.dogId} dog={dog} />)}
                 </ul>}
         </Accordion>
     );
