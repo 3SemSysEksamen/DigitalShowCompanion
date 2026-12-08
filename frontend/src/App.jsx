@@ -8,6 +8,7 @@ import RingListPage from './pages/RingListPage';
 import BreedEntryPage from "./pages/BreedEntryPage.jsx";
 import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 import ShowsPage from "./pages/ShowPage.jsx";
+import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -53,6 +54,12 @@ function App() {
         case route === '#/shows':
             PageComponent = <ShowsPage />;
             break;
+
+        case /^#\/show\/\d+$/.test(route): {
+            const showId = Number(route.split('/')[2]);
+            PageComponent = <ShowDetailsPage showId={showId} />;
+            break;
+        }
 
         case route === '#/ring-list':
             PageComponent = <RingListPage />;

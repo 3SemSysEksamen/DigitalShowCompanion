@@ -1,4 +1,4 @@
-package org.example.backend.model.dto.dogShow;
+package org.example.backend.model.dto.ShowDTO;
 
 import org.example.backend.model.enums.ShowType;
 
