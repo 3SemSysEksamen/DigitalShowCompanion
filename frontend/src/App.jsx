@@ -5,6 +5,7 @@ import RingPage from './pages/RingPage';
 import DogDetailsPage from './pages/DogDetailsPage';
 import StyleGuide from './pages/StyleGuide';
 import RingListPage from './pages/RingListPage';
+import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -63,8 +64,12 @@ function App() {
         case route === '#/dog':
             PageComponent = <DogDetailsPage />;
             break;
+        case '#/follows':
+            PageComponent = <FollowedDogPage />;
+            break;
 
         default:
+            // Fallback hvis hash er tom eller ukendt
             PageComponent = <GroupsPage />;
             break;
     }
