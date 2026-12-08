@@ -4,6 +4,7 @@ import GroupsPage from './pages/GroupsPage';
 import RingPage from './pages/RingPage';
 import DogDetailsPage from './pages/DogDetailsPage';
 import StyleGuide from './pages/StyleGuide';
+import RingListPage from './pages/RingListPage';
 import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 
 // ------------------------------------------------------------------
@@ -30,6 +31,7 @@ function useHashRoute() {
     return route;
 }
 
+
 function App() {
     const route = useHashRoute();
 
@@ -40,19 +42,32 @@ function App() {
 
     // Router logic
     let PageComponent;
-    switch (route) {
-        case '#/groups':
+
+    switch (true) {
+        case route === '#/groups':
             PageComponent = <GroupsPage />;
             break;
-        case '#/ring':
+
+        case route === '#/ring-list':
+            PageComponent = <RingListPage />;
+            break;
+
+        case /^#\/ring\/\d+$/.test(route):
+            const ringId = Number(route.split('/')[2]);
+            PageComponent = <RingPage ringId={ringId} />;
+            break;
+
+        case route === '#/ring':
             PageComponent = <RingPage />;
             break;
-        case '#/dog':
+
+        case route === '#/dog':
             PageComponent = <DogDetailsPage />;
             break;
         case '#/follows':
             PageComponent = <FollowedDogPage />;
             break;
+
         default:
             // Fallback hvis hash er tom eller ukendt
             PageComponent = <GroupsPage />;

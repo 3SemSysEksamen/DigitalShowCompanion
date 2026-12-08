@@ -1,8 +1,8 @@
 package org.example.backend.model.dto.ringDTO;
 import java.util.List;
 
-public record BreedListViewDTO(
+public record RingBreedDTO(
         String breedName,
-        List<ClassViewDTO> classes
+        List<RingClassDTO> classes
 ) {
 }
