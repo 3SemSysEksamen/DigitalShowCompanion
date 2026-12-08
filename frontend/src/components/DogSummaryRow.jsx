@@ -1,6 +1,7 @@
 import Badge from './Badge';
 import FollowButton from './FollowButton';
 
+// DUPLIKERET AF DOGROW - slettes ?
 // Præsentationskomponent: ved ikke HVORDAN man følger en hund,
 // den viser bare isFollowing og kalder onToggleFollow når der klikkes.
 export default function DogSummaryRow({ dog, isFollowing = false, onToggleFollow }) {

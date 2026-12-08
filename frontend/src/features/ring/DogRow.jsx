@@ -1,27 +1,27 @@
+import Badge from '../../components/Badge';
+import Button from '../../components/Button';
+import { formatJudgedTime } from '../../utils/time';
+
 export default function DogRow({ dog }) {
     return (
-        <div className="dog-row">
+        <li className="dog-row">
             <div className="dog-row__info">
-                <div className="dog-row__cat-num">
-                    {dog.catalogueNumber || '---'}
-                </div>
-                <div>
-                    <div className="dog-row__name">{dog.name}</div>
-                    <div className="dog-row__markers">
-                        {dog.grade && <span className="marker-grade">{dog.grade}</span>}
-                        {dog.hasCk && <span className="marker-ck">CK</span>}
+                <span className="dog-row__cat-num">{dog.catalogueNumber ?? '---'}</span>
+                <div className="dog-row__details">
+                    <p className="dog-row__name">{dog.name}</p>
+                    <p className="dog-row__markers">
+                        {dog.grade && <Badge type={dog.grade}>{dog.grade}</Badge>}
+                        {dog.hasCk && <Badge type="CK">CK</Badge>}
                         {dog.critique && <span className="marker-critique">Kritik</span>}
-                    </div>
+                    </p>
                     {dog.judgedAt && (
-                        <div className="text-muted" style={{ fontSize: '0.75rem', marginTop: '4px' }}>
-                            Bedømt kl {new Date(dog.judgedAt).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' })}
-                        </div>
+                        <p className="dog-row__judged text-muted">
+                            Bedømt kl <time dateTime={dog.judgedAt}>{formatJudgedTime(dog.judgedAt)}</time>
+                        </p>
                     )}
                 </div>
             </div>
-            <div className="dog-row__actions">
-                <button className="btn btn--outline">Følg</button>
-            </div>
-        </div>
+            <Button variant="outline" className="dog-row__action">Følg</Button>
+        </li>
     );
 }

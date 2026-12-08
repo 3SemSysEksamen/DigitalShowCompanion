@@ -20,11 +20,11 @@ export default function BreedCard({ breed }) {
             <p className="breed-card__desc">
                 Brødtekst om racen. Brødtekst BrødtekstBrødtekstBrødtekstBrødtekst
             </p>
-            <div className="breed-card__rings">
+            <ul className="breed-card__rings">
                 {breed.rings.map(ring => (
                     <RingBadge key={ring} label={ring} />
                 ))}
-            </div>
+            </ul>
         </article>
     );
 }
