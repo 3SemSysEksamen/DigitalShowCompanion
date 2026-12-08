@@ -30,8 +30,8 @@ public class CatalogueController {
     }
 
     /** Katalog for Ring **/
-    @GetMapping("/show-day/{showDayId}/ring-view")
-    public RingListDTO getRingViewByShowDayId(@PathVariable int showDayId) {
+    @GetMapping("/show-day/{showDayId}/ring-list")
+    public RingListDTO getRingListByShowDayId(@PathVariable int showDayId) {
 
         return ringService.getRingList(showDayId);
     }
