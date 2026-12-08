@@ -43,7 +43,10 @@ export default function DogCard({ dog, onUnfollow }) {
                         {entry.judged ? `Bedømt` : `Ikke bedømt`}
                     </span>
 
-                    {entry.awards.length > 0 && (
+                    {/* NYT: ?? [] så kortet ikke crasher hvis awards mangler.
+                        Det skete ikke i den nuværende mock, men backend kan
+                        returnere null i stedet for tom liste. */}
+                    {(entry.awards ?? []).length > 0 && (
                         <div className="dog-card__certificates">
                             {entry.awards.map((award) => (
                                 <Badge key={award} type={award}>
