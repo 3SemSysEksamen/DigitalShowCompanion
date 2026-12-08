@@ -1,0 +1,6 @@
+import { apiFetch } from "./ApiFetch.js";
+
+const BASE_URL = "/api/catalogue";
+
+export const getRingList = (showDayId) =>
+    apiFetch(`${BASE_URL}/show-day/${showDayId}/ring-list`);

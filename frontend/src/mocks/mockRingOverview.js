@@ -1,3 +1,4 @@
+
 export const mockRingOverview = {
     ringName: "Ring 4",
     ringLocation: "Hal A",
@@ -56,4 +57,128 @@ export const mockRingOverview = {
             ]
         }
     ]
+};
+
+
+// Standardklasser til de øvrige ringe
+const mockClassNames = [
+    "BABY",
+    "HVALP",
+    "JUNIOR",
+    "AABEN",
+    "MELLEM",
+    "CHAMPION",
+    "VETERAN"
+];
+
+// Opret mock-data for en ring
+function createMockRingOverview(ringName, ringLocation, breedNames) {
+    const breedsInRing = [];
+
+    for (const breedName of breedNames) {
+        const classes = [];
+
+        for (const sex of ["M", "F"]) {
+            for (const className of mockClassNames) {
+                classes.push({
+                    className: className,
+                    plannedStart: null,
+                    sex: sex,
+                    dogs: []
+                });
+            }
+        }
+
+        breedsInRing.push({
+            breedName: breedName,
+            classes: classes
+        });
+    }
+
+    return {
+        ringName: ringName,
+        ringLocation: ringLocation,
+        plannedStart: "10:00",
+        judgesInRing: [],
+        breedsInRing: breedsInRing
+    };
+}
+
+// Alle ringes mock-data koblet til deres ringId
+export const mockRingOverviews = {
+    // Ring 1
+    7: createMockRingOverview(
+        "Ring 1",
+        "Hal J",
+        [
+            "Australian Shepherd",
+            "Bearded Collie"
+        ]
+    ),
+
+    // Ring 2
+    8: createMockRingOverview(
+        "Ring 2",
+        "Hal K",
+        [
+            "Miniature American Shepherd",
+            "Langhåret Gravhund"
+        ]
+    ),
+
+    // Ring 3
+    9: createMockRingOverview(
+        "Ring 3",
+        "Hal L",
+        [
+            "Ruhåret Gravhund",
+            "Beagle"
+        ]
+    ),
+
+    // Ring 4 - eksisterende mock-data
+    10: mockRingOverview,
+
+    // Ring 5
+    11: createMockRingOverview(
+        "Ring 5",
+        "Hal J",
+        [
+            "Labrador Retriever"
+        ]
+    ),
+
+    // Ring 6
+    12: createMockRingOverview(
+        "Ring 6",
+        "Hal K",
+        [
+            "Tysk Wachtelhund",
+            "Chihuahua, langhåret",
+            "Chinese Crested"
+        ]
+    ),
+
+    // Ring 7
+    13: createMockRingOverview(
+        "Ring 7",
+        "Hal L",
+        [
+            "Löwchen",
+            "Malteser",
+            "Mops",
+            "Pekingeser"
+        ]
+    ),
+
+    // Ring 8
+    14: createMockRingOverview(
+        "Ring 8",
+        "Hal M",
+        [
+            "Pudel, stor, grå/fawn",
+            "Tibetansk Spaniel",
+            "Tibetansk Terrier"
+        ]
+    )
 };
