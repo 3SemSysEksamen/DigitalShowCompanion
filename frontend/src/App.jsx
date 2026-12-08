@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import GroupsPage from './pages/GroupsPage';
-import RingPage from './pages/RingPage';
+import RingDetailsPage from './pages/RingDetailsPage.jsx';
 import DogDetailsPage from './pages/DogDetailsPage';
 import StyleGuide from './pages/StyleGuide';
 import RingListPage from './pages/RingListPage';
@@ -55,11 +55,11 @@ function App() {
 
         case /^#\/ring\/\d+$/.test(route):
             const ringId = Number(route.split('/')[2]);
-            PageComponent = <RingPage ringId={ringId} />;
+            PageComponent = <RingDetailsPage ringId={ringId} />;
             break;
 
         case route === '#/ring':
-            PageComponent = <RingPage />;
+            PageComponent = <RingDetailsPage />;
             break;
 
         case route === '#/dog':
