@@ -1,48 +1,53 @@
 package org.example.backend.service.showService;
 
-import org.example.backend.model.dto.ringDTO.ClassViewDTO;
+
+import org.example.backend.exceptions.EntryNotFoundException;
+import org.example.backend.model.Breed;
+import org.example.backend.model.dto.entryDTO.EntryBreedDTO;
+import org.example.backend.model.dto.entryDTO.EntryMapper;
 import org.example.backend.model.show.Entry;
-import org.example.backend.model.show.ShowDay;
 import org.example.backend.repository.EntryRepository;
+import org.example.backend.service.dogService.BreedService;
 import org.example.backend.service.dogService.DogService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class EntryServiceImpl implements EntryService {
     private final EntryRepository entryRepository;
-    private final DogService dogService;
-    private final ShowDayService showDayService;
-    private final RingService ringService;
+    private final BreedService breedService;
+    private final EntryMapper entryMapper;
 
     public EntryServiceImpl(EntryRepository entryRepository,
-                            DogService dogService,
-                            ShowDayService showDayService,
-                            RingService ringService) {
+                            BreedService breedService,
+                            EntryMapper entryMapper) {
         this.entryRepository = entryRepository;
-        this.dogService = dogService;
-        this.showDayService = showDayService;
-        this.ringService = ringService;
+        this.breedService = breedService;
+        this.entryMapper = entryMapper;
     }
 
-//    public List<ClassViewDTO> ClassViewDTOByBreedIdAndShowDayId(int breedId, int showDayId) {
-//        List<Entry> entries = findByBreedIdAndShowDayId(breedId, showDayId);
-//
-//
-//    }
 
     @Override
-    public List<Entry> findByBreedIdAndShowDayId(int breedId, int showDayId) {
-        return entryRepository.findByShowDay_Id(showDayId)
-                .stream()
-                .filter(entry -> entry.getDog() != null
-                        && entry.getDog().getBreed() != null
-                        && entry.getDog().getBreed().getId() == breedId)
-                .toList();
+    @Transactional(readOnly = true)
+    public EntryBreedDTO getEntryBreedDTO(int showDayId, int breedId) {
+        List<Entry> entries = findByShowDayIdAndBreedId(showDayId, breedId);
+        Breed breed = breedService.findById(breedId);
 
+        return entryMapper.toEntryBreedDTO(breed, entries);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Entry> findByShowDayIdAndBreedId(int showDayId, int breedId) {
+        List<Entry> entries = entryRepository.findByShowDay_IdAndDog_Breed_Id(showDayId, breedId);
+
+        if (entries.isEmpty()) {
+            throw new EntryNotFoundException("Ingen tilmeldinger for denne race på denne dag");
+        }
+
+        return entries;
     }
 
 
