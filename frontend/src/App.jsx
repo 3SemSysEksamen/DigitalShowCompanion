@@ -5,6 +5,7 @@ import RingPage from './pages/RingPage';
 import DogDetailsPage from './pages/DogDetailsPage';
 import StyleGuide from './pages/StyleGuide';
 import RingListPage from './pages/RingListPage';
+import BreedEntryPage from "./pages/BreedEntryPage.jsx";
 import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 
 // ------------------------------------------------------------------
@@ -62,11 +63,18 @@ function App() {
             break;
 
         case route === '#/dog':
-            PageComponent = <DogDetailsPage />;
+            PageComponent = <DogDetailsPage dog_id={2}/>;
             break;
         case '#/follows':
             PageComponent = <FollowedDogPage />;
             break;
+
+        // fx #/showday/7/breed/420
+        case /^#\/showday\/\d+\/breed\/\d+$/.test(route): {
+            const [, , showDayId, , breedId] = route.split('/');
+            PageComponent = <BreedEntryPage showDayId={Number(showDayId)} breedId={Number(breedId)} />;
+            break;
+        }
 
         default:
             // Fallback hvis hash er tom eller ukendt
