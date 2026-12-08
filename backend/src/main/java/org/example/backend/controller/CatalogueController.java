@@ -1,7 +1,10 @@
 package org.example.backend.controller;
 
 import org.example.backend.model.dto.fciGroupDTO.GroupViewDTO;
+
 import org.example.backend.model.dto.ringDTO.RingListDTO;
+
+import org.example.backend.service.dogService.BreedService;
 import org.example.backend.service.dogService.FCIGroupService;
 import org.example.backend.service.showService.RingService;
 import org.springframework.web.bind.annotation.*;
@@ -15,11 +18,13 @@ public class CatalogueController {
 
     private final RingService ringService;
     private final FCIGroupService fciGroupService;
+    private final BreedService breedService;
 
 
-    public CatalogueController(FCIGroupService fciGroupService, RingService ringService) {
+    public CatalogueController(FCIGroupService fciGroupService, RingService ringService, BreedService breedService) {
         this.fciGroupService = fciGroupService;
         this.ringService = ringService;
+        this.breedService = breedService;
     }
 
     /** Katalog for FCI Grupper **/
@@ -29,9 +34,16 @@ public class CatalogueController {
         return fciGroupService.getCatalogueForShowDay(showDayId);
     }
 
+//    /** Katalog for hunde i en enkelt race **/
+//    // brug denne i dropdown til dato
+//    @GetMapping("/breed")
+//    public List<BreedListViewDTO> getDogsByBreed(@RequestParam("breedId") int breedId, @RequestParam("showDayId") int showDayId) {
+//        return breedService.findClassesByBreedAndShowDay(breedId, showDayId);
+//    }
+
     /** Katalog for Ring **/
-    @GetMapping("/show-day/{showDayId}/ring-view")
-    public RingListDTO getRingViewByShowDayId(@PathVariable int showDayId) {
+    @GetMapping("/show-day/{showDayId}/ring-list")
+    public RingListDTO getRingListByShowDayId(@PathVariable int showDayId) {
 
         return ringService.getRingList(showDayId);
     }
