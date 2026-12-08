@@ -10,7 +10,8 @@ export async function apiFetch(path, options = {}){
     const response = await send(path, options)
 
     if(!response.ok) {
-        throw new ApiError(response.status, response.json())
+        const body = await response.json().catch(() => null)
+        throw new ApiError(response.status, body?.message ?? response.statusText)
     }
     return response.status === 204 ? null : response.json()
 }

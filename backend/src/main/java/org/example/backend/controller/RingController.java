@@ -16,8 +16,9 @@ public class RingController {
     }
 
 
-    @GetMapping("/{ringId}/overview")
-    public RingDetailsDTO getRingOverview(@PathVariable int ringId) {
+
+    @GetMapping("/rings/{ringId}")
+    public RingDetailsDTO getRingDetails(@PathVariable int ringId) {
         return ringService.getRingDetails(ringId);
     }
 }
