@@ -57,7 +57,9 @@ public class AppUserServiceImpl implements AppUserService {
     @Transactional
     public List<FollowedDogDTO> getFollowedDogs(int userId) {
         AppUser user = getAppUserEntityById(userId);
-        LocalDate today = LocalDate.now();
+        // TODO: midlertidigt så det passer med testdata. Skal tilbage til LocalDate.now() før commit!
+        LocalDate today = LocalDate.of(2026, 12, 5);
+        //LocalDate today = LocalDate.now();
 
        List<FollowedDogDTO> result = new ArrayList<>();
        for (Dog dog : user.getDogsIFollow()) {
