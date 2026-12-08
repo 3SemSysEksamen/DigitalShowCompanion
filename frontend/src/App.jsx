@@ -67,7 +67,7 @@ function App() {
         // ÅBENT SPØRGSMÅL: Skal vi redirecte til #/groups i stedet, nu hvor
         // den ikke længere har et id at slå op på?
         case route === '#/dog':
-            PageComponent = <DogDetailsPage />;
+            PageComponent = <DogDetailsPage dog_id={2}/>;
             break;
 
         case route === '#/follows':
