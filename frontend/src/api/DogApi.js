@@ -1,4 +1,5 @@
-import {apiFetch} from "ApiFetch.js"
-const BASE_URL= "/api/dog"
+import { apiFetch } from "./ApiFetch.js";
 
-export const dog = (id) => apiFetch(`${BASE_URL}/${id}`)
+const BASE_URL = "/api/dog";
+
+export const dog = (id) => apiFetch(`${BASE_URL}/${id}`);
