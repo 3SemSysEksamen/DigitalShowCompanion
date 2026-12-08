@@ -6,14 +6,12 @@ import BreedHeader from '../features/breed/BreedHeader';
 import SexSection from '../features/breed/SexSection';
 import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
 
-// Siden er "container": henter data, ejer state og fordeler data + handlers ud til komponenterne.
 export default function BreedEntryPage({ showDayId, breedId }) {
     const [breedEntry, setBreedEntry] = useState(null);
-    const [followedIds, setFollowedIds] = useState(new Set()); // id'er på hunde brugeren følger
+    const [followedIds, setFollowedIds] = useState(new Set());
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    // 1) Racens hunde
     useEffect(() => {
         async function fetchBreedEntry() {
             try {
@@ -29,22 +27,26 @@ export default function BreedEntryPage({ showDayId, breedId }) {
             }
         }
         fetchBreedEntry();
-    }, [showDayId, breedId]); // hent igen hvis man navigerer til en anden race
+    }, [showDayId, breedId]);
 
-    // 2) Hvilke hunde brugeren følger. Fejler det, viser vi stadig racen - bare uden ★.
     useEffect(() => {
+        // NYT: `ignore`-flag, samme mønster som RingDetailsPage bruger.
+        // Forhindrer setState efter unmount når man navigerer væk midt i fetch.
+        let ignore = false;
+
         async function fetchFollowed() {
             try {
                 const dogs = await getFollowedDog(CURRENT_USER_ID);
-                setFollowedIds(new Set(dogs.map(d => d.id)));
+                if (!ignore) setFollowedIds(new Set(dogs.map(d => d.id)));
             } catch (err) {
                 console.error('Kunne ikke hente fulgte hunde:', err);
             }
         }
         fetchFollowed();
+
+        return () => { ignore = true; };
     }, []);
 
-    // Optimistisk opdatering: knappen skifter med det samme, rulles tilbage hvis serveren siger nej.
     async function handleToggleFollow(dogId) {
         const wasFollowing = followedIds.has(dogId);
         setFollowedIds(prev => toggleInSet(prev, dogId));
@@ -56,8 +58,8 @@ export default function BreedEntryPage({ showDayId, breedId }) {
                 await followDog(CURRENT_USER_ID, dogId);
             }
         } catch (err) {
-            console.error('Ændring i følg fejlede:', err);
-            setFollowedIds(prev => toggleInSet(prev, dogId)); // rul tilbage
+            console.error('Ændring i følge fejlede:', err);
+            setFollowedIds(prev => toggleInSet(prev, dogId));
         }
     }
 
@@ -90,7 +92,6 @@ export default function BreedEntryPage({ showDayId, breedId }) {
     );
 }
 
-// React kræver et NYT Set-objekt for at opdage ændringen - derfor ingen .add()/.delete() på det gamle.
 function toggleInSet(set, id) {
     const next = new Set(set);
     if (next.has(id)) next.delete(id);
