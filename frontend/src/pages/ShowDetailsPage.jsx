@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { getShowPage } from '../api/ShowApi';
 import { SHOW_TYPE_LABELS } from '../utils/showTypes';
 import { formatDateRange, formatLongDate } from '../utils/formatDate';
+import Accordion from "../components/Accordion.jsx";
+import CatalogueBox from "../features/shows/CatalogueBox.jsx";
 
 export default function ShowDetailsPage({ showId }) {
     const [show, setShow] = useState(null);
@@ -24,6 +26,7 @@ export default function ShowDetailsPage({ showId }) {
                 setLoading(false);
             }
         }
+
         fetchShow();
     }, [showId]); // hent igen, hvis man går til en anden udstilling
 
@@ -33,76 +36,73 @@ export default function ShowDetailsPage({ showId }) {
     const address = show.venueAddress;
     const org = show.organisation;
 
+    const mapsUrl = address &&
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+            `${show.venueName}, ${address.address}, ${address.postalCode} ${address.city}`)}`;
+
     return (
         <article className="show-details">
             <a href="#/shows" className="show-details__back">← Alle udstillinger</a>
 
-            {/* Velkomst */}
-            <header className="show-details__hero">
-                <p className="show-details__kicker">Velkommen til</p>
-                <h1>{show.name}</h1>
-                <p className="text-muted">
-                    {formatDateRange(show.startDate, show.endDate)}
-                    {show.venueName && ` · ${show.venueName}`}
-                    {` · ${SHOW_TYPE_LABELS[show.showType] ?? show.showType}`}
-                </p>
+            <header className="show-hero">
+                <div className="show-hero__text">
+                    <p className="show-hero__kicker">Velkommen til</p>
+                    <h1>{show.name}</h1>
+                    <p>
+                        {formatDateRange(show.startDate, show.endDate)}
+                        {show.venueName && ` · ${show.venueName}`}
+                        {` · ${SHOW_TYPE_LABELS[show.showType] ?? show.showType}`}
+                    </p>
+                </div>
             </header>
 
-            {/* Katalog pr. dag */}
-            <section className="show-details__section">
-                <h2>Katalog</h2>
-                {show.showDays.map(day => (
-                    <div key={day.id} className="show-details__day">
-                        <h3>{formatLongDate(day.date)}</h3>
-                        {day.description && <p className="text-muted">{day.description}</p>}
-                        <div className="show-details__buttons">
-                            <a href={`#/showday/${day.id}/groups`} className="btn">Grupper og racer</a>
-                            <a href={`#/showday/${day.id}/rings`} className="btn">Ringe</a>
-                        </div>
-                    </div>
-                ))}
-            </section>
+            <div className="show-details__layout">
+                <CatalogueBox showDays={show.showDays}/>
 
-            {/* Beskrivelse af dagen */}
-            {show.infoPosts.length > 0 && (
-                <section className="show-details__section">
-                    <h2>Om dagen</h2>
-                    {show.infoPosts.map((post, i) => (
-                        <article key={i} className="show-details__post">
-                            <h3>{post.title}</h3>
-                            <p>{post.body}</p>
-                        </article>
-                    ))}
-                </section>
-            )}
+                <div className="show-details__main">
+                    <section className="show-details__section">
+                        <h2>Om dagen</h2>
+                        {show.showDays.map(day => day.description && (
+                            <div key={day.id} className="show-details__post">
+                                <h3>{formatLongDate(day.date)}</h3>
+                                <p>{day.description}</p>
+                            </div>
+                        ))}
+                        {show.infoPosts.map((post, i) => (
+                            <div key={i} className="show-details__post">
+                                <h3>{post.title}</h3>
+                                <p>{post.body}</p>
+                            </div>
+                        ))}
+                    </section>
 
-            {/* Praktisk info */}
-            <section className="show-details__section">
-                <h2>Praktisk info</h2>
-                <dl className="show-details__facts">
                     {address && (
-                        <>
-                            <dt>Adresse</dt>
-                            <dd>
-                                {show.venueName}<br />
-                                {address.address}<br />
-                                {address.postalCode} {address.city}
-                            </dd>
-                        </>
+                        <Accordion title="Praktiske oplysninger">
+                            <dl className="show-details__facts">
+                                <dt>Adresse</dt>
+                                <dd>
+                                    {show.venueName}<br/>
+                                    {address.address}<br/>
+                                    {address.postalCode} {address.city}<br/>
+                                    <a href={mapsUrl} target="_blank" rel="noreferrer">Vis rute på kort</a>
+                                </dd>
+                            </dl>
+                        </Accordion>
                     )}
+
                     {org && (
-                        <>
-                            <dt>Arrangør</dt>
-                            <dd>
+                        <Accordion title="Arrangør og kontakt">
+                            <p>
                                 {org.name}
-                                {org.contact && <><br />{org.contact}</>}
-                                {org.phone && <><br />{org.phone}</>}
-                                {org.link && <><br /><a href={org.link} target="_blank" rel="noreferrer">{org.link}</a></>}
-                            </dd>
-                        </>
+                                {org.contact && <><br/>{org.contact}</>}
+                                {org.phone && <><br/><a href={`tel:${org.phone}`}>{org.phone}</a></>}
+                                {org.link && <><br/><a href={org.link} target="_blank"
+                                                       rel="noreferrer">{org.link}</a></>}
+                            </p>
+                        </Accordion>
                     )}
-                </dl>
-            </section>
+                </div>
+            </div>
         </article>
     );
 }
