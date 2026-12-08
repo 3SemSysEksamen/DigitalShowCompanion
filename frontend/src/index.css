@@ -703,30 +703,76 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 
 .show-details__back { font-size: 0.9rem; }
 
-.show-details__hero,
-.show-details__section {
-  background-color: var(--color-bg-card);
-  border-radius: 8px;
-  padding: 24px;
-}
-
-.show-details__kicker {
-  color: var(--color-primary);
-  font-weight: 600;
-}
-
-.show-details__day + .show-details__day {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-border);
-}
-
-.show-details__buttons {
+/* Billede med titel */
+.show-hero {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  align-items: flex-end;
+  aspect-ratio: 16 / 6;
+  min-height: 220px;
+  max-height: 420px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #2e395a center / cover no-repeat;
+  /* senere: background-image: url("/show-hero.jpg"); */
 }
+
+.show-hero__text {
+  width: 100%;
+  padding: 16px 20px;
+  background-color: rgba(20, 24, 40, 0.65);
+  color: white;
+}
+
+.show-hero__text h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; }
+.show-hero__kicker { font-weight: 600; font-size: 0.9rem; }
+
+.show-details__layout {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 48px;
+}
+
+.show-details__main {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Katalogboks */
+.catalogue-box {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: var(--color-bg-card);
+}
+
+.catalogue-box__toggle { width: 100%; min-height: 48px; font-size: 1rem; font-weight: 600; }
+.catalogue-box__panel { display: flex; flex-direction: column; gap: 8px; }
+.catalogue-box__step { margin: 4px 0 0; font-size: 0.85rem; font-weight: 600; }
+.catalogue-box__days { display: flex; gap: 8px; }
+.catalogue-box__days .tabs__tab { flex: 1; min-height: 44px; }
+
+.catalogue-box__link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.catalogue-box__link:hover { border-color: var(--color-primary); }
+
 
 .show-details__post + .show-details__post { margin-top: 16px; }
 

@@ -33,3 +33,11 @@ export function formatTime(dateTime) {
         hour: "2-digit", minute: "2-digit",
     });
 }
+
+// "2026-11-07" -> "Lør 7.11."
+export function formatShortDay(isoDate) {
+    const formatted = toDate(isoDate).toLocaleDateString("da-DK", {
+        weekday: "short", day: "numeric", month: "numeric",
+    });
+    return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+}
