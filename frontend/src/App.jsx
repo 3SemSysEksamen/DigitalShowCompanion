@@ -62,7 +62,7 @@ function App() {
             break;
 
         case route === '#/dog':
-            PageComponent = <DogDetailsPage />;
+            PageComponent = <DogDetailsPage dog_id={2}/>;
             break;
         case '#/follows':
             PageComponent = <FollowedDogPage />;
