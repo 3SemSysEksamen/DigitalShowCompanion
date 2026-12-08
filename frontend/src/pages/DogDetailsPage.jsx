@@ -6,7 +6,7 @@ export default function DogDetailsPage({dog_id}){
     const [foundDog, setDog] = useState([])
     useEffect(() =>{
         dogFetch(dog_id).then(dog => setDog(dog))
-    }, [])
+    }, [dog_id])
 
     console.log(foundDog)
     return(
