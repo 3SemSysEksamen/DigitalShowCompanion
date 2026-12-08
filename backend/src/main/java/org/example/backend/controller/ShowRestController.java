@@ -1,7 +1,9 @@
 package org.example.backend.controller;
 
+import org.example.backend.model.dto.dogShow.DogShowDTO;
 import org.example.backend.model.dto.entryDTO.EntryBreedDTO;
 import org.example.backend.model.dto.judgingDTO.JudgingBlockDTO;
+import org.example.backend.service.showService.DogShowService;
 import org.example.backend.service.showService.EntryService;
 import org.example.backend.service.showService.JudgingBlockService;
 import org.springframework.web.bind.annotation.*;
@@ -14,10 +16,12 @@ import java.util.List;
 public class ShowRestController {
     private final JudgingBlockService judgingBlockService;
     private final EntryService entryService;
+    private final DogShowService dogShowService;
 
-    public ShowRestController(JudgingBlockService judgingBlockService, EntryService entryService) {
+    public ShowRestController(JudgingBlockService judgingBlockService, EntryService entryService, DogShowService dogShowService) {
         this.judgingBlockService = judgingBlockService;
         this.entryService = entryService;
+        this.dogShowService = dogShowService;
     }
 
     @GetMapping("/judgingBlock/{ring_id}")
@@ -31,6 +35,9 @@ public class ShowRestController {
         return entryService.getEntryBreedDTO(showDayId, breedId);
     }
 
-
+    @GetMapping
+    public List<DogShowDTO> findAllShows() {
+        return dogShowService.findAllShows();
+    }
 
 }
