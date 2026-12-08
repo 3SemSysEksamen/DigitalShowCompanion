@@ -47,9 +47,6 @@ function App() {
     let PageComponent;
 
     switch (true) {
-        case route === '#/groups':
-            PageComponent = <GroupsPage />;
-            break;
 
         case route === '#/shows':
             PageComponent = <ShowsPage />;
@@ -88,9 +85,23 @@ function App() {
             break;
         }
 
+        // fx #/showday/7/groups
+        case /^#\/showday\/\d+\/groups$/.test(route): {
+            const showDayId = Number(route.split('/')[2]);
+            PageComponent = <GroupsPage showDayId={showDayId} />;
+            break;
+        }
+
+        // fx #/showday/7/rings
+        case /^#\/showday\/\d+\/rings$/.test(route): {
+            const showDayId = Number(route.split('/')[2]);
+            PageComponent = <RingListPage showDayId={showDayId} />;
+            break;
+        }
+
         default:
             // Fallback hvis hash er tom eller ukendt
-            PageComponent = <GroupsPage />;
+            PageComponent = <ShowsPage />;
             break;
     }
 
