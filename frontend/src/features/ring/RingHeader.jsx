@@ -1,7 +1,12 @@
 import { formatClock } from '../../utils/time';
 
+// Fra backend: RingDetailsDTO: judgesInRing og location (RingLocationDTO)
 export default function RingHeader({ ring }) {
-    const judgeNames = ring.judges.map(j => j.name).join(', ');
+    // defensiv guard — hvis judgesInRing er null/undefined
+    // (fx fra en stub eller et nyt endpoint), crasher vi ikke.
+    const judgeNames = (ring.judgesInRing ?? [])
+        .map(judge => judge.name)
+        .join(', ');
 
     return (
         <header className="ring-header">
@@ -9,7 +14,7 @@ export default function RingHeader({ ring }) {
             {judgeNames && <p className="text-muted">Dommer: {judgeNames}</p>}
             <p className="ring-header__meta">
                 <span className="badge badge--light">Start kl {formatClock(ring.plannedStart)}</span>
-                <span className="badge badge--primary">{ring.location}</span>
+                <span className="badge badge--primary">{ring.location.ringLocationName}</span>
             </p>
         </header>
     );

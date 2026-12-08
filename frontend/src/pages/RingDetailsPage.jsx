@@ -1,14 +1,35 @@
+import { useEffect, useState } from 'react';
+import { getRingDetails } from '../api/RingApi';
 import RingHeader from '../features/ring/RingHeader';
 import BreedSection from '../features/ring/BreedSection';
-import { mockRingDetails } from '../mocks/mockRingDetails';
 
-export default function RingDetailsPage() {
-    const ring = mockRingDetails;
+export default function RingDetailsPage({ ringId }) {
+    const [ring, setRing] = useState(null);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        let ignore = false; // ignorer svar hvis man når at skifte ring før svaret kommer
+
+        setRing(null);
+        setError(null);
+
+        getRingDetails(ringId)
+            .then(data => { if (!ignore) setRing(data); })
+            .catch(err => {
+                console.error('Fejl ved hentning af ring:', err);
+                if (!ignore) setError('Kunne ikke hente ringen fra serveren.');
+            });
+
+        return () => { ignore = true; };
+    }, [ringId]);
+
+    if (error) return <p className="error">{error}</p>;
+    if (!ring) return <p>Henter ring...</p>;
 
     return (
         <section className="ring-page">
             <RingHeader ring={ring} />
-            {ring.breeds.map(breed => (
+            {ring.breedsInRing.map(breed => (
                 <BreedSection key={breed.breedName} breed={breed} />
             ))}
         </section>
