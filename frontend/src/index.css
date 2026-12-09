@@ -862,3 +862,9 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   margin-bottom: 15px;
   display: block;
 }
+
+.dog-page__critique {
+  margin: 10px;
+  border-block: solid;
+  writing-mode: horizontal-tb;
+}

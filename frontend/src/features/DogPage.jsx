@@ -29,7 +29,13 @@ export default function DogPage({ dog, defaultOpen = false }) {
             <p>Født: {dog.birthDate}</p>
             <p>Køn: {dog.Sex}</p>
             <p>Race: {dog.breed}</p>
-            <p>Opdrætter information her</p>
+
+            {dog.judgings.map((judging, index) => (
+                <p key={index} className="dog-page__critique">Bedømmelse fra klokken {judging.judgedAt.substring(11)} <br/>
+                    {judging.critique}
+                </p>))}
+
+            <p>Telefon til opdrætter: {dog.breeder.phone}</p>
         </Profile>
     );
 }
