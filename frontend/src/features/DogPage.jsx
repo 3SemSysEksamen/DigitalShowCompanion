@@ -1,11 +1,20 @@
 import Profile from "../components/Profile.jsx"
 import { toImageSrc } from "../utils/imageSrc.js"
+import Badge from "../components/Badge.jsx";
+import RingCard from "../components/RingCard.jsx";
 
 export default function DogPage({ dog, defaultOpen = false }) {
     // ÆNDRET: Blob-konstruktionen er fjernet. toImageSrc returnerer
     // null hvis der ikke er et billede — vi håndterer det i JSX'en.
     const imageSrc = toImageSrc(dog.picture)
-
+    let badges = []
+    if(dog.judgings){
+        dog.judgings.forEach((judging) => {badges.push(judging.grade)})
+    }
+    let rings = []
+    if(dog.DogShowingDTO){
+        dog.DogShowingDTO.forEach((dogShowing) => {rings.push(dogShowing.ringName)})
+    }
     const header = dog.name + " - " + dog.nickName
 
     return (
@@ -14,8 +23,13 @@ export default function DogPage({ dog, defaultOpen = false }) {
             {imageSrc
                 ? <img src={imageSrc} alt={dog.name} />
                 : <p className="text-muted">Intet billede</p>}
-            <p>{dog.birthDate}</p>
-            <p>{dog.sex}</p>
+            {badges.map((badge, index) => (<Badge key={index} type={badge}></Badge>))}
+            {rings.map((ring, index) => (<RingCard key={index} type={ring}></RingCard>))}
+
+            <p>Født: {dog.birthDate}</p>
+            <p>Køn: {dog.Sex}</p>
+            <p>Race: {dog.breed}</p>
+            <p>Opdrætter information her</p>
         </Profile>
     );
 }

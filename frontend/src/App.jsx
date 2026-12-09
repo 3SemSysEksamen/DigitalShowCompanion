@@ -65,8 +65,6 @@ function App() {
         // Hvis ikke, slet de to linjer i den efterfølgende case.
         case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
             const [, , showDayId, , dogId] = route.split('/');
-            console.log(showDayId)
-            console.log(dogId)
             PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
             break;
 
