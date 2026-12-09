@@ -1,15 +1,26 @@
+
 import Button from './Button';
 import LocationBadge from './LocationBadge';
+import FollowButton from './FollowButton.jsx';
 
-export default function RingCard({ ring }) {
+export default function RingCard({ ring, isFollowing, onToggleFollow }) {
     return (
         <article className="ring-card">
-            <LocationBadge label={ring.location.name} />
+            <div className="ring-card__actions">
+                <FollowButton
+                    isFollowing={isFollowing}
+                    onClick={() => onToggleFollow(ring.ringId)}
+                />
+
+                <LocationBadge
+                    label={ring.location.ringLocationName}
+                />
+            </div>
+
             <header className="ring-card__header">
                 <p className="ring-card__start">
                     Start kl. {ring.plannedStart}
                 </p>
-
 
                 <h3 className="ring-card__title">
                     {ring.ringName}
@@ -27,7 +38,6 @@ export default function RingCard({ ring }) {
             <Button
                 className="ring-card__btn"
                 onClick={() => {
-                    console.log("Klikket ring ID:", ring.ringId);
                     window.location.hash = `/ring/${ring.ringId}`;
                 }}
             >
