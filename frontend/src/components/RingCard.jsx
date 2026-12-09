@@ -1,12 +1,23 @@
 import Button from './Button';
 import LocationBadge from './LocationBadge';
 import { formatClock } from '../utils/time';
+import FollowButton from './FollowButton.jsx';
 
 // ring = RingListItemDTO: { ringId, ringName, location: RingLocationDTO, plannedStart, breedNames }
-export default function RingCard({ ring }) {
+export default function RingCard({ ring, isFollowing, onToggleFollow }) {
     return (
         <article className="ring-card">
-            <LocationBadge label={ring.location.ringLocationName} />
+            <div className="ring-card__actions">
+                <FollowButton
+                    isFollowing={isFollowing}
+                    onClick={() => onToggleFollow(ring.ringId)}
+                />
+
+                <LocationBadge
+                    label={ring.location.ringLocationName}
+                />
+            </div>
+
             <header className="ring-card__header">
                 <p className="ring-card__start">Start kl. {formatClock(ring.plannedStart)}</p>
                 <h3 className="ring-card__title">{ring.ringName}</h3>
@@ -20,7 +31,9 @@ export default function RingCard({ ring }) {
 
             <Button
                 className="ring-card__btn"
-                onClick={() => { window.location.hash = `/ring/${ring.ringId}`; }}
+                onClick={() => {
+                    window.location.hash = `/ring/${ring.ringId}`;
+                }}
             >
                 Gå til ringen
             </Button>
