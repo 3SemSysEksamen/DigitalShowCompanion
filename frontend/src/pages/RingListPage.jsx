@@ -1,7 +1,8 @@
 
 import { useEffect, useState } from "react";
-import {getRingList} from "../api/RingApi";
+import { getRingList } from "../api/RingApi";
 import RingCard from "../components/RingCard";
+import RingFilters from "../components/RingFilters";
 import {getFollowedRings, followRing, unfollowRing} from "../api/UserApi.js";
 import { CURRENT_USER_ID } from "../utils/currentUser.js";
 
@@ -50,22 +51,28 @@ export default function RingListPage() {
         return <p>{error}</p>;
     }
 
-    const date = new Date(showDate + "T12:00:00");
-
-
-    const formattedDate = new Intl.DateTimeFormat("da-DK", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    }).format(date);
-
-    const capitalizedDate =
-        formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+    // NYT: guard mod null — new Date("nullT12:00:00") giver Invalid Date,
+    // og Intl.DateTimeFormat.format() kaster på det i nogle browsere.
+    let capitalizedDate = null;
+    if (showDate) {
+        const date = new Date(showDate + "T12:00:00");
+        if (!Number.isNaN(date.getTime())) {
+            const formattedDate = new Intl.DateTimeFormat("da-DK", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }).format(date);
+            capitalizedDate =
+                formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+        }
+    }
 
     // Find all unique locations
+    // Find alle unikke lokationer
+    // RETTET - til DTO navnet, se: RingLocationDTO
     const locations = [...new Set(
-        rings.map((ring) => ring.location.ringLocationName)
+        rings.map((ring) => ring.location.name)
     )];
 
     // add or remove location form filter
@@ -82,10 +89,13 @@ export default function RingListPage() {
     }
 
     // filter rings by chosen locatons
-    const filteredRings = rings.filter((ring) => {
-        return selectedLocations.length === 0 ||
-            selectedLocations.includes(ring.location.ringLocationName);
-    });
+    // NYT: filter er rykket i sit eget component.
+    // Tomt filter = vis alt (matcher RingFilters' "Ryd filtre"-knap).
+    const filteredRings = selectedLocations.length === 0
+        ? rings
+        : rings.filter((ring) =>
+            selectedLocations.includes(ring.location.ringLocationName)
+        );
 
     async function toggleFollow(ringId) {
         try {
@@ -118,38 +128,20 @@ export default function RingListPage() {
         }
     }
 
+
     return (
-        <section>
-            <h1>Ringoversigt</h1>
+        <section className="ring-list-page">
+            <h1>Ringe</h1>
+            {capitalizedDate && (
+                <p className="ring-list__date">{capitalizedDate}</p>
+            )}
 
-            <p className="ring-list__date">
-                {capitalizedDate}
-            </p>
-
-            <div className="ring-filters">
-                <button
-                    type="button"
-                    className="ring-filters__button ring-filters__clear"
-                    onClick={() => setSelectedLocations([])}
-                >
-                    Ryd filter
-                </button>
-
-                {locations.map((location) => (
-                    <button
-                        key={location}
-                        type="button"
-                        className={`ring-filters__button ${
-                            selectedLocations.includes(location)
-                                ? "ring-filters__button--active"
-                                : ""
-                        }`}
-                        onClick={() => toggleLocation(location)}
-                    >
-                        {location}
-                    </button>
-                ))}
-            </div>
+            <RingFilters
+                locations={locations}
+                selected={selectedLocations}
+                onToggle={toggleLocation}
+                onClear={() => setSelectedLocations([])}
+            />
 
             <div className="ring-grid">
                 {filteredRings.map((ring) => (
