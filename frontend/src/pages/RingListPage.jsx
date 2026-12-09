@@ -7,7 +7,7 @@ import {getFollowedRings, followRing, unfollowRing} from "../api/UserApi.js";
 import { CURRENT_USER_ID } from "../utils/currentUser.js";
 
 
-export default function RingListPage() {
+export default function RingListPage({ showDayId }) {
     const [rings, setRings] = useState([]);
     const [showDate, setShowDate] = useState(null);
     const [selectedLocations, setSelectedLocations] = useState([]);
@@ -15,7 +15,8 @@ export default function RingListPage() {
     const [error, setError] = useState(null);
     const [followedRings, setFollowedRings] = useState([]);
 
-    const showDayId = 7;
+
+
 
     useEffect(() => {
         async function fetchRings() {
@@ -41,7 +42,7 @@ export default function RingListPage() {
         }
 
         fetchRings();
-    }, []);
+    }, [showDayId]);
 
     if (loading) {
         return <p>Henter ringoversigt...</p>;
