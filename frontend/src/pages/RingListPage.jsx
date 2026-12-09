@@ -2,6 +2,9 @@
 import { useEffect, useState } from "react";
 import {getRingList} from "../api/RingApi";
 import RingCard from "../components/RingCard";
+import {getFollowedRings, followRing, unfollowRing} from "../api/UserApi.js";
+import { CURRENT_USER_ID } from "../utils/currentUser.js";
+
 
 export default function RingListPage() {
     const [rings, setRings] = useState([]);
@@ -9,6 +12,7 @@ export default function RingListPage() {
     const [selectedLocations, setSelectedLocations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [followedRings, setFollowedRings] = useState([]);
 
     const showDayId = 7;
 
@@ -18,9 +22,14 @@ export default function RingListPage() {
                 setLoading(true);
                 setError(null);
 
-                const data = await getRingList(showDayId);
+                const [data, followedData] = await Promise.all([
+                    getRingList(showDayId),
+                    getFollowedRings(CURRENT_USER_ID)
+                ]);
+
                 setRings(data.rings);
                 setShowDate(data.showDate);
+                setFollowedRings(followedData);
 
             } catch (error) {
                 console.error("Fejl ved hentning af ringe:", error);
@@ -54,12 +63,12 @@ export default function RingListPage() {
     const capitalizedDate =
         formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
 
-    // Find alle unikke lokationer
+    // Find all unique locations
     const locations = [...new Set(
-        rings.map((ring) => ring.location.name)
+        rings.map((ring) => ring.location.ringLocationName)
     )];
 
-    // Tilføj eller fjern en lokation fra filteret
+    // add or remove location form filter
     function toggleLocation(location) {
         if (selectedLocations.includes(location)) {
             setSelectedLocations(
@@ -72,11 +81,42 @@ export default function RingListPage() {
         }
     }
 
-    // Filtrer ringene efter valgte lokationer
+    // filter rings by chosen locatons
     const filteredRings = rings.filter((ring) => {
         return selectedLocations.length === 0 ||
-            selectedLocations.includes(ring.location.name);
+            selectedLocations.includes(ring.location.ringLocationName);
     });
+
+    async function toggleFollow(ringId) {
+        try {
+            const isFollowing = followedRings.some(
+                (ring) => ring.id === ringId
+            );
+
+            if (isFollowing) {
+                await unfollowRing(CURRENT_USER_ID, ringId);
+                setFollowedRings((previous) =>
+                    previous.filter((ring) => ring.id !== ringId)
+                );
+            } else {
+                await followRing(CURRENT_USER_ID, ringId);
+
+                const ring = rings.find((ring) => ring.ringId === ringId);
+
+                setFollowedRings((previous) => [
+                    ...previous,
+                    {
+                        id: ring.ringId,
+                        ringName: ring.ringName,
+                        date: showDate
+                    }
+                ]);
+            }
+        } catch (error) {
+            console.error("Fejl ved ændring af ring-følge:", error);
+            setError("Kunne ikke ændre følge-status.");
+        }
+    }
 
     return (
         <section>
@@ -92,7 +132,7 @@ export default function RingListPage() {
                     className="ring-filters__button ring-filters__clear"
                     onClick={() => setSelectedLocations([])}
                 >
-                    Ryd filtre
+                    Ryd filter
                 </button>
 
                 {locations.map((location) => (
@@ -116,6 +156,10 @@ export default function RingListPage() {
                     <RingCard
                         key={ring.ringId}
                         ring={ring}
+                        isFollowing={followedRings.some(
+                            (followedRing) => followedRing.id === ring.ringId
+                        )}
+                        onToggleFollow={toggleFollow}
                     />
                 ))}
             </div>
