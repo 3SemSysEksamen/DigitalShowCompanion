@@ -5,7 +5,7 @@ import org.example.backend.service.dogService.DogService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/dog")
+@RequestMapping("/api/showday/{showday_id}/dog")
 @CrossOrigin("*")
 public class DogRestController {
     private final DogService dogService;
@@ -16,7 +16,7 @@ public class DogRestController {
 
     @GetMapping("/{dog_id}")
     @ResponseBody
-    public DogDTO findDogById(@PathVariable int dog_id){
-        return dogService.getDogById(dog_id);
+    public DogDTO findDogById(@PathVariable int showday_id, @PathVariable int dog_id){
+        return dogService.getDogById(showday_id, dog_id);
     }
 }
