@@ -1,7 +1,11 @@
+
 import { useEffect, useState } from "react";
 import { getRingList } from "../api/RingApi";
 import RingCard from "../components/RingCard";
 import RingFilters from "../components/RingFilters";
+import {getFollowedRings, followRing, unfollowRing} from "../api/UserApi.js";
+import { CURRENT_USER_ID } from "../utils/currentUser.js";
+
 
 export default function RingListPage({ showDayId }) {
     const [rings, setRings] = useState([]);
@@ -9,6 +13,7 @@ export default function RingListPage({ showDayId }) {
     const [selectedLocations, setSelectedLocations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [followedRings, setFollowedRings] = useState([]);
 
 
 
@@ -19,14 +24,14 @@ export default function RingListPage({ showDayId }) {
                 setLoading(true);
                 setError(null);
 
-                const data = await getRingList(showDayId);
-                // NYT: forsvarende læsning — hvis backend en dag sender en
-                // liste af nulls i stedet for { rings, showDate }, så crasher
-                // vi ikke.
-                // OBS Johan: er RingListDTO faktisk { rings, showDate }?
-                // Bekræft mod RingListDTO.java og fjern fallback. tjek evt postman
-                setRings(Array.isArray(data) ? data : (data.rings ?? []));
-                setShowDate(Array.isArray(data) ? null : (data.showDate ?? null));
+                const [data, followedData] = await Promise.all([
+                    getRingList(showDayId),
+                    getFollowedRings(CURRENT_USER_ID)
+                ]);
+
+                setRings(data.rings);
+                setShowDate(data.showDate);
+                setFollowedRings(followedData);
 
             } catch (error) {
                 console.error("Fejl ved hentning af ringe:", error);
@@ -64,13 +69,14 @@ export default function RingListPage({ showDayId }) {
         }
     }
 
+    // Find all unique locations
     // Find alle unikke lokationer
     // RETTET - til DTO navnet, se: RingLocationDTO
     const locations = [...new Set(
-        rings.map((ring) => ring.location.ringLocationName)
+        rings.map((ring) => ring.location.name)
     )];
 
-    // Tilføj eller fjern en lokation fra filteret
+    // add or remove location form filter
     function toggleLocation(location) {
         if (selectedLocations.includes(location)) {
             setSelectedLocations(
@@ -83,6 +89,7 @@ export default function RingListPage({ showDayId }) {
         }
     }
 
+    // filter rings by chosen locatons
     // NYT: filter er rykket i sit eget component.
     // Tomt filter = vis alt (matcher RingFilters' "Ryd filtre"-knap).
     const filteredRings = selectedLocations.length === 0
@@ -90,6 +97,38 @@ export default function RingListPage({ showDayId }) {
         : rings.filter((ring) =>
             selectedLocations.includes(ring.location.ringLocationName)
         );
+
+    async function toggleFollow(ringId) {
+        try {
+            const isFollowing = followedRings.some(
+                (ring) => ring.id === ringId
+            );
+
+            if (isFollowing) {
+                await unfollowRing(CURRENT_USER_ID, ringId);
+                setFollowedRings((previous) =>
+                    previous.filter((ring) => ring.id !== ringId)
+                );
+            } else {
+                await followRing(CURRENT_USER_ID, ringId);
+
+                const ring = rings.find((ring) => ring.ringId === ringId);
+
+                setFollowedRings((previous) => [
+                    ...previous,
+                    {
+                        id: ring.ringId,
+                        ringName: ring.ringName,
+                        date: showDate
+                    }
+                ]);
+            }
+        } catch (error) {
+            console.error("Fejl ved ændring af ring-følge:", error);
+            setError("Kunne ikke ændre følge-status.");
+        }
+    }
+
 
     return (
         <section className="ring-list-page">
@@ -110,6 +149,10 @@ export default function RingListPage({ showDayId }) {
                     <RingCard
                         key={ring.ringId}
                         ring={ring}
+                        isFollowing={followedRings.some(
+                            (followedRing) => followedRing.id === ring.ringId
+                        )}
+                        onToggleFollow={toggleFollow}
                     />
                 ))}
             </div>
