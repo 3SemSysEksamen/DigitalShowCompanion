@@ -73,7 +73,7 @@ export default function RingListPage({ showDayId }) {
     // Find alle unikke lokationer
     // RETTET - til DTO navnet, se: RingLocationDTO
     const locations = [...new Set(
-        rings.map((ring) => ring.location.name)
+        rings.map((ring) => ring.location.ringLocationName)
     )];
 
     // add or remove location form filter
