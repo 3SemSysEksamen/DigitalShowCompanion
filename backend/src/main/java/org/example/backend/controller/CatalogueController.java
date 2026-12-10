@@ -29,6 +29,7 @@ public class CatalogueController {
         return fciGroupService.getCatalogueForShowDay(showDayId);
     }
 
+
     /** Katalog for Ring **/
     @GetMapping("/show-day/{showDayId}/ring-list")
     public RingListDTO getRingListByShowDayId(@PathVariable int showDayId) {

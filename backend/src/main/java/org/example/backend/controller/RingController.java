@@ -1,6 +1,7 @@
 package org.example.backend.controller;
 
 import org.example.backend.model.dto.ringDTO.RingDetailsDTO;
+import org.example.backend.model.dto.ringDTO.RingListDTO;
 import org.example.backend.service.showService.RingService;
 import org.springframework.web.bind.annotation.*;
 
