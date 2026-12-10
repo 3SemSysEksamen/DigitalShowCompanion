@@ -50,6 +50,16 @@ const ringDog = (dogId, catalogueNumber, judging = NOT_JUDGED) => ({
     actualEntrance: null,
     ...judging,
 });
+// Add this near your EXCELLENT_CK mock:
+const VERY_PROMISING = {
+    grade: 'SAERDELES_LOVENDE',
+    awards: [],
+    classPlacement: 1,
+    hasCk: false,
+    sexPlacement: 1,
+    critique: 'Meget lovende baby.',
+    judgedAt: '2026-11-07T12:10:00'
+};
 
 const EXCELLENT_CK = {
     grade: 'EXCELLENT', awards: ['CK'], classPlacement: 1, hasCk: true,
@@ -73,7 +83,7 @@ export const ringDetails = {
             classes: [
                 {
                     dogClass: 'BABY', sex: 'M', plannedStart: '12:00:00',
-                    dogs: [ringDog(101, 811, EXCELLENT_CK), ringDog(102, 812, VERY_GOOD), ringDog(103, 813)],
+                    dogs: [ringDog(101, 811, VERY_PROMISING), ringDog(102, 812, VERY_GOOD), ringDog(103, 813)],
                 },
                 { dogClass: 'JUNIOR', sex: 'M', plannedStart: '12:30:00', dogs: [] },
                 {
@@ -82,6 +92,7 @@ export const ringDetails = {
                 },
             ],
         },
+
         {
             breedName: 'Welsh Corgi Cardigan',
             classes: [
@@ -89,6 +100,26 @@ export const ringDetails = {
             ],
         },
     ],
+    estimatesByEntryId: {
+        // Hund 101 (Cat 811) er på tid
+        101: {
+            baselineStart: 0,
+            estimatedStart: 0,          // 0 ms forsinkelse
+            plannedDuration: 180000
+        },
+        // Hund 102 (Cat 812)
+        102: {
+            baselineStart: 180000,
+            estimatedStart: 180000,
+            plannedDuration: 180000
+        },
+        // Hund 103 (Cat 813) er 15 minutter forsinket (900.000 ms)
+        103: {
+            baselineStart: 360000,
+            estimatedStart: 900000,
+            plannedDuration: 180000
+        }
+    }
 };
 
 // ---------- Groups (GroupViewDTO[]) ----------
@@ -154,12 +185,62 @@ export const followedDogs = [
     },
 ];
 
-// ---------- Dog page (stub) ----------
 
-export const dogProfile = {
+// ---------- Dog page (Context View) ----------
+// Matcher DogDTO med 'show' scoping (kun denne dags resultater)
+export const dogProfileShowView = {
+    id: 2,
     name: 'Kennelmarke Stambognavn',
-    nickName: 'Fenris',
+    nickname: 'Fenris',
     birthDate: '2024-03-12',
-    sex: 'M',
+    Sex: 'M',
+    breed: 'Lancashire Heeler',
     picture: null,
+    imageUrl: null,
+    breeder: { phone: null, link: null }, // Udfyldes af fallback i komponenten
+    judgings: [
+        { grade: 'EXCELLENT', critique: 'Flot type og bevægelse.', judgedAt: '2026-11-07T12:10:00', hasCk: true },
+        { grade: 'CK', critique: null, judgedAt: '2026-11-07T12:10:00', hasCk: true },
+        null, // Bekræfter null-tolerance
+    ],
+    dogShowingDTOList: [
+        { ringName: 'Ring 4', plannedEntrance: '12:00:00' },
+    ],
+};
+
+// ---------- Dog page (Global History View) ----------
+// Matcher DogDTO fra det nye endpoint (alle bedømmelser)
+// Inkluderer de felter vi bad backend om at tilføje (showName, judgeName)
+export const dogProfileHistoryView = {
+    id: 2,
+    name: 'Kennelmarke Stambognavn',
+    nickname: 'Fenris',
+    birthDate: '2024-03-12',
+    Sex: 'M',
+    breed: 'Lancashire Heeler',
+    picture: null,
+    imageUrl: null,
+    breeder: { phone: '12 34 56 78', link: 'https://opdraetter.dk' }, // Rigtige data
+    dogShowingDTOList: [], // Ingen kommende (denne hund er færdigbedømt)
+    judgings: [
+        // 2026 Show
+        {
+            grade: 'EXCELLENT', critique: 'Fremragende helhed.', judgedAt: '2026-11-07T12:10:00', hasCk: true,
+            showDayId: 7, showName: 'Herning 2026', showDate: '2026-11-07', judgeName: 'Jane Doe', ringName: 'Ring 4'
+        },
+        {
+            grade: 'CK', critique: null, judgedAt: '2026-11-07T12:10:00', hasCk: true,
+            showDayId: 7, showName: 'Herning 2026', showDate: '2026-11-07', judgeName: 'Jane Doe', ringName: 'Ring 4'
+        },
+        // 2025 Show
+        {
+            grade: 'VERY_GOOD', critique: 'Lidt kort i skridtet.', judgedAt: '2025-06-15T10:30:00', hasCk: false,
+            showDayId: 3, showName: 'Vejle 2025', showDate: '2025-06-15', judgeName: 'John Smith', ringName: 'Ring 2'
+        },
+        // 2024 Show
+        {
+            grade: 'GOOD', critique: 'Ung og lovende.', judgedAt: '2024-08-20T11:00:00', hasCk: false,
+            showDayId: 1, showName: 'Roskilde 2024', showDate: '2024-08-20', judgeName: 'Anna Jensen', ringName: 'Ring 1'
+        }
+    ],
 };
