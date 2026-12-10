@@ -34,7 +34,7 @@ export default function DogDetailsPage({ showdayId, dogId }) {
 
         fetchDog()
         return () => { ignore = true }
-    }, [dogId])
+    }, [showdayId, dogId])
 
     // NYT: simpel guard så vi ikke renderer DogPage med null-data.
     if (!dogId) return <p>Ingen hund valgt.</p>
