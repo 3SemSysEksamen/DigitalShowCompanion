@@ -13,7 +13,7 @@ import DogCard from '../components/DogCard';
 import Profile from '../components/Profile';
 
 import GroupAccordion from '../features/GroupAccordion';
-import DogPage from '../features/DogPage';
+import DogPage from '../features/dog/DogPage.jsx';
 import RingHeader from '../features/ring/RingHeader';
 import BreedSection from '../features/ring/BreedSection';
 import DogRow from '../components/DogRow';

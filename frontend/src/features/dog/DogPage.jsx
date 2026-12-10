@@ -1,16 +1,16 @@
-import Profile from "../components/Profile.jsx"
-import { toImageSrc } from "../utils/imageSrc.js"
-import Badge from "../components/Badge.jsx";
-import RingBadge from "../components/RingBadge.jsx";
+import Profile from "../../components/Profile.jsx"
+import { toImageSrc } from "../../utils/imageSrc.js"
+import Badge from "../../components/Badge.jsx";
+import RingBadge from "../../components/RingBadge.jsx";
 //TODO: RingBadge needs to render properly, critique needs conditional rendering
 ///#/showday/2/dog/2 for Dog with judgings but no upcoming showings
 ///#/showday/8/dog/38 for Dog with upcoming showings but no judgings
-export default function DogPage({ dog, defaultOpen = false }) {
+export default function DogPage({ dog = false }) {
     // ÆNDRET: Blob-konstruktionen er fjernet. toImageSrc returnerer
     // null hvis der ikke er et billede — vi håndterer det i JSX'en.
     const imageSrc = toImageSrc(dog.picture)
     let badges = []
-    if(dog.judgings[0].grade !== null){
+    if(dog.judgings[0] !== null){
         dog.judgings.forEach((judging) => {badges.push(judging.grade)})
     }
     let rings = []
