@@ -798,6 +798,25 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 
 .show-details__post + .show-details__post { margin-top: 16px; }
 
+/* Dagens program */
+.program + .program { margin-top: 16px; }
+.program__list { list-style: none; padding: 0; margin: 0; }
+.program__item {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+}
+.program__time {
+  flex: 0 0 56px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Faciliteter */
+.facility-list { padding-left: 20px; margin: 8px 0 16px; }
+.facility-list li + li { margin-top: 4px; }
+
 .show-details__facts {
   display: grid;
   grid-template-columns: max-content 1fr;
