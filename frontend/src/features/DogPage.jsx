@@ -15,7 +15,7 @@ export default function DogPage({ dog, defaultOpen = false }) {
     if(dog.DogShowingDTO){
         dog.DogShowingDTO.forEach((dogShowing) => {rings.push(dogShowing.ringName)})
     }
-    const header = dog.name + " - " + dog.nickName
+    const header =(dog.nickName)? dog.name + " - " + dog.nickName : dog.name
 
     return (
         <Profile title={header}>
