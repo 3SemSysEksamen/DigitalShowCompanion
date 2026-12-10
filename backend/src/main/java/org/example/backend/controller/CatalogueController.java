@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/catalogue")
+@RequestMapping("/api/showday/{showDayId}/catalogue")
 @CrossOrigin(origins = "*") // skal ændres til frontend url
 public class CatalogueController {
 
@@ -29,11 +29,5 @@ public class CatalogueController {
         return fciGroupService.getCatalogueForShowDay(showDayId);
     }
 
-    /** Katalog for Ring **/
-    @GetMapping("/show-day/{showDayId}/ring-list")
-    public RingListDTO getRingListByShowDayId(@PathVariable int showDayId) {
-
-        return ringService.getRingList(showDayId);
-    }
 
 }
