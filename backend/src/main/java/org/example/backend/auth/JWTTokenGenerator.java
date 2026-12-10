@@ -6,7 +6,6 @@ import io.jsonwebtoken.security.Keys;
 import org.example.backend.auth.SecurityConstants;
 import org.example.backend.model.AppUser;
 import org.example.backend.repository.userRepository.AppUserRepository;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
