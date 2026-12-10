@@ -70,6 +70,17 @@ function App() {
         setUserName(null);
         window.location.hash = '#/shows';
     };
+
+    // ApiFetch sender 'auth:expired', når backenden afviser et gammelt token.
+    // Vi nulstiller login-state, men bliver på siden.
+    useEffect(() => {
+        const handleExpired = () => {
+            setToken(null);
+            setUserName(null);
+        };
+        window.addEventListener('auth:expired', handleExpired);
+        return () => window.removeEventListener('auth:expired', handleExpired);
+    }, []);
     
     // Styleguide vises KUN i development
     // Vis styleguide i development
