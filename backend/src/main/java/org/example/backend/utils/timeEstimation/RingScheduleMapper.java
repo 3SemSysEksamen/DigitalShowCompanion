@@ -21,13 +21,14 @@ import java.util.Optional;
 
 @Component
 public class RingScheduleMapper {
-    private final ScheduleCalculator calculator = new ScheduleCalculator();
+    private final ScheduleCalculator calculator;
     private final DogDurationPolicy policy;
 
-    public RingScheduleMapper(DogDurationPolicy policy) {
+    public RingScheduleMapper(ScheduleCalculator calculator, DogDurationPolicy policy) {
+        this.calculator = calculator;
         this.policy = policy;
     }
-    
+
     public Optional<ScheduleResult> calculateForRing(Ring ring, List<DogShowing> showings) {
         return ringStart(ring).map(start -> {
             List<ScheduledEntry> inputs = orderShowings(ring, showings).stream()
