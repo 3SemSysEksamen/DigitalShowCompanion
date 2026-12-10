@@ -41,7 +41,7 @@ class GlobalExceptionHandlerTest {
             .build();
 
     @Test
-    void notFound_giver404MedBeskedenSomDetail() throws Exception {
+    void notFound_returns404WithMessageAsDetail() throws Exception {
         mockMvc.perform(get("/test/dog/7"))
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
@@ -50,14 +50,14 @@ class GlobalExceptionHandlerTest {
     }
 
     @Test
-    void ugyldigtTalIStien_giver400() throws Exception {
+    void invalidNumberInPath_returns400() throws Exception {
         mockMvc.perform(get("/test/dog/abc"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("Ugyldig værdi 'abc' for 'dogId'."));
     }
 
     @Test
-    void uventetFejl_giver500UdenAtLækkeDenInterneBesked() throws Exception {
+    void unexpectedError_returns500WithoutLeakingInternalMessage() throws Exception {
         mockMvc.perform(get("/test/boom"))
                 .andExpect(status().isInternalServerError())
                 .andExpect(jsonPath("$.detail").value("Der opstod en uventet fejl på serveren."))

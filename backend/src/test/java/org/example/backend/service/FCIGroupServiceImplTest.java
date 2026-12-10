@@ -26,7 +26,7 @@ class FCIGroupServiceImplTest {
     @InjectMocks FCIGroupServiceImpl fciGroupService;
 
     @Test
-    void katalogForUkendtUdstillingsdag_kasterShowDayNotFound() {
+    void catalogueForUnknownShowDay_throwsShowDayNotFound() {
         // Gav tidligere et tomt katalog, som frontenden viste som "ikke offentliggjort endnu"
         when(showDayService.findShowDayById(42)).thenThrow(new ShowDayNotFoundException(42));
 

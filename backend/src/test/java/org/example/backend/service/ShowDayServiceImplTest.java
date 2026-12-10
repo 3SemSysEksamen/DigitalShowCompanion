@@ -21,7 +21,7 @@ class ShowDayServiceImplTest {
     @InjectMocks ShowDayServiceImpl showDayService;
 
     @Test
-    void ukendtUdstillingsdag_kasterShowDayNotFound() {
+    void unknownShowDay_throwsShowDayNotFound() {
         // Kastede tidligere en rå RuntimeException, som gav 500 i stedet for 404
         when(showDayRepository.findById(42)).thenReturn(Optional.empty());
 

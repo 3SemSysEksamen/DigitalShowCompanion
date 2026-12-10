@@ -30,7 +30,7 @@ class EntryServiceImplTest {
     @InjectMocks EntryServiceImpl entryService;
 
     @Test
-    void ukendtRace_kasterBreedNotFound_foerTilmeldingerSlaasOp() {
+    void unknownBreed_throwsBreedNotFoundBeforeLookingUpEntries() {
         when(breedService.findById(99)).thenThrow(new BreedNotFoundException(99));
 
         assertThatThrownBy(() -> entryService.getEntryBreedDTO(1, 99))
@@ -39,7 +39,7 @@ class EntryServiceImplTest {
     }
 
     @Test
-    void raceUdenTilmeldinger_kasterEntryNotFound() {
+    void breedWithoutEntries_throwsEntryNotFound() {
         when(breedService.findById(5)).thenReturn(new Breed());
         when(entryRepository.findByShowDay_IdAndDog_Breed_Id(anyInt(), anyInt())).thenReturn(List.of());
 
