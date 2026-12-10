@@ -96,13 +96,16 @@ function App() {
 
         case /^#\/ring\/\d+$/.test(route): {
             const ringId = Number(route.split('/')[2]);
-            PageComponent = <RingDetailsPage ringId={ringId} />;
+            PageComponent = <RingDetailsPage ringId={ringId}/>;
+            break;
+        }
         
             // fx #/showday/7/ring/12
         case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
             const [, , showDayId, , ringId] = route.split('/');
-            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)} />;
+            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)}/>;
             break;
+        }
 
         case /^#\/showday\/\d+\/dog\/\d+$/.test(route): {
             const [, , showDayId, , dogId] = route.split('/');
