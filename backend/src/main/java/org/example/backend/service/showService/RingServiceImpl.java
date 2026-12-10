@@ -61,6 +61,7 @@ public class RingServiceImpl implements RingService {
                 .findByJudgingBlock_Ring_IdAndRole(ringId, StaffRole.dommer)
                 .stream()
                 .map(staffMapper::toJudgeDTO)
+                .distinct()
                 .toList();
         return ringMapper.toDetails(ring, showings, judges);
     }
