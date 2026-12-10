@@ -2,9 +2,11 @@ import Button from './Button';
 import LocationBadge from './LocationBadge';
 import { formatClock } from '../utils/time';
 import FollowButton from './FollowButton.jsx';
+import { useShowDayId } from '../context/ShowDayContext.jsx';
 
 // ring = RingListItemDTO: { ringId, ringName, location: RingLocationDTO, plannedStart, breedNames }
-export default function RingCard({ ring, showDayId, isFollowing, onToggleFollow }) {
+export default function RingCard({ ring, isFollowing, onToggleFollow }) {
+    const showDayId = useShowDayId();
     return (
         <article className="ring-card">
             <div className="ring-card__actions">
