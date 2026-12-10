@@ -9,6 +9,7 @@ import BreedEntryPage from "./pages/BreedEntryPage.jsx";
 import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 import ShowsPage from "./pages/ShowPage.jsx";
 import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
+import { ShowDayProvider } from "./context/ShowDayContext.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -39,6 +40,10 @@ function App() {
     if (route === '#/styleguide' && import.meta.env.DEV) {
         return <StyleGuide />;
     }
+
+    // Hvis URL'en starter med #/showday/:id, gøres id'et tilgængeligt for hele appen.
+    const showDayMatch = route.match(/^#\/showday\/(\d+)/);
+    const currentShowDayId = showDayMatch ? Number(showDayMatch[1]) : null;
 
     // Router logic
     let PageComponent;
@@ -102,12 +107,12 @@ function App() {
     }
 
     return (
-        <>
+        <ShowDayProvider showDayId={currentShowDayId}>
             <Navbar />
             <main className="app-container">
                 {PageComponent}
             </main>
-        </>
+        </ShowDayProvider>
     );
 }
 
