@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import {useMemo} from 'react';
 import Accordion from '../../components/Accordion.jsx';
 import DogHistoryRow from './DogHistoryRow.jsx';
 
@@ -10,11 +10,7 @@ import DogHistoryRow from './DogHistoryRow.jsx';
  * (Ellers vil grupperingen fejle og vise "Ukendt show").
  */
 export default function DogHistory({ judgings = [] }) {
-    import {useMemo} from 'react';
-    import Accordion from '../../components/Accordion.jsx';
-    import DogHistoryRow from './DogHistoryRow.jsx';
 
-    export default function DogHistory({judgings = []}) {
 
         // 1. Filtrer nulls fra backend væk
         const validJudgings = judgings.filter(Boolean);
@@ -68,4 +64,3 @@ export default function DogHistory({ judgings = [] }) {
             </div>
         );
     }
-}
