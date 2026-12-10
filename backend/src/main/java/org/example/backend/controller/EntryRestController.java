@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/showday/{showDayId}")
+@CrossOrigin(origins = "*")
 public class EntryRestController {
 
     private final EntryService entryService;

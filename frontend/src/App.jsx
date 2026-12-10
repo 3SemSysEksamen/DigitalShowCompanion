@@ -55,10 +55,12 @@ function App() {
             break;
         }
 
-        case /^#\/ring\/\d+$/.test(route):
-            const ringId = Number(route.split('/')[2]);
-            PageComponent = <RingDetailsPage ringId={ringId} />;
+        // fx #/showday/7/ring/12
+        case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
+            const [, , showDayId, , ringId] = route.split('/');
+            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)} />;
             break;
+        }
 
         // NYT: #/dog/:id — samme mønster som ring-ruten ovenfor.
         // ÅBENT SPØRGSMÅL: Skal den gamle `#/dog` (uden id) stadig virke?
@@ -66,13 +68,6 @@ function App() {
         case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
             const [, , showDayId, , dogId] = route.split('/');
             PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
-            break;
-
-        // Beholdes så #/dog ikke falder til GroupsPage.
-        // ÅBENT SPØRGSMÅL: Skal vi redirecte til #/groups i stedet, nu hvor
-        // den ikke længere har et id at slå op på?
-        case route === '#/dog':
-            PageComponent = <DogDetailsPage dog_id={2}/>;
             break;
 
         case route === '#/follows':
