@@ -1,7 +1,9 @@
 export default function Badge({ type, children }) {
     // mapper backend Enum string til CSS klassen
     const typeToClass = {
-        // TODO: puppies
+        'SAERDELES_LOVENDE': 'badge--very-promising',
+        'LOVENDE' : 'badge--promising',
+        'MINDRE_LOVENDE' : 'badge--less-promising',
         'EXCELLENT': 'badge--excellent',
         'VERY_GOOD': 'badge--very-good',
         'GOOD': 'badge--good',

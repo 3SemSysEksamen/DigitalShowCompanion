@@ -271,6 +271,9 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   text-transform: uppercase;
 }
 
+.badge--very-promising { background-color: #f6aacc; color: white; } /* Pastel Pink */
+.badge--promising { background-color: #acd2ef; color: white; } /* Baby Blå */
+.badge--less-promising { background-color: #e3d1a8; color: white; } /* Gul - samme som sufficient */
 .badge--excellent { background-color: #e38e8e; color: white; } /* Rød */
 .badge--very-good { background-color: #7ca1c7; color: white; } /* Blå */
 .badge--good { background-color: #96c099; color: white; } /* Grøn */
