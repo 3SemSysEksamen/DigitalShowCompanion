@@ -1,47 +1,54 @@
-import Profile from "../../components/Profile.jsx"
-import { toImageSrc } from "../../utils/imageSrc.js"
-import Badge from "../../components/Badge.jsx";
-import RingBadge from "../../components/RingBadge.jsx";
-//TODO: RingBadge needs to render properly, critique needs conditional rendering
-///#/showday/2/dog/2 for Dog with judgings but no upcoming showings
-///#/showday/8/dog/38 for Dog with upcoming showings but no judgings
-export default function DogPage({ dog = false }) {
-    // ÆNDRET: Blob-konstruktionen er fjernet. toImageSrc returnerer
-    // null hvis der ikke er et billede — vi håndterer det i JSX'en.
-    const imageSrc = toImageSrc(dog.picture)
-    let badges = []
-    if(dog.judgings[0] !== null){
-        dog.judgings.forEach((judging) => {badges.push(judging.grade)})
-    }
-    let rings = []
-    if(dog.dogShowingDTOList.length !== 0){
-        dog.dogShowingDTOList.forEach((dogShowing) => {rings.push(dogShowing.ringName)})
-    }
-    const header =(dog.nickname)? dog.name + " - " + dog.nickname : dog.name
+import Profile from '../../components/Profile.jsx';
+import DefinitionList from '../../components/DefinitionList.jsx';
+import { toImageSrc } from '../../utils/imageSrc.js';
+import DogJudgingBadges from './DogJudgingBadges.jsx';
+import DogRingBadges from './DogRingBadges.jsx';
+import DogCritiqueDialog from './DogCritiqueDialog.jsx';
+import DogBreederContact from './DogBreederContact.jsx';
+import DogHistory from './DogHistory.jsx';
+
+/**
+ * Detaljeside for én hund.
+ *
+ * @param {Object} dog - DogDTO
+ * @param {'show' | 'history'} viewMode - Afgør om vi viser dagens resultater eller hele historikken.
+ */
+export default function DogPage({ dog, viewMode = 'show' }) {
+    if (!dog) return null;
+
+    const imageSrc = dog.picture ? toImageSrc(dog.picture) : dog.imageUrl;
+    const nickname = dog.nickname ?? dog.nickName;
+    const sex = dog.Sex ?? dog.sex;
+    const title = nickname ? `${dog.name} - ${nickname}` : dog.name;
 
     return (
-        <Profile title={header}>
-            {/* ÆNDRET: img fik et rigtigt src-attribut. Før sad URL'en i alt. */}
+        <Profile title={title}>
             {imageSrc
                 ? <img src={imageSrc} alt={dog.name} />
                 : <p className="text-muted">Intet billede</p>}
-            {/*rendering of award badges*/}
-            {badges.map((badge, index) => (<Badge key={index} type={badge}></Badge>))}
-            {/*rendering of ring badges*/}
-            {rings.map((ring, index) => (<RingBadge key={index} type={ring}></RingBadge>))}
 
-            <p>Født: {dog.birthDate}</p>
-            <p>Køn: {dog.Sex}</p>
-            <p>Race: {dog.breed}</p>
+            <DefinitionList items={[
+                { term: 'Født',  description: dog.birthDate },
+                { term: 'Køn',   description: sex },
+                { term: 'Race',  description: dog.breed },
+            ]} />
 
-            {/*critique rendering*/}
-            {dog.judgings.map((judging, index) => (
-                <p key={index} className="dog-page__critique">Bedømmelse fra klokken&nbsp;
-                    { new Date(judging.judgedAt).toLocaleTimeString() } <br/>
-                    {judging.critique}
-                </p>))}
+            {viewMode === 'show' ? (
+                // View 1: Dagens udstilling
+                <>
+                    <DogJudgingBadges judgings={dog.judgings} />
+                    <DogRingBadges showings={dog.dogShowingDTOList} />
 
-            <p>Telefon til opdrætter: {dog.breeder.phone}</p>
+                    <div className="dog-page__actions">
+                        <DogCritiqueDialog judgings={dog.judgings} />
+                    </div>
+                </>
+            ) : (
+                // View 2: Global historik
+                <DogHistory judgings={dog.judgings} />
+            )}
+
+            <DogBreederContact breeder={dog.breeder} />
         </Profile>
     );
 }
