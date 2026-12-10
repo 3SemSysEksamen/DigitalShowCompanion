@@ -1,9 +1,7 @@
 package org.example.backend.exceptions;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
-
-@ResponseStatus(HttpStatus.NOT_FOUND)
-public class ShowNotFoundException extends RuntimeException {
-    public ShowNotFoundException(String message) { super(message); }
+public class ShowNotFoundException extends ResourceNotFoundException {
+    public ShowNotFoundException(int id) {
+        super("Udstillingen med id " + id + " findes ikke.");
+    }
 }
