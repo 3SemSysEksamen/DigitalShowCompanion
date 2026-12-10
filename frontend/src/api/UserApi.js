@@ -6,17 +6,17 @@
 // skal de rettes til at læse `err.status` (samme som ApiError-status).
 import { apiFetch } from "./ApiFetch.js";
 
-const BASE_URL = "/api/users";
+const BASE_URL = "/api/user";
 
 export async function getFollowedDog(userId) {
     // apiFetch returnerer allerede JSON (eller null ved 204).
-    return apiFetch(`${BASE_URL}/${userId}/follows`);
+    return apiFetch(`${BASE_URL}/${userId}/dog-follow`);
 }
 
 export async function followDog(userId, dogId) {
     // POST giver 204 No Content — apiFetch returnerer null.
     // Vi kaster ikke hvis det lykkes; fejl kaster ApiError automatisk.
-    return apiFetch(`${BASE_URL}/${userId}/follows/${dogId}`, { method: "POST" });
+    return apiFetch(`${BASE_URL}/${userId}/dog-follow/${dogId}`, { method: "POST" });
 }
 
 export async function unfollowDog(userId, dogId) {

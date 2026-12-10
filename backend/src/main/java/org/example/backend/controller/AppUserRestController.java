@@ -9,46 +9,46 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/user/{userId}")
 @CrossOrigin("*")
-public class AppUserController {
+public class AppUserRestController {
 
     private final AppUserService appUserService;
 
-    public AppUserController(AppUserService appUserService) {
+    public AppUserRestController(AppUserService appUserService) {
         this.appUserService = appUserService;
     }
 
-    @PostMapping("/{userId}/dog-follows/{dogId}")
+    @PostMapping("/dog-follow/{dogId}")
     public ResponseEntity<Void> followDog(@PathVariable int userId, @PathVariable int dogId) {
         appUserService.followDog(userId, dogId);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/{userId}/dog-follows/{dogId}")
+    @DeleteMapping("/dog-follow/{dogId}")
     public ResponseEntity<Void> unfollowDog(@PathVariable int userId, @PathVariable int dogId) {
         appUserService.unfollowDog(userId, dogId);
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/{userId}/dog-follows")
+    @GetMapping("/dog-follow")
     public List<FollowedDogDTO> getFollowedDogs(@PathVariable int userId) {
         return appUserService.getFollowedDogs(userId);
     }
 
-    @PostMapping("/{userId}/ring-follows/{ringId}")
+    @PostMapping("/ring-follow/{ringId}")
     public ResponseEntity<Void> followRing(@PathVariable int userId, @PathVariable int ringId){
         appUserService.followRing(userId, ringId);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/{userId}/ring-follows/{ringId}")
+    @DeleteMapping("/ring-follow/{ringId}")
     public ResponseEntity<Void> unfollowRing(@PathVariable int userId, @PathVariable int ringId){
         appUserService.unfollowRing(userId, ringId);
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/{userId}/ring-follows")
+    @GetMapping("/ring-follow")
     public List<FollowedRingDTO> getFollowedRings(@PathVariable int userId) {
         return appUserService.getFollowedRings(userId);
     }
