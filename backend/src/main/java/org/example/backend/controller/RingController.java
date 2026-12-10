@@ -5,7 +5,7 @@ import org.example.backend.service.showService.RingService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/ring")
+@RequestMapping("/api/showday/{showDayId}/ring")
 @CrossOrigin(origins = "*") // TODO: skal ændres til frontend origin
 public class RingController {
 
@@ -17,7 +17,7 @@ public class RingController {
 
 
 
-    @GetMapping("/rings/{ringId}")
+    @GetMapping("/{ringId}")
     public RingDetailsDTO getRingDetails(@PathVariable int ringId) {
         return ringService.getRingDetails(ringId);
     }
