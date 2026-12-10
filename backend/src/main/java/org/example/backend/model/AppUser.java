@@ -3,7 +3,7 @@ package org.example.backend.model;
 import jakarta.persistence.*;
 import org.example.backend.model.address.Country;
 import org.example.backend.model.enums.AppUserRole;
-
+import org.example.backend.model.show.Ring;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -38,6 +38,14 @@ public class AppUser {
     joinColumns = @JoinColumn(name = "app_user_id"),
     inverseJoinColumns = @JoinColumn(name = "dog_id"))
     private Set<Dog> dogsIFollow = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "ring_follow",
+            joinColumns = @JoinColumn(name = "app_user_id"),
+            inverseJoinColumns = @JoinColumn(name = "ring_id")
+    )
+    private Set<Ring> ringsIFollow = new HashSet<>();
 
     public int getId() {
         return id;
@@ -101,5 +109,13 @@ public class AppUser {
 
     public void setDogsIFollow(Set<Dog> dogsIFollow) {
         this.dogsIFollow = dogsIFollow;
+    }
+
+    public Set<Ring> getRingsIFollow() {
+        return ringsIFollow;
+    }
+
+    public void setRingsIFollow(Set<Ring> ringsIFollow) {
+        this.ringsIFollow = ringsIFollow;
     }
 }

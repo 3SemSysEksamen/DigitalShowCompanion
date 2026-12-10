@@ -64,5 +64,12 @@ public class RingServiceImpl implements RingService {
                 .toList();
         return ringMapper.toDetails(ring, showings, judges);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Ring getRingEntityById(int ringId) {
+        return ringRepo.findById(ringId)
+                .orElseThrow(() -> new RingNotFoundException("Ring " + ringId));
+    }
 }
 
