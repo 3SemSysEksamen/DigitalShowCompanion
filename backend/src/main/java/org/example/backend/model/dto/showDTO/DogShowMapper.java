@@ -74,16 +74,6 @@ public class DogShowMapper {
                 posts
         );
     }
-
-    // ---------- Hjælper ----------
-    // "7000 Fredericia", eller null hvis noget i kæden mangler
-    private String cityOf(Venue venue) {
-        if (venue == null || venue.getAddress() == null || venue.getAddress().getPostalCode() == null) {
-            return null;
-        }
-        PostalCode pc = venue.getAddress().getPostalCode();
-        return pc.getPostalCodeName() + " " + pc.getCity();
-    }
 }
 
 
