@@ -26,7 +26,7 @@ class TimeEstimationServiceImplTest {
     @InjectMocks TimeEstimationServiceImpl timeEstimationService;
 
     @Test
-    void ringUdenTidsplan_giverTomListeIkkeNull() {
+    void ringWithoutSchedule_returnsEmptyListNotNull() {
         // null blev til en tom HTTP-body, som frontendens response.json() fejler på
         Ring ring = mock(Ring.class);
         when(ring.getJudgingBlocks()).thenReturn(List.of());
