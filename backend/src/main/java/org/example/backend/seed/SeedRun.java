@@ -389,7 +389,7 @@ class SeedRun {
         u.setDogsIOwn(new HashSet<>());
         u.setDogsIFollow(new HashSet<>());
         if (random.nextDouble() < 0.20) {
-            u.seteMail(uniqueEmail(u.getName()));
+            u.setEmail(uniqueEmail(u.getName()));
             u.setPasswordHash(passwordHash);
         }
         em.persist(u);
@@ -411,7 +411,7 @@ class SeedRun {
     private void seedTestUsers(ShowBuilder builder) {
         AppUser admin = new AppUser();
         admin.setName("DKK Admin");
-        admin.seteMail("admin@dkk.test");
+        admin.setEmail("admin@dkk.test");
         admin.setPasswordHash(passwordHash);
         admin.setRole(AppUserRole.admin);
         admin.setNationality(countries.get("DK"));
@@ -422,7 +422,7 @@ class SeedRun {
         List<Dog> featured = builder.featuredDogs();
         AppUser owner = new AppUser();
         owner.setName("Test Hundeejer");
-        owner.seteMail("ejer@dkk.test");
+        owner.setEmail("ejer@dkk.test");
         owner.setPasswordHash(passwordHash);
         owner.setRole(AppUserRole.hundeejer);
         owner.setNationality(countries.get("DK"));
@@ -432,7 +432,7 @@ class SeedRun {
 
         AppUser follower = new AppUser();
         follower.setName("Test Følger");
-        follower.seteMail("foelger@dkk.test");
+        follower.setEmail("foelger@dkk.test");
         follower.setPasswordHash(passwordHash);
         follower.setRole(AppUserRole.bruger);
         follower.setNationality(countries.get("DK"));
@@ -442,7 +442,7 @@ class SeedRun {
 
         // Nogle af de almindelige brugere med login følger også et par hunde
         for (AppUser u : owners) {
-            if (u.geteMail() != null && random.nextDouble() < 0.3 && !usedDogs.isEmpty()) {
+            if (u.getEmail() != null && random.nextDouble() < 0.3 && !usedDogs.isEmpty()) {
                 int n = 1 + random.nextInt(4);
                 for (int i = 0; i < n; i++) {
                     u.getDogsIFollow().add(usedDogs.get(random.nextInt(usedDogs.size())).entity);

@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import GroupsPage from './pages/GroupsPage';
@@ -17,6 +18,7 @@ import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
 // Slet ikke noget her — bare gå til http://localhost:5173/styleguide
 // ------------------------------------------------------------------
 // (DEAD CODE, fjernet — se note nedenfor)
+import LoginPage from './pages/LoginPage';
 
 // zero-dependency hash router
 function useHashRoute() {
@@ -31,20 +33,56 @@ function useHashRoute() {
     return route;
 }
 
-
 function App() {
     const route = useHashRoute();
 
-    // Styleguide vises KUN i development
+    const [token, setToken] = useState(
+        sessionStorage.getItem('jwtToken')
+    );
+
+    const getUserNameFromToken = (jwtToken) => {
+        if (!jwtToken) return null;
+
+        try {
+            const payload = JSON.parse(atob(jwtToken.split('.')[1]));
+            return payload.app_user_name;
+        } catch {
+            return null;
+        }
+    };
+
+    const [userName, setUserName] = useState(
+        getUserNameFromToken(sessionStorage.getItem('jwtToken'))
+    );
+
+    const handleLogin = (jwtToken) => {
+        sessionStorage.setItem('jwtToken', jwtToken);
+        setToken(jwtToken);
+        setUserName(getUserNameFromToken(jwtToken));
+
+        window.location.hash = '#/shows';
+    };
+
+    const handleLogout = () => {
+        sessionStorage.removeItem('jwtToken');
+        setToken(null);
+        setUserName(null);
+        window.location.hash = '#/shows';
+    };
+
+    // Vis styleguide i development
     if (route === '#/styleguide' && import.meta.env.DEV) {
         return <StyleGuide />;
+    }
+
+    if (route === '#/login') {
+        return <LoginPage onLogin={handleLogin} />;
     }
 
     // Router logic
     let PageComponent;
 
     switch (true) {
-
         case route === '#/shows':
             PageComponent = <ShowsPage />;
             break;
@@ -55,45 +93,38 @@ function App() {
             break;
         }
 
-        case /^#\/ring\/\d+$/.test(route):
+        case /^#\/ring\/\d+$/.test(route): {
             const ringId = Number(route.split('/')[2]);
             PageComponent = <RingDetailsPage ringId={ringId} />;
             break;
+        }
 
-        // NYT: #/dog/:id — samme mønster som ring-ruten ovenfor.
-        // ÅBENT SPØRGSMÅL: Skal den gamle `#/dog` (uden id) stadig virke?
-        // Hvis ikke, slet de to linjer i den efterfølgende case.
-        case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
+        case /^#\/showday\/\d+\/dog\/\d+$/.test(route): {
             const [, , showDayId, , dogId] = route.split('/');
             PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
             break;
+        }
 
-        // Beholdes så #/dog ikke falder til GroupsPage.
-        // ÅBENT SPØRGSMÅL: Skal vi redirecte til #/groups i stedet, nu hvor
-        // den ikke længere har et id at slå op på?
         case route === '#/dog':
-            PageComponent = <DogDetailsPage dog_id={2}/>;
+            PageComponent = <DogDetailsPage dog_id={2} />;
             break;
 
         case route === '#/follows':
             PageComponent = <FollowedDogPage />;
             break;
 
-        // fx #/showday/7/breed/420
         case /^#\/showday\/\d+\/breed\/\d+$/.test(route): {
             const [, , showDayId, , breedId] = route.split('/');
             PageComponent = <BreedEntryPage showDayId={Number(showDayId)} breedId={Number(breedId)} />;
             break;
         }
 
-        // fx #/showday/7/groups
         case /^#\/showday\/\d+\/groups$/.test(route): {
             const showDayId = Number(route.split('/')[2]);
             PageComponent = <GroupsPage showDayId={showDayId} />;
             break;
         }
 
-        // fx #/showday/7/rings
         case /^#\/showday\/\d+\/rings$/.test(route): {
             const showDayId = Number(route.split('/')[2]);
             PageComponent = <RingListPage showDayId={showDayId} />;
@@ -101,14 +132,13 @@ function App() {
         }
 
         default:
-            // Fallback hvis hash er tom eller ukendt
             PageComponent = <ShowsPage />;
             break;
     }
 
     return (
         <>
-            <Navbar />
+            <Navbar userName={userName} onLogout={handleLogout} />
             <main className="app-container">
                 {PageComponent}
             </main>
