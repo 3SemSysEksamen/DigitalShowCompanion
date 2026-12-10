@@ -63,9 +63,9 @@ function App() {
         // NYT: #/dog/:id — samme mønster som ring-ruten ovenfor.
         // ÅBENT SPØRGSMÅL: Skal den gamle `#/dog` (uden id) stadig virke?
         // Hvis ikke, slet de to linjer i den efterfølgende case.
-        case /^#\/dog\/\d+$/.test(route):
-            const dogId = Number(route.split('/')[2]);
-            PageComponent = <DogDetailsPage dogId={dogId} />;
+        case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
+            const [, , showDayId, , dogId] = route.split('/');
+            PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
             break;
 
         // Beholdes så #/dog ikke falder til GroupsPage.

@@ -33,7 +33,7 @@ public class DogMapper {
         this.dogShowingMapper = dogShowingMapper;
     }
 
-    public DogDTO dogToDTO(Dog dog){
+    public DogDTO dogToDTO(int showdayId, Dog dog){
         List<DogShowing> dogShowingList = new ArrayList<>();
         for(Entry entry: dog.getEntryList()){
             dogShowingList.addAll(entry.getDogShowings());
@@ -41,9 +41,13 @@ public class DogMapper {
         List<JudgingDTO> judgingDTOList = new ArrayList<>();
         List<DogShowingDTO> dogShowingDTOList = new ArrayList<>();
         for(DogShowing dogShowing: dogShowingList){
-            judgingDTOList.add(judgingMapper.toDTO(dogShowing.getJudging()));
-            if(dogShowing.getJudging() == null){
-                dogShowingDTOList.add(dogShowingMapper.DogShowingToDto(dogShowing));
+
+            if(dogShowing.getEntry().getShowDay().getId() == showdayId){
+                judgingDTOList.add(judgingMapper.toDTO(dogShowing.getJudging()));
+
+                if(dogShowing.getJudging() == null){
+                    dogShowingDTOList.add(dogShowingMapper.DogShowingToDto(dogShowing));
+                }
             }
         }
 
