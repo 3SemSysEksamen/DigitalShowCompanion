@@ -31,7 +31,7 @@ body {
    2. LAYOUT & CONTAINERS
    ========================================= */
 .app-container {
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -39,7 +39,8 @@ body {
 /* Top Nav Bar */
 .navbar {
   background-color: var(--color-bg-card);
-  padding: 15px 20px;
+  height: 70px;
+  padding: 0 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -74,6 +75,7 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   font-family: inherit;
   font-size: 0.9rem;
   transition: background-color 0.2s;
+  text-decoration: none;
 }
 
 .btn:hover {
@@ -88,14 +90,6 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 
 .btn--outline:hover {
   background-color: #f0f0f0;
-}
-
-.badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  font-weight: 600;
 }
 
 .badge--light {
@@ -153,10 +147,10 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 .accordion__header {
   width: 100%;
   background: none;
-  border: none;
+  border: none; /* Vigtigt */
   padding: 15px;
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; /* Dette skubber chevron til højre */
   align-items: center;
   cursor: pointer;
   font-family: inherit;
@@ -242,6 +236,25 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   margin-left: auto; /* knappen er altid til højre */
 }
 
+/* Hele rækken fører til hundesiden */
+.dog-row--clickable {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dog-row--clickable:hover {
+  background-color: #f6f4f1;
+}
+
+.dog-row--clickable:hover .dog-row__name {
+  color: var(--color-primary);
+}
+
+.dog-row--clickable:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* =========================================
    8. NAVBAR ADDITIONS
    ========================================= */
@@ -263,7 +276,13 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 
 .navbar__actions {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar__username {
+  display: flex;
+  align-items: center;
 }
 
 /* =========================================
@@ -288,35 +307,81 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 /* =========================================
    10. RING CARDS & GRID
    ========================================= */
+
 .ring-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
 }
 
 .ring-card {
   background-color: var(--color-bg-card);
   border-radius: 8px;
   padding: 20px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
 }
 
+
+.ring-card__actions {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: max-content;
+  z-index: 1;
+}
+
+.ring-card__actions .follow-button {
+  display: inline-flex;
+  width: auto;
+  white-space: nowrap;
+}
+
+
+.ring-card__location-badge {
+  background-color: rgba(128, 128, 128, 0.35);
+  color: #222222;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+
 .ring-card__header {
+  margin-top: 0;
   margin-bottom: 15px;
+  max-width: calc(100% - 130px);
 }
 
 .ring-card__title {
-  font-size: 1.25rem;
-  margin-bottom: 5px;
+  font-size: 2rem;
+  margin-bottom: 0;
+  font-weight: 600;
 }
+
+.ring-card__start {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
 
 .ring-card__breed-list {
   list-style-type: disc;
   padding-left: 20px;
   margin-bottom: 20px;
-  flex-grow: 1; /* Knappen er altid i bunden */
+  flex-grow: 1;
   color: var(--color-text-muted);
 }
 
@@ -324,9 +389,12 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   margin-bottom: 5px;
 }
 
+
 .ring-card__btn {
   width: 100%;
+  margin-top: auto;
 }
+
 
 /* =========================================
    11. MISC
@@ -385,6 +453,9 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  list-style: none;
+  padding: 0;       /* browsers tilføjer default left-padding til ULs */
+  margin: 0;
 }
 
 /* =========================================
@@ -400,4 +471,505 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   border-radius: 4px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+/* =========================================
+   14. RING LIST PAGE
+   ========================================= */
+
+.ring-list__date {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-top: -10px;
+  margin-bottom: 24px;
+}
+
+.ring-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.ring-filters__button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: white;
+  color: var(--color-text-main);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.ring-filters__button:hover {
+  background-color: #f2f2f2;
+}
+
+.ring-filters__button--active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.ring-filters__button--active:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.ring-filters__clear:hover {
+  background-color: #f2f2f2;
+}
+
+
+/* =========================================
+   15. TABS
+   ========================================= */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tabs__tab {
+  background-color: white;
+  color: var(--color-text-main);
+  border: 1px solid var(--color-border);
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.tabs__tab--active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.tabs__tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   16. DOG CARDS & GRID
+   ========================================= */
+.dog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.dog-card {
+  position: relative;
+  background-color: var(--color-bg-card);
+  border: 5px solid var(--color-border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.dog-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.dog-card--male { border-color: #3E6DB8; }               /* Blå = han */
+.dog-card--female { border-color: var(--color-primary); } /* Rød = tæve */
+
+.dog-card__image {
+  width: 75%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #e0e0e0;
+  margin-bottom: 12px;
+}
+
+.dog-card__image--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  width: 75%; /* Matcher .dog-card__image */
+  aspect-ratio: 4 / 3;
+  background-color: #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.dog-card__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.dog-card__cat-num {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.dog-card__detail { line-height: 1.2; }
+
+.dog-card__muted { color: var(--color-text-muted); font-size: 0.85rem; }
+
+.status-badge {
+  margin-top: 16px;
+  padding: 6px 20px;
+  border-radius: 6px;
+  background-color: #b3b3b3;
+  color: white;
+  text-transform: uppercase;
+}
+
+.status-badge--judged { background-color: #96c099; }
+
+.dog-card__certificates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.dog-card__follow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* =========================================
+   17. FOLLOW BUTTON
+   ========================================= */
+
+.follow-button {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+/* =========================================
+   SHOWS PAGE
+   ========================================= */
+.shows-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin: 20px 0 16px;
+}
+
+.shows-page__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.shows-page__filter select {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-bg-card);
+}
+
+/* Tabel */
+.show-table__wrapper {
+  overflow-x: auto;       /* scroll sidelæns på små skærme */
+  background-color: var(--color-bg-card);
+  border-radius: 8px;
+}
+
+.show-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.show-table th,
+.show-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  max-width: 200px;
+  vertical-align: top;
+}
+
+/* Dato og knap må aldrig deles */
+.show-table__date,
+.show-table td:last-child {
+  white-space: nowrap;
+}
+
+.show-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.show-table tbody tr:hover { background-color: #f7f6f3; }
+
+.show-table__date { color: var(--color-primary); font-weight: 600; }
+
+/* Sideskift */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Skjult for øjet, men læses af skærmlæsere */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* =========================================
+   SHOW DETAILS PAGE
+   ========================================= */
+.show-details { display: flex; flex-direction: column; gap: 24px; }
+
+.show-details__back { font-size: 0.9rem; }
+
+/* Billede med titel */
+.show-hero {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 6;
+  min-height: 220px;
+  max-height: 420px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #2e395a center / cover no-repeat;
+  /* senere: background-image: url("/show-hero.jpg"); */
+}
+
+.show-hero__text {
+  width: 100%;
+  padding: 16px 20px;
+  background-color: rgba(20, 24, 40, 0.65);
+  color: white;
+}
+
+.show-hero__text h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; }
+.show-hero__kicker { font-weight: 600; font-size: 0.9rem; }
+
+.show-details__layout {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 48px;
+}
+
+.show-details__main {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Katalogboks */
+.catalogue-box {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: var(--color-bg-card);
+}
+
+.catalogue-box__toggle { width: 100%; min-height: 48px; font-size: 1rem; font-weight: 600; }
+.catalogue-box__panel { display: flex; flex-direction: column; gap: 8px; }
+.catalogue-box__step { margin: 4px 0 0; font-size: 0.85rem; font-weight: 600; }
+.catalogue-box__days { display: flex; gap: 8px; }
+.catalogue-box__days .tabs__tab { flex: 1; min-height: 44px; }
+
+.catalogue-box__link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.catalogue-box__link:hover { border-color: var(--color-primary); }
+
+
+.show-details__post + .show-details__post { margin-top: 16px; }
+
+.show-details__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+}
+
+.show-details__facts dt { font-weight: 600; }
+
+/* =========================================
+   6. BREED PAGE
+   ========================================= */
+.breed-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.breed-header__image {
+  width: 320px;
+  max-width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.breed-header__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breed-header__info h1 {
+  margin: 0;
+}
+
+.breed-header__link {
+  color: inherit;
+  font-weight: 600;
+}
+
+.dog-row__status {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+/* =========================================
+   18. PROFILE & DOG PAGE
+   ========================================= */
+.profile {
+  background-color: var(--color-bg-card);
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+.profile h3 {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dog-page img {
+  max-width: 300px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.dog-page__critique {
+  margin: 10px;
+  border-block: solid;
+  writing-mode: horizontal-tb;
+}
+
+
+/* =========================================
+   LOGIN PAGE
+   ========================================= */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  gap: 30px;
+}
+
+.login-container h1 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.login-container h2 {
+  font-size: 1.2rem;
+  font-weight: normal;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-container form {
+  width: 100%;
+  max-width: 360px;
+  background-color: var(--color-bg-card);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.login-container input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.login-container button {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.login-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-container p {
+  margin-top: 12px;
+  color: var(--color-primary);
+  text-align: center;
 }

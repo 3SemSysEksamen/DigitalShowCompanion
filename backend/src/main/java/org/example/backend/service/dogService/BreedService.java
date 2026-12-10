@@ -10,4 +10,5 @@ public interface BreedService {
     List<Breed> findAllBreeds();
     List<Breed> findBreedsInFCIGroup(FCIGroup fciGroup);
 
+    Breed findById(int breedId);
 }

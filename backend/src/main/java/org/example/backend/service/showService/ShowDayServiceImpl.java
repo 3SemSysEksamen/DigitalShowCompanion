@@ -4,6 +4,8 @@ import org.example.backend.model.show.ShowDay;
 import org.example.backend.repository.ShowDayRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ShowDayServiceImpl implements ShowDayService {
 
@@ -19,5 +21,10 @@ public class ShowDayServiceImpl implements ShowDayService {
         return showDayRepository.findById(showDayId)
                 .orElseThrow(() ->
                         new RuntimeException("ShowDay not found with id: " + showDayId));
+    }
+
+    @Override
+    public List<ShowDay> findByDogShowId(int dogShowId) {
+        return showDayRepository.findByDogShow_Id(dogShowId);
     }
 }
