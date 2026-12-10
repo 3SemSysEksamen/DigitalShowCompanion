@@ -1,0 +1,100 @@
+import { useEffect, useState } from 'react';
+import { getEntriesFromBreed } from '../api/BreedEntryApi.js';
+import { followDog, getFollowedDog, unfollowDog } from '../api/UserApi.js';
+import { CURRENT_USER_ID } from '../utils/currentUser.js';
+import BreedHeader from '../features/breed/BreedHeader';
+import SexSection from '../features/breed/SexSection';
+import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
+
+export default function BreedEntryPage({ showDayId, breedId }) {
+    const [breedEntry, setBreedEntry] = useState(null);
+    const [followedIds, setFollowedIds] = useState(new Set());
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        async function fetchBreedEntry() {
+            try {
+                setLoading(true);
+                setError(null);
+                const data = await getEntriesFromBreed(showDayId, breedId);
+                setBreedEntry(data);
+            } catch (err) {
+                console.error('Fejl ved hentning af race:', err);
+                setError('Kunne ikke hente racen fra serveren.');
+            } finally {
+                setLoading(false);
+            }
+        }
+        fetchBreedEntry();
+    }, [showDayId, breedId]);
+
+    useEffect(() => {
+        // NYT: `ignore`-flag, samme mønster som RingDetailsPage bruger.
+        // Forhindrer setState efter unmount når man navigerer væk midt i fetch.
+        let ignore = false;
+
+        async function fetchFollowed() {
+            try {
+                const dogs = await getFollowedDog(CURRENT_USER_ID);
+                if (!ignore) setFollowedIds(new Set(dogs.map(d => d.id)));
+            } catch (err) {
+                console.error('Kunne ikke hente fulgte hunde:', err);
+            }
+        }
+        fetchFollowed();
+
+        return () => { ignore = true; };
+    }, []);
+
+    async function handleToggleFollow(dogId) {
+        const wasFollowing = followedIds.has(dogId);
+        setFollowedIds(prev => toggleInSet(prev, dogId));
+
+        try {
+            if (wasFollowing) {
+                await unfollowDog(CURRENT_USER_ID, dogId);
+            } else {
+                await followDog(CURRENT_USER_ID, dogId);
+            }
+        } catch (err) {
+            console.error('Ændring i følge fejlede:', err);
+            setFollowedIds(prev => toggleInSet(prev, dogId));
+        }
+    }
+
+    if (loading) return <p>Henter race...</p>;
+    if (error) return <p>{error}</p>;
+    if (!breedEntry) return null;
+
+    const { ringName, plannedStart } = getBreedMeta(breedEntry.classesInBreed);
+    const sexGroups = groupClassesBySex(breedEntry.classesInBreed);
+
+    return (
+        <>
+            <BreedHeader
+                name={breedEntry.name}
+                imageUrl={breedEntry.imageUrl}
+                ringName={ringName}
+                plannedStart={plannedStart}
+            />
+
+            {sexGroups.map(group => (
+                <SexSection
+                    key={group.sex}
+                    sex={group.sex}
+                    classes={group.classes}
+                    followedIds={followedIds}
+                    onToggleFollow={handleToggleFollow}
+                />
+            ))}
+        </>
+    );
+}
+
+function toggleInSet(set, id) {
+    const next = new Set(set);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    return next;
+}

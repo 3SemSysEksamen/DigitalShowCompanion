@@ -25,3 +25,10 @@ jobs:
       contents: read
       packages: write
     uses: ./.github/workflows/push-ghcr-frontend.yml
+
+  deploy:
+    needs: [ push-backend, push-frontend ]
+    uses: ./.github/workflows/deploy.yml
+    with:
+      release_tag: ${{ github.event.release.tag_name }}
+    secrets: inherit

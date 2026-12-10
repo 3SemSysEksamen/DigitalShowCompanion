@@ -1,0 +1,27 @@
+name: Deploy to Azure
+
+on:
+  workflow_call:
+    inputs:
+      release_tag:
+        required: true
+        type: string
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.5
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            set -e
+            cd ~/app
+            curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/${{ inputs.release_tag }}/compose.prod.app.yml -o compose.prod.app.yml
+            sed -i "s/^RELEASE_TAG=.*/RELEASE_TAG=${{ inputs.release_tag }}/" .env
+            docker compose -f compose.prod.app.yml pull
+            docker compose -f compose.prod.app.yml up -d --wait
+            docker image prune -f
