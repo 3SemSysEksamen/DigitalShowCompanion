@@ -3,7 +3,7 @@ import { getRingDetails } from '../api/RingApi';
 import RingHeader from '../features/ring/RingHeader';
 import BreedSection from '../features/ring/BreedSection';
 
-export default function RingDetailsPage({ ringId }) {
+export default function RingDetailsPage({ showDayId, ringId }) {
     const [ring, setRing] = useState(null);
     const [error, setError] = useState(null);
 
@@ -13,7 +13,7 @@ export default function RingDetailsPage({ ringId }) {
         setRing(null);
         setError(null);
 
-        getRingDetails(ringId)
+        getRingDetails(showDayId, ringId)
             .then(data => { if (!ignore) setRing(data); })
             .catch(err => {
                 console.error('Fejl ved hentning af ring:', err);
@@ -21,7 +21,7 @@ export default function RingDetailsPage({ ringId }) {
             });
 
         return () => { ignore = true; };
-    }, [ringId]);
+    }, [showDayId, ringId]);
 
     if (error) return <p className="error">{error}</p>;
     if (!ring) return <p>Henter ring...</p>;

@@ -9,6 +9,7 @@ import BreedEntryPage from "./pages/BreedEntryPage.jsx";
 import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 import ShowsPage from "./pages/ShowPage.jsx";
 import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
+import { ShowDayProvider } from "./context/ShowDayContext.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -40,6 +41,10 @@ function App() {
         return <StyleGuide />;
     }
 
+    // Hvis URL'en starter med #/showday/:id, gøres id'et tilgængeligt for hele appen.
+    const showDayMatch = route.match(/^#\/showday\/(\d+)/);
+    const currentShowDayId = showDayMatch ? Number(showDayMatch[1]) : null;
+
     // Router logic
     let PageComponent;
 
@@ -55,10 +60,12 @@ function App() {
             break;
         }
 
-        case /^#\/ring\/\d+$/.test(route):
-            const ringId = Number(route.split('/')[2]);
-            PageComponent = <RingDetailsPage ringId={ringId} />;
+        // fx #/showday/7/ring/12
+        case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
+            const [, , showDayId, , ringId] = route.split('/');
+            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)} />;
             break;
+        }
 
         // NYT: #/dog/:id — samme mønster som ring-ruten ovenfor.
         // ÅBENT SPØRGSMÅL: Skal den gamle `#/dog` (uden id) stadig virke?
@@ -66,13 +73,6 @@ function App() {
         case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
             const [, , showDayId, , dogId] = route.split('/');
             PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
-            break;
-
-        // Beholdes så #/dog ikke falder til GroupsPage.
-        // ÅBENT SPØRGSMÅL: Skal vi redirecte til #/groups i stedet, nu hvor
-        // den ikke længere har et id at slå op på?
-        case route === '#/dog':
-            PageComponent = <DogDetailsPage dog_id={2}/>;
             break;
 
         case route === '#/follows':
@@ -107,12 +107,12 @@ function App() {
     }
 
     return (
-        <>
+        <ShowDayProvider showDayId={currentShowDayId}>
             <Navbar />
             <main className="app-container">
                 {PageComponent}
             </main>
-        </>
+        </ShowDayProvider>
     );
 }
 

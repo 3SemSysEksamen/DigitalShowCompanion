@@ -1,15 +1,45 @@
 import Badge from './Badge';
 import FollowButton from './FollowButton';
 import { formatJudgedTime } from '../utils/time';
+import { useShowDayId } from '../context/ShowDayContext.jsx';
 
 export default function DogRow({ dog, isFollowing, onToggleFollow }) {
     // Hvis onToggleFollow er givet, ved vi at vi er på race-siden.
     // Hvis ikke, er vi på ring-siden.
     const showFollow = Boolean(onToggleFollow);
     const isJudged = Boolean(dog.grade || dog.judgedAt);
+    const showDayId = useShowDayId();
+    // Racesiden giver `id` (via toDogRow), ringsiden giver `dogId` (RingDogDTO).
+    const dogId = dog.id ?? dog.dogId;
+
+    // Rækken er kun klikbar hvis vi kender både dag og hund (fx ikke i StyleGuide).
+    const canNavigate = Boolean(showDayId && dogId);
+
+    function goToDog() {
+        window.location.hash = `/showday/${showDayId}/dog/${dogId}`;
+    }
+
+    // Tastatur: Enter/mellemrum åbner hunden — men kun når selve rækken har fokus,
+    // ikke når fokus står på follow-knappen inde i rækken (keydown bobler op hertil).
+    function handleKeyDown(event) {
+        if (event.target !== event.currentTarget) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault(); // undgå at mellemrum scroller siden
+            goToDog();
+        }
+    }
 
     return (
-        <li className="dog-row">
+        <li
+            className={`dog-row${canNavigate ? ' dog-row--clickable' : ''}`}
+            {...(canNavigate && {
+                onClick: goToDog,
+                onKeyDown: handleKeyDown,
+                role: 'link',
+                tabIndex: 0,
+                'aria-label': `Gå til ${dog.name}`,
+            })}
+        >
             <div className="dog-row__info">
                 <span className="dog-row__cat-num">{dog.catalogueNumber ?? '---'}</span>
                 <div className="dog-row__details">
@@ -34,9 +64,17 @@ export default function DogRow({ dog, isFollowing, onToggleFollow }) {
 
             {showFollow && (
                 <div className="dog-row__actions">
-                    <FollowButton isFollowing={isFollowing} onClick={() => onToggleFollow(dog.id)} />
+                    <FollowButton
+                        isFollowing={isFollowing}
+                        onClick={(event) => {
+                            // Stop klikket her, så rækkens onClick ikke også navigerer væk.
+                            event.stopPropagation();
+                            onToggleFollow(dog.id);
+                        }}
+                    />
                 </div>
             )}
+
         </li>
     );
 }

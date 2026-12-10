@@ -6,54 +6,31 @@
 // skal de rettes til at læse `err.status` (samme som ApiError-status).
 import { apiFetch } from "./ApiFetch.js";
 
-const BASE_URL = "/api/users";
+const BASE_URL = "/api/user";
 
 export async function getFollowedDog(userId) {
     // apiFetch returnerer allerede JSON (eller null ved 204).
-    return apiFetch(`${BASE_URL}/${userId}/follows`);
+    return apiFetch(`${BASE_URL}/${userId}/dog-follow`);
 }
 
 export async function followDog(userId, dogId) {
     // POST giver 204 No Content — apiFetch returnerer null.
     // Vi kaster ikke hvis det lykkes; fejl kaster ApiError automatisk.
-    return apiFetch(`${BASE_URL}/${userId}/follows/${dogId}`, { method: "POST" });
+    return apiFetch(`${BASE_URL}/${userId}/dog-follow/${dogId}`, { method: "POST" });
 }
 
 export async function unfollowDog(userId, dogId) {
-    return apiFetch(`${BASE_URL}/${userId}/follows/${dogId}`, { method: "DELETE" });
+    return apiFetch(`${BASE_URL}/${userId}/dog-follow/${dogId}`, { method: "DELETE" });
 }
 
 export async function getFollowedRings(userId) {
-    const response = await fetch(`${BASE_URL}/${userId}/ring-follows`);
-
-    if (!response.ok) {
-        throw new Error(`Could not find followed rings (status: ${response.status})`);
-    }
-
-    return response.json();
+    return apiFetch(`${BASE_URL}/${userId}/ring-follow`);
 }
 
 export async function followRing(userId, ringId) {
-    const response = await fetch(
-        `${BASE_URL}/${userId}/ring-follows/${ringId}`,
-        { method: "POST" }
-    );
-
-    if (!response.ok) {
-        throw new Error(`Could not follow ring (status: ${response.status})`);
-    }
+    return apiFetch(`${BASE_URL}/${userId}/ring-follow/${ringId}`, { method: "POST" });
 }
 
 export async function unfollowRing(userId, ringId) {
-    const response = await fetch(
-        `${BASE_URL}/${userId}/ring-follows/${ringId}`,
-        { method: "DELETE" }
-    );
-
-    if (!response.ok) {
-        throw new Error(`Could not unfollow ring (status: ${response.status})`);
-    }
+    return apiFetch(`${BASE_URL}/${userId}/ring-follow/${ringId}`, { method: "DELETE" });
 }
-
-
-
