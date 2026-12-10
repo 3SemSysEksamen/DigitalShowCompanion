@@ -1,6 +1,7 @@
 package org.example.backend.seed;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 
@@ -84,6 +85,25 @@ final class SeedNames {
             "Golden Boy", "Happy Hour", "Just Perfect", "Little Miss Sunshine", "Magic Moment", "Northern Star",
             "Pure Joy", "Red Alert", "Silver Lining", "Sweet Dreams", "Top Secret", "Wild Card"};
 
+    /** Kaldenavne (Dog.nickname), inspireret af bydoodledog.dk/blogs/inspirationsboblen-til-hunde/hundenavne. */
+    static final String[] NICKNAMES_MALE = {"Buster", "Max", "Bailey", "Oskar", "Preben", "Ikaros", "Aron", "Charlie",
+            "Toffi", "Simba", "Balder", "Buddy", "Jake", "Jack", "Tom", "Sam", "Torben", "Frank", "Karl", "Nalle", "Rocky",
+            "Joe", "Balou", "Basse", "Anton", "Sofus", "Buller", "Albert", "Ludvig", "Felix", "Carlo", "Thor", "Alfred",
+            "Cody", "Hans", "Emil", "Bølle", "Otto", "Kato", "Bamse", "Viggo", "Victor", "Marley", "Egon", "Mogens",
+            "Pongo", "Konrad", "Sigurd", "Ingolf", "Ferdinand", "Elmer", "Hugo", "Harald", "Gunnar", "Holger", "Svend",
+            "Axel", "Olaf", "Ejnar", "Odin", "Atlas", "Zeus", "Ajax", "Rex", "Titan", "Brutus", "Ragnar", "Samson",
+            "Winston", "Rufus", "Teddy", "Benny", "Ozzy", "Pablo", "Bowie", "Vincent", "Leonardo", "Cooper"};
+    static final String[] NICKNAMES_FEMALE = {"Molly", "Søs", "Lucy", "Bailey", "Daisy", "Lady", "Sofie", "Bonnie",
+            "Maggie", "Mille", "Marie", "Jessie", "Freja", "Frida", "Bella", "Fie", "Vita", "Snutte", "Nulle", "Pjuske",
+            "Luna", "Coco", "Karla", "Nala", "Wilma", "Tulle", "Lulu", "Lulle", "Rosa", "Alma", "Carla", "Emma", "Sally",
+            "Chili", "Kenza", "Alba", "Malle", "Julle", "Muffi", "Kara", "Klara", "Nora", "Sia", "Trille", "Jytte",
+            "Tara", "Liv", "Kia", "Agnes", "Rita", "Leonora", "Edith", "Berta", "Gerda", "Margrethe", "Dagmar",
+            "Ingeborg", "Bodil", "Asta", "Karen", "Ruth", "Ingrid", "Aurora", "Lyra", "Vega", "Zelda", "Freya", "Mira",
+            "Stella", "Athena", "Medina", "Bjørk", "Billie", "Paprika"};
+    static final String[] NICKNAMES_UNISEX = {"Ziggy", "Nimbus", "Pixel", "Echo", "Nova", "Saga", "Blitz", "Mojo",
+            "Indigo", "Rune", "Cosmo", "Milo", "Fido", "Sol", "April", "Sommer", "Gin", "Bønne", "Kenya", "Paris",
+            "Bali", "Fiji", "Riga", "Chester"};
+
     static final String[] KENNEL_WORDS = {"Lysgårdens", "Bakkehusets", "Engtoftens", "Fjordlyset", "Kildebrønd",
             "Nordstjernens", "Skovbrynets", "Solsikkens", "Vesterhavets", "Ådalens", "Havblik", "Lyngbakkens"};
 
@@ -124,11 +144,11 @@ final class SeedNames {
 
     static String phone(Random r) {
         int first = 20 + r.nextInt(10);
-        return String.format("%d%02d%02d%02d", first, r.nextInt(100), r.nextInt(100), r.nextInt(100));
+        return String.format(Locale.ROOT, "%d%02d%02d%02d", first, r.nextInt(100), r.nextInt(100), r.nextInt(100));
     }
 
     static String emailSlug(String name) {
-        return name.toLowerCase()
+        return name.toLowerCase(Locale.ROOT)
                 .replace("æ", "ae").replace("ø", "oe").replace("å", "aa")
                 .replace("ä", "a").replace("ö", "o").replace("ü", "u")
                 .replaceAll("[^a-z]+", ".");

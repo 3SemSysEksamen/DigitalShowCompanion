@@ -40,6 +40,10 @@ Alle hunde har ejere (AppUser via `dog_owner`), men **udadtil vises kun opdrætt
 som i DKK's online-katalog, der ikke længere viser ejeren. Cirka 30 % af hundene ejes af opdrætteren selv
 (en AppUser med samme navn som opdrætteren; "EO" i det trykte katalog). Cirka 20 % af ejerne har email (`@example.com`) og password.
 
+Alle opdrættere har `link = https://koebhund.dk`. Cirka 90 % af hundene har et kaldenavn (`Dog.nickname`), der passer til kønnet.
+Genererede hunde bruger kaldenavnet fra stamtavlenavnet ("Bakkehusets Sky" kaldes Sky). Kaldenavnene trækkes med en
+separat Random seedet på reg.nr., så de ikke påvirker resten af de genererede data.
+
 ## Filer
 
 | Fil | Kilde |
