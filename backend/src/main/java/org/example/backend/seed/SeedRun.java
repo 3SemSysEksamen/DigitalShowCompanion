@@ -30,9 +30,11 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -55,6 +57,10 @@ class SeedRun {
             "Apporterende hunde, søgende hunde og vandhunde",
             "Selskabshunde",
             "Mynder"};
+
+    /** Alle opdrættere linker til DKK's hvalpeformidling. */
+    static final String BREEDER_LINK = "https://koebhund.dk";
+    private static final double NICKNAME_SHARE = 0.90;
 
     final EntityManager em;
     final SeedProperties props;
@@ -122,7 +128,7 @@ class SeedRun {
     // ------------------------------------------------------------------ reference
 
     private void seedCountriesAndBreeds() {
-        SeedNames.COUNTRY_NAMES.forEach((code, name) -> {
+        new TreeMap<>(SeedNames.COUNTRY_NAMES).forEach((code, name) -> {
             Country c = new Country(code, name);
             em.persist(c);
             countries.put(code, c);
@@ -240,6 +246,7 @@ class SeedRun {
         dog.setColor(d.color);
         dog.setBreed(d.breed);
         dog.setImagePath(d.imagePath);
+        dog.setNickname(nicknameFor(d));
         Breeder breeder = breederFor(d);
         dog.setBreeder(breeder);
         em.persist(dog);
@@ -283,6 +290,7 @@ class SeedRun {
         d.color = null;
         d.regNo = nextRegNo(d.regCountry, birthDate);
         d.imagePath = nextPoolImage(breed);
+        if (!callName.contains(" ")) d.callName = callName; // "Lysgårdens Bella" kaldes Bella
         return d;
     }
 
@@ -315,7 +323,7 @@ class SeedRun {
             reg = switch (country) {
                 case "SE" -> "SE" + syntheticRegCounter + "/" + year;
                 case "NO" -> "NO" + syntheticRegCounter + "/" + String.valueOf(year).substring(2);
-                default -> "DK" + String.format("%05d", syntheticRegCounter % 100000) + "/" + year;
+                default -> "DK" + String.format(Locale.ROOT, "%05d", syntheticRegCounter % 100000) + "/" + year;
             };
         } while (!usedRegNumbers.add(reg));
         return reg;
@@ -336,7 +344,7 @@ class SeedRun {
     }
 
     private Breeder breederFor(DogSeed d) {
-        String key = d.breed.getName() + "|" + kennelOf(d.name).name().toLowerCase();
+        String key = d.breed.getName() + "|" + kennelOf(d.name).name().toLowerCase(Locale.ROOT);
         return breeders.computeIfAbsent(key, k -> {
             Breeder b = new Breeder();
             String country = d.regCountry;
@@ -344,6 +352,7 @@ class SeedRun {
             String[] a = SeedNames.address(random, country);
             b.setAddress(newAddress(a[0], a[1], a[2], a[3], a[4]));
             b.setPhone(SeedNames.phone(random));
+            b.setLink(BREEDER_LINK);
             em.persist(b);
             breederCountry.put(b, country);
             return b;
@@ -487,6 +496,21 @@ class SeedRun {
         return c.acceptsAge((int) months) ? c : null;
     }
 
+    /**
+     * Kaldenavn til ca. 90 % af hundene. Bruger sin egen Random seedet på reg.nr., så den fælles
+     * random-strøm (og dermed alle øvrige data) er uændret. Genererede hunde beholder deres kaldenavn fra
+     * stamtavlenavnet; de øvrige får et navn, der passer til kønnet.
+     */
+    static String nicknameFor(DogSeed d) {
+        Random own = new Random(d.regNo.hashCode() * 7919L + 17);
+        if (own.nextDouble() >= NICKNAME_SHARE) return null;
+        if (d.callName != null) return d.callName;
+        String[] gendered = d.sex == Sex.M ? SeedNames.NICKNAMES_MALE : SeedNames.NICKNAMES_FEMALE;
+        int total = gendered.length + SeedNames.NICKNAMES_UNISEX.length;
+        int i = own.nextInt(total);
+        return i < gendered.length ? gendered[i] : SeedNames.NICKNAMES_UNISEX[i - gendered.length];
+    }
+
     static String blankToNull(String s) {
         return s == null || s.isBlank() ? null : s;
     }
@@ -503,6 +527,7 @@ class SeedRun {
         boolean working;
         String regCountry;
         String imagePath;
+        String callName;
         Dog entity;
     }
 }
