@@ -149,6 +149,7 @@ export default function RingListPage({ showDayId }) {
                     <RingCard
                         key={ring.ringId}
                         ring={ring}
+                        showDayId={showDayId}
                         isFollowing={followedRings.some(
                             (followedRing) => followedRing.id === ring.ringId
                         )}
