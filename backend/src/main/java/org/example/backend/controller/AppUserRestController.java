@@ -2,6 +2,7 @@ package org.example.backend.controller;
 
 import org.example.backend.model.dto.followDTO.FollowedDogDTO;
 import org.example.backend.model.dto.followDTO.FollowedRingDTO;
+import org.example.backend.repository.userRepository.AppUserRepository;
 import org.example.backend.service.userService.AppUserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
