@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { dog as getDog } from "../api/DogApi.js"
-import DogPage from "../features/DogPage.jsx"
+import DogPage from "../features/dog/DogPage.jsx"
 
 // NYT: modtager dogId fra App.jsx routing.
 export default function DogDetailsPage({ showdayId, dogId }) {
