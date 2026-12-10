@@ -2,7 +2,6 @@ package org.example.backend.model.dto.showDTO;
 
 import org.example.backend.model.InfoPost;
 import org.example.backend.model.Organisation;
-import org.example.backend.model.address.PostalCode;
 import org.example.backend.model.dto.adressDTO.AddressMapper;
 import org.example.backend.model.show.DogShow;
 import org.example.backend.model.show.ShowDay;
@@ -43,7 +42,16 @@ public class DogShowMapper {
                 .map(day -> new ShowDetailsDTO.ShowDayInfo(
                         day.getId(),
                         day.getShowDate(),
-                        day.getDescription()))
+                        day.getDescription(),
+                        day.getProgramItems().stream()
+                                .map(item -> new ShowDetailsDTO.ProgramItemInfo(item.getStartTime(), item.getTitle()))
+                                .toList(),
+                        day.getFacilities().stream()
+                                .map(f -> new ShowDetailsDTO.FacilityInfo(
+                                        f.getName(),
+                                        f.getType() != null ? f.getType().name() : null,
+                                        f.getLocation() != null ? f.getLocation().getName() : null))
+                                .toList()))
                 .toList();
 
         // Opslagene fra alle dage samlet i én liste (flatMap), sorteret efter offentliggørelse
@@ -54,7 +62,8 @@ public class DogShowMapper {
                         post.getTitle(),
                         post.getBody(),
                         post.getImageUrl(),
-                        post.getPublishedAt()))
+                        post.getPublishedAt(),
+                        post.getCategory()))
                 .toList();
 
         return new ShowDetailsDTO(
