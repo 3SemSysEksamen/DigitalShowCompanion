@@ -13,22 +13,11 @@ jobs:
         env:
           JWT_KEY: ${{ secrets.JWT_KEY }}
         run: |
-          docker compose --env-file .env.example -f compose.test.yml up -d --build
+          #Start db, backend and frontend, and wait until they are healthy
+          docker compose --env-file .env.example -f compose.test.yml up -d --build --wait
 
-          sleep 20
-
-          docker compose --env-file .env.example -f compose.test.yml ps
-          docker compose --env-file .env.example -f compose.test.yml logs app
-
+          # Test the application endpoint
           curl -f http://localhost:8081/actuator/health || exit 1
+
+          # Stop and remove the containers
           docker compose --env-file .env.example -f compose.test.yml down
-
-        #run: |
-        # Start db, backend and frontend, and wait until they are healthy
-        #docker compose --env-file .env.example -f compose.test.yml up -d --build --wait
-
-        # Test the application endpoint
-        #curl -f http://localhost:8081/actuator/health || exit 1
-
-        # Stop and remove the containers
-        #docker compose --env-file .env.example -f compose.test.yml down
