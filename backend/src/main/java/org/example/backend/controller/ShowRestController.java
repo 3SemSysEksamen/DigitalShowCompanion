@@ -28,16 +28,7 @@ public class ShowRestController {
         this.showPageService = showPageService;
     }
 
-    @GetMapping("/judgingBlock/{ring_id}")
-    @ResponseBody
-    public List<JudgingBlockDTO> findJudgingBlockByRingId(@PathVariable int ring_id){
-        return judgingBlockService.findJudgingBlocksByRingId(ring_id);
-    }
 
-    @GetMapping("showday/{showDayId}/breed/{breedId}")
-    public EntryBreedDTO findEntryBreedDTOByShowDayAndBreedId(@PathVariable int showDayId, @PathVariable int breedId) {
-        return entryService.getEntryBreedDTO(showDayId, breedId);
-    }
 
     @GetMapping
     public List<DogShowDTO> findAllShows() {
