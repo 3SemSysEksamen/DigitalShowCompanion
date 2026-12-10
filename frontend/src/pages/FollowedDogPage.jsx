@@ -23,7 +23,6 @@ export default function FollowedDogPage() {
                 setLoading(false);
             }
         }
-
         loadDogs();
 
         // hent igen hvert minut, så bedømmelser og awards dukker op i løbet af dagen
