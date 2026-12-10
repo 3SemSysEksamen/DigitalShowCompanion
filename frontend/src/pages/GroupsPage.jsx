@@ -27,6 +27,16 @@ export default function GroupsPage({ showDayId }) {
     if (loading) return <p>Henter katalog...</p>;
     if (error) return <p>{error}</p>;
 
+    if (groups.length === 0) {
+        return (
+            <section className="groups-page">
+                <h1>Katalog - Grupper</h1>
+                <p>Kataloget for denne dag er ikke offentliggjort endnu. Det offentliggøres på udstillingsdagen.</p>
+                <a href="#/shows">Tilbage til udstillinger</a>
+            </section>
+        );
+    }
+
     return (
         <section className="groups-page">
             <h1 style={{ marginBottom: '20px' }}>Katalog - Grupper</h1>

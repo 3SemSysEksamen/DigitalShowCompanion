@@ -717,6 +717,12 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
    ========================================= */
 .show-details { display: flex; flex-direction: column; gap: 24px; }
 
+.show-details__section {
+  background-color: var(--color-bg-card);
+  border-radius: 8px;
+  padding: 20px;
+}
+
 .show-details__back { font-size: 0.9rem; }
 
 /* Billede med titel */
