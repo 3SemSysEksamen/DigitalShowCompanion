@@ -1,9 +1,12 @@
 package org.example.backend.model.show;
 
 import jakarta.persistence.*;
+import org.example.backend.model.InfoPost;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -23,6 +26,14 @@ public class ShowDay {
 
     @OneToMany(mappedBy = "showDay", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Ring> rings = new HashSet<>();
+
+    @OneToMany(mappedBy = "showDay", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("publishedAt ASC")
+    private List<InfoPost> infoPosts = new ArrayList<>();
+
+    public List<InfoPost> getInfoPosts() {
+        return infoPosts;
+    }
 
     public int getId() {
         return id;

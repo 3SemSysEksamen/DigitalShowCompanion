@@ -9,3 +9,5 @@ export const getRingList = (showDayId) =>
 // RingController: @RequestMapping("/api/ring") + @GetMapping("/rings/{ringId}")
 export const getRingDetails = (ringId) =>
     apiFetch(`${RING_URL}/rings/${ringId}`);
+export const getGroups = (showDayId) =>
+    apiFetch(`${BASE_URL}/groups?showDayId=${showDayId}`);

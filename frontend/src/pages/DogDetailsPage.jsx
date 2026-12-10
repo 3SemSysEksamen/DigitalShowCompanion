@@ -3,7 +3,7 @@ import { dog as getDog } from "../api/DogApi.js"
 import DogPage from "../features/DogPage.jsx"
 
 // NYT: modtager dogId fra App.jsx routing.
-export default function DogDetailsPage({ dogId }) {
+export default function DogDetailsPage({ showdayId, dogId }) {
     // ÆNDRET: start som `null` i stedet for `[]` —
     // DogPage forventer et objekt, ikke en liste.
     const [foundDog, setDog] = useState(null)
@@ -22,7 +22,7 @@ export default function DogDetailsPage({ dogId }) {
             try {
                 setLoading(true)
                 setError(null)
-                const data = await getDog(dogId)
+                const data = await getDog(showdayId, dogId)
                 if (!ignore) setDog(data)
             } catch (err) {
                 console.error("Fejl ved hentning af hund:", err)

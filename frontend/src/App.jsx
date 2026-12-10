@@ -7,6 +7,8 @@ import StyleGuide from './pages/StyleGuide';
 import RingListPage from './pages/RingListPage';
 import BreedEntryPage from "./pages/BreedEntryPage.jsx";
 import FollowedDogPage from "./pages/FollowedDogPage.jsx";
+import ShowsPage from "./pages/ShowPage.jsx";
+import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -18,10 +20,10 @@ import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 
 // zero-dependency hash router
 function useHashRoute() {
-    const [route, setRoute] = useState(window.location.hash || '#/groups');
+    const [route, setRoute] = useState(window.location.hash || '#/shows');
 
     useEffect(() => {
-        const handleHashChange = () => setRoute(window.location.hash || '#/groups');
+        const handleHashChange = () => setRoute(window.location.hash || '#/shows');
         window.addEventListener('hashchange', handleHashChange);
         return () => window.removeEventListener('hashchange', handleHashChange);
     }, []);
@@ -42,13 +44,16 @@ function App() {
     let PageComponent;
 
     switch (true) {
-        case route === '#/groups':
-            PageComponent = <GroupsPage />;
+
+        case route === '#/shows':
+            PageComponent = <ShowsPage />;
             break;
 
-        case route === '#/ring-list':
-            PageComponent = <RingListPage />;
+        case /^#\/show\/\d+$/.test(route): {
+            const showId = Number(route.split('/')[2]);
+            PageComponent = <ShowDetailsPage showId={showId} />;
             break;
+        }
 
         case /^#\/ring\/\d+$/.test(route):
             const ringId = Number(route.split('/')[2]);
@@ -58,9 +63,9 @@ function App() {
         // NYT: #/dog/:id — samme mønster som ring-ruten ovenfor.
         // ÅBENT SPØRGSMÅL: Skal den gamle `#/dog` (uden id) stadig virke?
         // Hvis ikke, slet de to linjer i den efterfølgende case.
-        case /^#\/dog\/\d+$/.test(route):
-            const dogId = Number(route.split('/')[2]);
-            PageComponent = <DogDetailsPage dogId={dogId} />;
+        case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
+            const [, , showDayId, , dogId] = route.split('/');
+            PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
             break;
 
         // Beholdes så #/dog ikke falder til GroupsPage.
@@ -81,9 +86,23 @@ function App() {
             break;
         }
 
+        // fx #/showday/7/groups
+        case /^#\/showday\/\d+\/groups$/.test(route): {
+            const showDayId = Number(route.split('/')[2]);
+            PageComponent = <GroupsPage showDayId={showDayId} />;
+            break;
+        }
+
+        // fx #/showday/7/rings
+        case /^#\/showday\/\d+\/rings$/.test(route): {
+            const showDayId = Number(route.split('/')[2]);
+            PageComponent = <RingListPage showDayId={showDayId} />;
+            break;
+        }
+
         default:
             // Fallback hvis hash er tom eller ukendt
-            PageComponent = <GroupsPage />;
+            PageComponent = <ShowsPage />;
             break;
     }
 
