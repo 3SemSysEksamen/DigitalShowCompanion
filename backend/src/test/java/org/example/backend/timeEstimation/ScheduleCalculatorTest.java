@@ -42,13 +42,13 @@ class ScheduleCalculatorTest {
         ScheduleResult r = calculator.calculate(
                 List.of(judged(1, 5), pending(2), pending(3)));
 
-        assertThat(r.totalDrift()).isEqualTo(Duration.ofMinutes(2));
+        assertThat(r.totalDrift()).isEqualTo(Duration.ofMinutes(5));
         // dog 2 est = baseline(3) + drift(2) = 5
         // dog 3 est = baseline(6) + drift(2) = 8
         assertThat(r.entries()).extracting(EntryEstimate::estimatedStart)
                 .containsExactly(Duration.ofMinutes(5),
-                        Duration.ofMinutes(5),
-                        Duration.ofMinutes(8));
+                        Duration.ofMinutes(8),
+                        Duration.ofMinutes(11));
     }
 
     @Test

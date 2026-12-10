@@ -8,11 +8,10 @@ import java.time.Duration;
 
 @Configuration
 public class DurationBeanProperties {
-    private static final ConstantDuration DKK_DEFAULT = new ConstantDuration(Duration.ofMinutes(3));
 
 
     @Bean
-    public ConstantDuration constantDuration(){
-        return DKK_DEFAULT;
+    public DogDurationPolicy constantDuration(){
+        return ConstantDuration.DKK_DEFAULT;
     }
 }
