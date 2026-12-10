@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import GroupAccordion from '../features/GroupAccordion';
 import { getGroups } from '../api/RingApi';
+import ErrorMessage from '../components/ErrorMessage.jsx';
 
 export default function GroupsPage({ showDayId }) {
     const [groups, setGroups] = useState([]);
@@ -16,7 +17,7 @@ export default function GroupsPage({ showDayId }) {
                 setGroups(data);
             } catch (err) {
                 console.error("Fejl ved hentning af grupper:", err);
-                setError("Kunne ikke hente kataloget fra serveren.");
+                setError(err);
             } finally {
                 setLoading(false);
             }
@@ -25,7 +26,7 @@ export default function GroupsPage({ showDayId }) {
     }, [showDayId]);
 
     if (loading) return <p>Henter katalog...</p>;
-    if (error) return <p>{error}</p>;
+    if (error) return <ErrorMessage title="Kunne ikke hente kataloget" error={error} />;
 
     if (groups.length === 0) {
         return (

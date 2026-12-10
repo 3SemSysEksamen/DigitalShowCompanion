@@ -36,7 +36,7 @@ public class AppUserServiceImpl implements AppUserService {
 
     private AppUser getAppUserEntityById(int userId) {
         return appUserRepository.findById(userId)
-                .orElseThrow(() -> new AppUserNotFoundException("User not found."));
+                .orElseThrow(() -> new AppUserNotFoundException(userId));
     }
 
     @Override
@@ -52,8 +52,7 @@ public class AppUserServiceImpl implements AppUserService {
     @Override
     @Transactional
     public void unfollowDog(int userId, int dogId) {
-        AppUser user = appUserRepository.findById(userId)
-                .orElseThrow(() -> new AppUserNotFoundException("user not found"));
+        AppUser user = getAppUserEntityById(userId);
 
         Dog dog = dogService.getDogEntityById(dogId);
 

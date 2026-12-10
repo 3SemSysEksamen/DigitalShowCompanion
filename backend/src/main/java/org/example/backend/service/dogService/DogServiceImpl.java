@@ -10,7 +10,6 @@ import org.example.backend.repository.dogRepository.DogRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class DogServiceImpl implements DogService{
@@ -42,21 +41,14 @@ public class DogServiceImpl implements DogService{
     }
 
     @Override
-    public DogDTO getDogById(int showDayId, int dogId) throws DogNotFoundException{
-        Optional<Dog> foundDogOptional = dogRepository.findById(dogId);
-        Dog foundDog;
-        if(foundDogOptional.isPresent()){
-            foundDog = foundDogOptional.get();
-        }else{
-            throw new DogNotFoundException("Dog not found.");
-        }
-        return dogMapper.dogToDTO(showDayId, foundDog);
+    public DogDTO getDogById(int showDayId, int dogId) {
+        return dogMapper.dogToDTO(showDayId, getDogEntityById(dogId));
     }
 
     @Override
     public Dog getDogEntityById(int id) {
         return dogRepository.findById(id)
-                .orElseThrow(() -> new DogNotFoundException("Dog not found."));
+                .orElseThrow(() -> new DogNotFoundException(id));
     }
 
 

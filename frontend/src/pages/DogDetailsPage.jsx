@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { dog as getDog } from "../api/DogApi.js"
 import DogPage from "../features/DogPage.jsx"
+import ErrorMessage from "../components/ErrorMessage.jsx"
 
 // NYT: modtager dogId fra App.jsx routing.
 export default function DogDetailsPage({ showdayId, dogId }) {
@@ -26,7 +27,7 @@ export default function DogDetailsPage({ showdayId, dogId }) {
                 if (!ignore) setDog(data)
             } catch (err) {
                 console.error("Fejl ved hentning af hund:", err)
-                if (!ignore) setError("Kunne ikke hente hunden fra serveren.")
+                if (!ignore) setError(err)
             } finally {
                 if (!ignore) setLoading(false)
             }
@@ -39,7 +40,7 @@ export default function DogDetailsPage({ showdayId, dogId }) {
     // NYT: simpel guard så vi ikke renderer DogPage med null-data.
     if (!dogId) return <p>Ingen hund valgt.</p>
     if (loading) return <p>Henter hund...</p>
-    if (error) return <p className="error">{error}</p>
+    if (error) return <ErrorMessage title="Kunne ikke hente hunden" error={error} />
     if (!foundDog) return null
 
     return (

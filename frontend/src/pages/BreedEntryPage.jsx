@@ -5,12 +5,16 @@ import { CURRENT_USER_ID } from '../utils/currentUser.js';
 import BreedHeader from '../features/breed/BreedHeader';
 import SexSection from '../features/breed/SexSection';
 import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
+import ErrorMessage from '../components/ErrorMessage.jsx';
 
 export default function BreedEntryPage({ showDayId, breedId }) {
     const [breedEntry, setBreedEntry] = useState(null);
     const [followedIds, setFollowedIds] = useState(new Set());
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    // Fejl ved følg/stop med at følge. Holdes adskilt fra `error`, så en fejlet
+    // handling ikke skjuler hele siden, men vises som en besked over hundene.
+    const [actionError, setActionError] = useState(null);
 
     useEffect(() => {
         async function fetchBreedEntry() {
@@ -21,7 +25,7 @@ export default function BreedEntryPage({ showDayId, breedId }) {
                 setBreedEntry(data);
             } catch (err) {
                 console.error('Fejl ved hentning af race:', err);
-                setError('Kunne ikke hente racen fra serveren.');
+                setError(err);
             } finally {
                 setLoading(false);
             }
@@ -49,6 +53,7 @@ export default function BreedEntryPage({ showDayId, breedId }) {
 
     async function handleToggleFollow(dogId) {
         const wasFollowing = followedIds.has(dogId);
+        setActionError(null);
         setFollowedIds(prev => toggleInSet(prev, dogId));
 
         try {
@@ -59,12 +64,13 @@ export default function BreedEntryPage({ showDayId, breedId }) {
             }
         } catch (err) {
             console.error('Ændring i følge fejlede:', err);
-            setFollowedIds(prev => toggleInSet(prev, dogId));
+            setFollowedIds(prev => toggleInSet(prev, dogId)); // rul den optimistiske ændring tilbage
+            setActionError(err);
         }
     }
 
     if (loading) return <p>Henter race...</p>;
-    if (error) return <p>{error}</p>;
+    if (error) return <ErrorMessage title="Kunne ikke hente racen" error={error} />;
     if (!breedEntry) return null;
 
     const { ringName, plannedStart } = getBreedMeta(breedEntry.classesInBreed);
@@ -77,6 +83,12 @@ export default function BreedEntryPage({ showDayId, breedId }) {
                 imageUrl={breedEntry.imageUrl}
                 ringName={ringName}
                 plannedStart={plannedStart}
+            />
+
+            <ErrorMessage
+                title="Kunne ikke ændre, hvilke hunde du følger"
+                error={actionError}
+                onDismiss={() => setActionError(null)}
             />
 
             {sexGroups.map(group => (
