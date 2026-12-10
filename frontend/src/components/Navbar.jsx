@@ -1,6 +1,7 @@
 import Button from './Button';
+import SearchBar from "./SearchBar.jsx";
 
-export default function Navbar() {
+export default function Navbar({ showDayId }) {
     return (
         <header className="navbar">
             <a href="#/" className="navbar__brand">DKK Show Companion</a>
@@ -19,6 +20,8 @@ export default function Navbar() {
                     )}
                 </ul>
             </nav>
+
+            <SearchBar showDayId={showDayId} />
 
             <div className="navbar__actions">
                 <Button variant="outline">Sign in</Button>

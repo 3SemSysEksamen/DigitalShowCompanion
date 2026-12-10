@@ -34,6 +34,8 @@ function useHashRoute() {
 
 function App() {
     const route = useHashRoute();
+    const showDayMatch = route.match(/^#\/showday\/(\d+)/);
+    const showDayId = showDayMatch ? Number(showDayMatch[1]) : null;
 
     // Styleguide vises KUN i development
     if (route === '#/styleguide' && import.meta.env.DEV) {
@@ -103,7 +105,7 @@ function App() {
 
     return (
         <>
-            <Navbar />
+            <Navbar showDayId={showDayId} />
             <main className="app-container">
                 {PageComponent}
             </main>
