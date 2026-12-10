@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.Duration;
 
-@Component
+
 public interface DogDurationPolicy {
     Duration plannedDurationFor(ScheduledEntry entry);
 
