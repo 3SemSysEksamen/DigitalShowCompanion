@@ -12,7 +12,7 @@ afterEach(() => {
 });
 
 describe("apiFetch", () => {
-    it("læser status og detail fra backendens ProblemDetail", async () => {
+    it("reads status and detail from the backend ProblemDetail", async () => {
         const problem = { status: 404, title: "Ikke fundet", detail: "Hunden med id 7 findes ikke." };
         vi.stubGlobal("fetch", vi.fn().mockResolvedValue(
             new Response(JSON.stringify(problem), { status: 404 })));
@@ -24,7 +24,7 @@ describe("apiFetch", () => {
         expect(error.detail).toBe("Hunden med id 7 findes ikke.");
     });
 
-    it("giver NETWORK_ERROR, når serveren slet ikke svarer", async () => {
+    it("returns NETWORK_ERROR when the server does not respond", async () => {
         vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
 
         const error = await apiFetch("/api/x").catch(e => e);
