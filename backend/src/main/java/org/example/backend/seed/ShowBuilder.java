@@ -35,6 +35,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -234,6 +235,7 @@ class ShowBuilder {
             if (d == null) {
                 // Ikke nok rigtige hunde af racen: lav en ekstra voksen hund
                 List<Breed> list = new ArrayList<>(allowed);
+                list.sort(Comparator.comparing(Breed::getName)); // HashSet-rækkefølge er ikke stabil på tværs af maskiner
                 Breed b = list.get(random.nextInt(list.size()));
                 LocalDate birth = days.get(0).getShowDate().minusMonths(10 + random.nextInt(80)).minusDays(random.nextInt(28));
                 d = run.syntheticDog(b, birth, random.nextBoolean() ? Sex.M : Sex.F);
@@ -511,9 +513,10 @@ class ShowBuilder {
         }
         boolean international = show.getShowType() == ShowType.INTERNATIONAL_CACIB;
         for (List<EntrySeed> breedEntries : byBreed.values()) {
-            Map<Sex, EntrySeed> bikWinners = new HashMap<>();
-            Map<Sex, EntrySeed> babyWinners = new HashMap<>();
-            Map<Sex, EntrySeed> puppyWinners = new HashMap<>();
+            // EnumMap: fast rækkefølge (M, F). HashMap ville følge identity-hashCode og give forskellige BIR/BIM pr. maskine
+            Map<Sex, EntrySeed> bikWinners = new EnumMap<>(Sex.class);
+            Map<Sex, EntrySeed> babyWinners = new EnumMap<>(Sex.class);
+            Map<Sex, EntrySeed> puppyWinners = new EnumMap<>(Sex.class);
             for (Sex sex : Sex.values()) {
                 List<EntrySeed> sexEntries = breedEntries.stream().filter(e -> e.dog.sex == sex).toList();
                 for (DogClass cls : DogClass.values()) {
