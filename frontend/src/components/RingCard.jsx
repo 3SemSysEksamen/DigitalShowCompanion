@@ -4,7 +4,7 @@ import { formatClock } from '../utils/time';
 import FollowButton from './FollowButton.jsx';
 
 // ring = RingListItemDTO: { ringId, ringName, location: RingLocationDTO, plannedStart, breedNames }
-export default function RingCard({ ring, isFollowing, onToggleFollow }) {
+export default function RingCard({ ring, showDayId, isFollowing, onToggleFollow }) {
     return (
         <article className="ring-card">
             <div className="ring-card__actions">
@@ -32,7 +32,7 @@ export default function RingCard({ ring, isFollowing, onToggleFollow }) {
             <Button
                 className="ring-card__btn"
                 onClick={() => {
-                    window.location.hash = `/ring/${ring.ringId}`;
+                    window.location.hash = `/showday/${showDayId}/ring/${ring.ringId}`;
                 }}
             >
                 Gå til ringen
