@@ -9,6 +9,7 @@ import BreedEntryPage from "./pages/BreedEntryPage.jsx";
 import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 import ShowsPage from "./pages/ShowPage.jsx";
 import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
+import LoginPage from './pages/LoginPage';
 import { ShowDayProvider } from "./context/ShowDayContext.jsx";
 
 // ------------------------------------------------------------------
@@ -36,11 +37,49 @@ function useHashRoute() {
 function App() {
     const route = useHashRoute();
 
+    const [token, setToken] = useState(
+        sessionStorage.getItem('jwtToken')
+    );
+
+    const getUserNameFromToken = (jwtToken) => {
+        if (!jwtToken) return null;
+
+        try {
+            const payload = JSON.parse(atob(jwtToken.split('.')[1]));
+            return payload.app_user_name;
+        } catch {
+            return null;
+        }
+    };
+
+    const [userName, setUserName] = useState(
+        getUserNameFromToken(sessionStorage.getItem('jwtToken'))
+    );
+
+    const handleLogin = (jwtToken) => {
+        sessionStorage.setItem('jwtToken', jwtToken);
+        setToken(jwtToken);
+        setUserName(getUserNameFromToken(jwtToken));
+
+        window.location.hash = '#/shows';
+    };
+
+    const handleLogout = () => {
+        sessionStorage.removeItem('jwtToken');
+        setToken(null);
+        setUserName(null);
+        window.location.hash = '#/shows';
+    };
+
     // Styleguide vises KUN i development
+    // Vis styleguide i development
     if (route === '#/styleguide' && import.meta.env.DEV) {
         return <StyleGuide />;
     }
 
+    if (route === '#/login') {
+        return <LoginPage onLogin={handleLogin} />;
+    }
     // Hvis URL'en starter med #/showday/:id, gøres id'et tilgængeligt for hele appen.
     const showDayMatch = route.match(/^#\/showday\/(\d+)/);
     const currentShowDayId = showDayMatch ? Number(showDayMatch[1]) : null;
@@ -60,10 +99,16 @@ function App() {
             break;
         }
 
-        // fx #/showday/7/ring/12
+        case /^#\/ring\/\d+$/.test(route): {
+            const ringId = Number(route.split('/')[2]);
+            PageComponent = <RingDetailsPage ringId={ringId}/>;
+            break;
+        }
+
+            // fx #/showday/7/ring/12
         case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
             const [, , showDayId, , ringId] = route.split('/');
-            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)} />;
+            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)}/>;
             break;
         }
 
@@ -113,7 +158,7 @@ function App() {
 
     return (
         <ShowDayProvider showDayId={currentShowDayId}>
-            <Navbar route={route} /> {/* <-- Tilføjet route prop her */}
+            <Navbar route={route} userName={userName} onLogout={handleLogout} /> {/* <-- Tilføjet route prop her */}
             <main className="app-container">
                 {PageComponent}
             </main>
