@@ -31,7 +31,7 @@ export default function DogPage({ dog, defaultOpen = false }) {
             <p>Race: {dog.breed}</p>
 
             {dog.judgings.map((judging, index) => (
-                <p key={index} className="dog-page__critique">Bedømmelse fra klokken {judging.judgedAt.substring(11)} <br/>
+                <p key={index} className="dog-page__critique">Bedømmelse fra klokken { new Date(judging.judgedAt).toLocaleTimeString() } <br/>
                     {judging.critique}
                 </p>))}
 
