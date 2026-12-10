@@ -9,7 +9,11 @@ import ContextualNav from './ContextualNav.jsx';
 export default function Navbar({ route }) {
     return (
         <header>
-            <GlobalNav route={route} />
+            <GlobalNav
+                route={route}
+                userName={userName}
+                onLogout={onLogout}
+            />
             <ContextualNav route={route} />
         </header>
     );

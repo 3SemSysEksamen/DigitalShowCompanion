@@ -158,7 +158,12 @@ function App() {
 
     return (
         <ShowDayProvider showDayId={currentShowDayId}>
-            <Navbar route={route} userName={userName} onLogout={handleLogout} /> {/* <-- Tilføjet route prop her */}
+            {/* Send userName og onLogout videre til Navbar */}
+            <Navbar
+                route={route}
+                userName={user?.name}
+                onLogout={handleLogout}
+            />
             <main className="app-container">
                 {PageComponent}
             </main>

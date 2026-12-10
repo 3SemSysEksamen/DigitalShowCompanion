@@ -7,11 +7,10 @@
  *
  * Bruger route fra App.jsx for at håndtere active state.
  */
-export default function GlobalNav({ route }) {
+export default function GlobalNav({ route, userName, onLogout }) {
     // "Udstillinger" skal være aktiv på alle show-relaterede sider.
     const isShowsActive = route === '#/shows' || route.startsWith('#/showday/');
 
-    // Vi bruger en lille hjælpefunktion til at tilføje klassen betinget.
     const linkClass = (isActive) =>
         `navbar__link ${isActive ? 'navbar__link--active' : ''}`.trim();
 
@@ -27,20 +26,27 @@ export default function GlobalNav({ route }) {
                         Udstillinger
                     </a>
                 </li>
-                {/* De næste sider er ikke bygget endnu, så de er aldrig 'active' */}
                 <li><a href="#/activities" className={linkClass(false)}>Aktiviteter</a></li>
                 <li><a href="#/entries" className={linkClass(false)}>Tilmeldinger</a></li>
                 <li><a href="#/join" className={linkClass(false)}>Bliv medlem</a></li>
                 <li><a href="#/profile" className={linkClass(false)}>Min Side</a></li>
             </ul>
 
+            {/* Johans login flow integreret */}
             <div className="navbar__actions">
-                <button type="button" className="btn btn--outline" onClick={() => console.log('Login clicked')}>
-                    Sign in
-                </button>
-                <button type="button" className="btn" onClick={() => console.log('Register clicked')}>
-                    Register
-                </button>
+                {userName ? (
+                    <>
+                        <span className="navbar__username">{userName}</span>
+                        <button type="button" className="btn" onClick={onLogout}>
+                            Log ud
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <a href="#/login" className="btn btn--outline">Log ind</a>
+                        <a href="#/register" className="btn">Registrer</a>
+                    </>
+                )}
             </div>
         </nav>
     );
