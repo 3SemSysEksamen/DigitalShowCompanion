@@ -153,16 +153,18 @@ function App() {
             break;
     }
 
+
     return (
         <>
-            <Navbar userName={userName} onLogout={handleLogout} />
-        <ShowDayProvider showDayId={currentShowDayId}>
-            <Navbar />
-            <main className="app-container">
-                {PageComponent}
-            </main>
-        </ShowDayProvider>
+            <ShowDayProvider showDayId={currentShowDayId}>
+                <Navbar userName={userName} onLogout={handleLogout} />
+                <main className="app-container">
+                    {PageComponent}
+                </main>
+            </ShowDayProvider>
+        </>
     );
+
 }
 
 export default App;
