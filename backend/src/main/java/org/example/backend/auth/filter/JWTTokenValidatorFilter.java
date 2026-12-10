@@ -3,7 +3,6 @@ package org.example.backend.auth.filter;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,9 +17,14 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import javax.crypto.SecretKey;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 
 public class JWTTokenValidatorFilter extends OncePerRequestFilter {
+
+    private final SecretKey secretKey;
+
+    public JWTTokenValidatorFilter(SecretKey jwtSecretKey) {
+        this.secretKey = jwtSecretKey;
+    }
 
     @Override
     protected void doFilterInternal(
@@ -33,16 +37,12 @@ public class JWTTokenValidatorFilter extends OncePerRequestFilter {
 
         if (jwt != null) {
             try {
-                SecretKey key = Keys.hmacShaKeyFor(
-                        SecurityConstants.JWT_KEY.getBytes(StandardCharsets.UTF_8)
-                );
-
                 if (jwt.startsWith("Bearer ")) {
                     jwt = jwt.substring(7);
                 }
 
                 Claims claims = Jwts.parser()
-                        .verifyWith(key)
+                        .verifyWith(secretKey)
                         .build()
                         .parseSignedClaims(jwt)
                         .getPayload();

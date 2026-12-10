@@ -3,7 +3,9 @@ package org.example.backend.config;
 
 import org.example.backend.auth.filter.JWTTokenGeneratorFilter;
 import org.example.backend.auth.filter.JWTTokenValidatorFilter;
+import io.jsonwebtoken.security.Keys;
 import org.example.backend.security.JWTTokenGenerator;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -21,17 +23,30 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
+    /**
+     * Nøglen, som JWT'er signeres og valideres med. Værdien kommer fra
+     * {@code jwt.key} i application*.properties, som igen læser miljøvariablen
+     * JWT_KEY. Mangler den, starter appen ikke.
+     */
+    @Bean
+    public SecretKey jwtSecretKey(@Value("${jwt.key}") String jwtKey) {
+        return Keys.hmacShaKeyFor(jwtKey.getBytes(StandardCharsets.UTF_8));
+    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             AuthenticationProvider authenticationProvider,
-            JWTTokenGenerator jwtTokenGenerator) throws Exception {
+            JWTTokenGenerator jwtTokenGenerator,
+            SecretKey jwtSecretKey) throws Exception {
 
         http
                 .cors(Customizer.withDefaults())
@@ -49,7 +64,7 @@ public class SecurityConfig {
                 )
 
                 .addFilterBefore(
-                        new JWTTokenValidatorFilter(),
+                        new JWTTokenValidatorFilter(jwtSecretKey),
                         BasicAuthenticationFilter.class
                 )
 
