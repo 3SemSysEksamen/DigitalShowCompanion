@@ -22,12 +22,4 @@ public class RingController {
     public RingDetailsDTO getRingDetails(@PathVariable int ringId) {
         return ringService.getRingDetails(ringId);
     }
-
-    /** Katalog for Ring **/
-    @GetMapping("/ring-list")
-    public RingListDTO getRingListByShowDayId(@PathVariable int showDayId) {
-
-        return ringService.getRingList(showDayId);
-    }
-
 }
