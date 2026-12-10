@@ -1,5 +1,6 @@
 package org.example.backend.service.dogService;
 
+import org.example.backend.exceptions.BreedNotFoundException;
 import org.example.backend.model.Breed;
 import org.example.backend.model.FCIGroup;
 import org.example.backend.repository.dogRepository.BreedRepository;
@@ -27,4 +28,10 @@ public class BreedServiceImpl implements BreedService{
     public List<Breed> findBreedsInFCIGroup(FCIGroup fciGroup){
         return breedRepository.findByFCIGroup(fciGroup.getId());
     }
+
+    @Override
+    public Breed findById(int breedId) {
+        return breedRepository.findById(breedId).
+                orElseThrow(() -> new BreedNotFoundException("Breed Not Found"));
+    };
 }

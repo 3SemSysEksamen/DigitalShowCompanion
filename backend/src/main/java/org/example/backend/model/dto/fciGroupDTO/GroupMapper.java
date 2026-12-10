@@ -3,12 +3,15 @@ package org.example.backend.model.dto.fciGroupDTO;
 import org.example.backend.model.Breed;
 import org.example.backend.model.FCIGroup;
 import org.example.backend.model.show.JudgingBlock;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
 
 @Component
 public class GroupMapper {
+    @Value("${app.images.base-url:}")
+    private String imageBaseUrl;
 
     /** Med breed id som key -> mapper hvilke ringe racerne er i. */
     public Map<Integer, List<String>> breedIdToRingNames(List<JudgingBlock> blocksForDay) {
@@ -27,7 +30,9 @@ public class GroupMapper {
         return new BreedViewDTO(
                 breed.getId(),
                 breed.getName(),
-                breed.getPicture(),
+                (breed.getImagePath() != null
+                        ? imageBaseUrl + breed.getImagePath()
+                        : null),
                 breedIdToRings.getOrDefault(breed.getId(), List.of())
         );
     }

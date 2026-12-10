@@ -3,7 +3,7 @@ package org.example.backend.model;
 import jakarta.persistence.*;
 import org.example.backend.model.address.Country;
 import org.example.backend.model.enums.AppUserRole;
-
+import org.example.backend.model.show.Ring;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,8 +13,8 @@ public class AppUser {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "app_user_id")
     private int id;
-    @Column(unique = true)
-    private String eMail;
+    @Column(name = "e_mail", unique = true)
+    private String email;
     private String passwordHash;
     @Column(name = "app_user_name")
     private String name;
@@ -39,6 +39,14 @@ public class AppUser {
     inverseJoinColumns = @JoinColumn(name = "dog_id"))
     private Set<Dog> dogsIFollow = new HashSet<>();
 
+    @ManyToMany
+    @JoinTable(
+            name = "ring_follow",
+            joinColumns = @JoinColumn(name = "app_user_id"),
+            inverseJoinColumns = @JoinColumn(name = "ring_id")
+    )
+    private Set<Ring> ringsIFollow = new HashSet<>();
+
     public int getId() {
         return id;
     }
@@ -47,12 +55,12 @@ public class AppUser {
         this.id = id;
     }
 
-    public String geteMail() {
-        return eMail;
+    public String getEmail() {
+        return email;
     }
 
-    public void seteMail(String eMail) {
-        this.eMail = eMail;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getPasswordHash() {
@@ -101,5 +109,13 @@ public class AppUser {
 
     public void setDogsIFollow(Set<Dog> dogsIFollow) {
         this.dogsIFollow = dogsIFollow;
+    }
+
+    public Set<Ring> getRingsIFollow() {
+        return ringsIFollow;
+    }
+
+    public void setRingsIFollow(Set<Ring> ringsIFollow) {
+        this.ringsIFollow = ringsIFollow;
     }
 }

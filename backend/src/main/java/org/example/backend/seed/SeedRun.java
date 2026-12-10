@@ -23,14 +23,18 @@ import org.slf4j.LoggerFactory;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -53,6 +57,10 @@ class SeedRun {
             "Apporterende hunde, søgende hunde og vandhunde",
             "Selskabshunde",
             "Mynder"};
+
+    /** Alle opdrættere linker til DKK's hvalpeformidling. */
+    static final String BREEDER_LINK = "https://koebhund.dk";
+    private static final double NICKNAME_SHARE = 0.90;
 
     final EntityManager em;
     final SeedProperties props;
@@ -86,6 +94,8 @@ class SeedRun {
     private final Map<String, List<AppUser>> ownersByBreed = new HashMap<>();
     private final Set<String> usedEmails = new HashSet<>();
     private int syntheticRegCounter = 30000;
+    /** Billeder til genererede hunde pr. dog.ceo-mappe (fra dog_image_pool.csv). Hentes første gang, de skal bruges. */
+    private Map<String, Deque<String>> imagePool;
 
     int judgingCount;
     int ruleViolations;
@@ -118,7 +128,7 @@ class SeedRun {
     // ------------------------------------------------------------------ reference
 
     private void seedCountriesAndBreeds() {
-        SeedNames.COUNTRY_NAMES.forEach((code, name) -> {
+        new TreeMap<>(SeedNames.COUNTRY_NAMES).forEach((code, name) -> {
             Country c = new Country(code, name);
             em.persist(c);
             countries.put(code, c);
@@ -136,6 +146,7 @@ class SeedRun {
             b.setEnglishName(row.get("name_en"));
             b.setFciNumber(row.get("fci_number"));
             b.setFciGroup(groups.get(Integer.parseInt(row.get("fci_group"))));
+            b.setImagePath(blankToNull(row.get("image_path")));
             em.persist(b);
             breeds.put(b.getName(), b);
         }
@@ -216,6 +227,7 @@ class SeedRun {
             d.champion = "1".equals(row.get("champion"));
             d.working = "1".equals(row.get("working"));
             d.regCountry = countries.containsKey(row.get("reg_country")) ? row.get("reg_country") : "DK";
+            d.imagePath = blankToNull(row.get("image_path"));
             candidates.add(d);
             usedRegNumbers.add(d.regNo);
         }
@@ -233,6 +245,8 @@ class SeedRun {
         dog.setSex(d.sex);
         dog.setColor(d.color);
         dog.setBreed(d.breed);
+        dog.setImagePath(d.imagePath);
+        dog.setNickname(nicknameFor(d));
         Breeder breeder = breederFor(d);
         dog.setBreeder(breeder);
         em.persist(dog);
@@ -275,7 +289,30 @@ class SeedRun {
         d.sex = sex;
         d.color = null;
         d.regNo = nextRegNo(d.regCountry, birthDate);
+        d.imagePath = nextPoolImage(breed);
+        if (!callName.contains(" ")) d.callName = callName; // "Lysgårdens Bella" kaldes Bella
         return d;
+    }
+
+    /**
+     * Næste billede til en genereret hund af racen. Puljen findes via mappen i racens eget billede
+     * ("husky/xyz.jpg" -> "husky"). Billedet lægges bagerst igen, så puljen genbruges, når den er brugt op.
+     * Racer uden billede giver null.
+     */
+    private String nextPoolImage(Breed breed) {
+        if (breed.getImagePath() == null) return null;
+        if (imagePool == null) {
+            imagePool = new HashMap<>();
+            for (Map<String, String> row : SeedCsv.read("dog_image_pool.csv")) {
+                imagePool.computeIfAbsent(row.get("folder"), k -> new ArrayDeque<>()).add(row.get("image_path"));
+            }
+        }
+        String folder = breed.getImagePath().substring(0, breed.getImagePath().indexOf('/'));
+        Deque<String> pool = imagePool.get(folder);
+        if (pool == null || pool.isEmpty()) return breed.getImagePath();
+        String img = pool.pollFirst();
+        pool.addLast(img);
+        return img;
     }
 
     private String nextRegNo(String country, LocalDate birthDate) {
@@ -286,7 +323,7 @@ class SeedRun {
             reg = switch (country) {
                 case "SE" -> "SE" + syntheticRegCounter + "/" + year;
                 case "NO" -> "NO" + syntheticRegCounter + "/" + String.valueOf(year).substring(2);
-                default -> "DK" + String.format("%05d", syntheticRegCounter % 100000) + "/" + year;
+                default -> "DK" + String.format(Locale.ROOT, "%05d", syntheticRegCounter % 100000) + "/" + year;
             };
         } while (!usedRegNumbers.add(reg));
         return reg;
@@ -307,7 +344,7 @@ class SeedRun {
     }
 
     private Breeder breederFor(DogSeed d) {
-        String key = d.breed.getName() + "|" + kennelOf(d.name).name().toLowerCase();
+        String key = d.breed.getName() + "|" + kennelOf(d.name).name().toLowerCase(Locale.ROOT);
         return breeders.computeIfAbsent(key, k -> {
             Breeder b = new Breeder();
             String country = d.regCountry;
@@ -315,6 +352,7 @@ class SeedRun {
             String[] a = SeedNames.address(random, country);
             b.setAddress(newAddress(a[0], a[1], a[2], a[3], a[4]));
             b.setPhone(SeedNames.phone(random));
+            b.setLink(BREEDER_LINK);
             em.persist(b);
             breederCountry.put(b, country);
             return b;
@@ -360,7 +398,7 @@ class SeedRun {
         u.setDogsIOwn(new HashSet<>());
         u.setDogsIFollow(new HashSet<>());
         if (random.nextDouble() < 0.20) {
-            u.seteMail(uniqueEmail(u.getName()));
+            u.setEmail(uniqueEmail(u.getName()));
             u.setPasswordHash(passwordHash);
         }
         em.persist(u);
@@ -382,7 +420,7 @@ class SeedRun {
     private void seedTestUsers(ShowBuilder builder) {
         AppUser admin = new AppUser();
         admin.setName("DKK Admin");
-        admin.seteMail("admin@dkk.test");
+        admin.setEmail("admin@dkk.test");
         admin.setPasswordHash(passwordHash);
         admin.setRole(AppUserRole.admin);
         admin.setNationality(countries.get("DK"));
@@ -393,7 +431,7 @@ class SeedRun {
         List<Dog> featured = builder.featuredDogs();
         AppUser owner = new AppUser();
         owner.setName("Test Hundeejer");
-        owner.seteMail("ejer@dkk.test");
+        owner.setEmail("ejer@dkk.test");
         owner.setPasswordHash(passwordHash);
         owner.setRole(AppUserRole.hundeejer);
         owner.setNationality(countries.get("DK"));
@@ -403,7 +441,7 @@ class SeedRun {
 
         AppUser follower = new AppUser();
         follower.setName("Test Følger");
-        follower.seteMail("foelger@dkk.test");
+        follower.setEmail("foelger@dkk.test");
         follower.setPasswordHash(passwordHash);
         follower.setRole(AppUserRole.bruger);
         follower.setNationality(countries.get("DK"));
@@ -413,7 +451,7 @@ class SeedRun {
 
         // Nogle af de almindelige brugere med login følger også et par hunde
         for (AppUser u : owners) {
-            if (u.geteMail() != null && random.nextDouble() < 0.3 && !usedDogs.isEmpty()) {
+            if (u.getEmail() != null && random.nextDouble() < 0.3 && !usedDogs.isEmpty()) {
                 int n = 1 + random.nextInt(4);
                 for (int i = 0; i < n; i++) {
                     u.getDogsIFollow().add(usedDogs.get(random.nextInt(usedDogs.size())).entity);
@@ -458,6 +496,21 @@ class SeedRun {
         return c.acceptsAge((int) months) ? c : null;
     }
 
+    /**
+     * Kaldenavn til ca. 90 % af hundene. Bruger sin egen Random seedet på reg.nr., så den fælles
+     * random-strøm (og dermed alle øvrige data) er uændret. Genererede hunde beholder deres kaldenavn fra
+     * stamtavlenavnet; de øvrige får et navn, der passer til kønnet.
+     */
+    static String nicknameFor(DogSeed d) {
+        Random own = new Random(d.regNo.hashCode() * 7919L + 17);
+        if (own.nextDouble() >= NICKNAME_SHARE) return null;
+        if (d.callName != null) return d.callName;
+        String[] gendered = d.sex == Sex.M ? SeedNames.NICKNAMES_MALE : SeedNames.NICKNAMES_FEMALE;
+        int total = gendered.length + SeedNames.NICKNAMES_UNISEX.length;
+        int i = own.nextInt(total);
+        return i < gendered.length ? gendered[i] : SeedNames.NICKNAMES_UNISEX[i - gendered.length];
+    }
+
     static String blankToNull(String s) {
         return s == null || s.isBlank() ? null : s;
     }
@@ -473,6 +526,8 @@ class SeedRun {
         boolean champion;
         boolean working;
         String regCountry;
+        String imagePath;
+        String callName;
         Dog entity;
     }
 }

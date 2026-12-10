@@ -42,7 +42,7 @@ public class DogServiceImpl implements DogService{
     }
 
     @Override
-    public DogDTO getDogById(int dogId) throws DogNotFoundException{
+    public DogDTO getDogById(int showDayId, int dogId) throws DogNotFoundException{
         Optional<Dog> foundDogOptional = dogRepository.findById(dogId);
         Dog foundDog;
         if(foundDogOptional.isPresent()){
@@ -50,7 +50,7 @@ public class DogServiceImpl implements DogService{
         }else{
             throw new DogNotFoundException("Dog not found.");
         }
-        return dogMapper.dogToDTO(foundDog);
+        return dogMapper.dogToDTO(showDayId, foundDog);
     }
 
     @Override
