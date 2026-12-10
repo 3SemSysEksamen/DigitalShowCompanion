@@ -67,9 +67,14 @@ function App() {
             break;
         }
 
-        // NYT: #/dog/:id — samme mønster som ring-ruten ovenfor.
-        // ÅBENT SPØRGSMÅL: Skal den gamle `#/dog` (uden id) stadig virke?
-        // Hvis ikke, slet de to linjer i den efterfølgende case.
+        // NYT: Global hundeprofil (View 2)
+        case /^#\/dog\/\d+$/.test(route): {
+            const dogId = Number(route.split('/')[2]);
+            // showdayId er null her, hvilket fortæller DogDetailsPage at den skal hente historik
+            PageComponent = <DogDetailsPage dogId={dogId} showdayId={null} />;
+            break;
+        }
+
         case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
             const [, , showDayId, , dogId] = route.split('/');
             PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
@@ -108,7 +113,7 @@ function App() {
 
     return (
         <ShowDayProvider showDayId={currentShowDayId}>
-            <Navbar />
+            <Navbar route={route} /> {/* <-- Tilføjet route prop her */}
             <main className="app-container">
                 {PageComponent}
             </main>
