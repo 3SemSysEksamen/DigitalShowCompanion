@@ -30,7 +30,7 @@ public class DataSeeder implements CommandLineRunner {
     /** Børn før forældre, så FK'er ikke spænder ben. */
     private static final List<String> DELETE_ORDER = List.of(
             "Award", "Judging", "StaffAssignment", "DogShowing", "JudgingBlock", "Entry", "Ring",
-            "Facility", "InfoPost", "ShowDay", "DogShow");
+            "Facility", "InfoPost", "ProgramItem", "ShowDay", "DogShow");
     private static final List<String> DELETE_ORDER_AFTER_JOIN_TABLES = List.of(
             "AppUser", "DogRegistrationNumber", "Dog", "Breeder", "Breed", "FCIGroup", "Staff",
             "VenueLocation", "Venue", "Organisation", "Address", "PostalCode", "Country");

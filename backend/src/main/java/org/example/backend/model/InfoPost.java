@@ -1,9 +1,8 @@
 package org.example.backend.model;
 
 import jakarta.persistence.*;
+import org.example.backend.model.enums.InfoPostCategory;
 import org.example.backend.model.show.ShowDay;
-import jakarta.persistence.*;
-import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
 
 import java.time.LocalDateTime;
 
@@ -18,6 +17,9 @@ public class InfoPost {
     private String body;
     private String imageUrl;
     private LocalDateTime publishedAt;
+    // Gemmes som tekst ("PRACTICAL"), så rækkefølgen i enum'en kan ændres uden at data går i stykker
+    @Enumerated(EnumType.STRING)
+    private InfoPostCategory category = InfoPostCategory.GENERAL;
     @ManyToOne
     @JoinColumn(name = "show_day_id")
     private ShowDay showDay;
@@ -60,6 +62,14 @@ public class InfoPost {
 
     public void setPublishedAt(LocalDateTime publishedAt) {
         this.publishedAt = publishedAt;
+    }
+
+    public InfoPostCategory getCategory() {
+        return category;
+    }
+
+    public void setCategory(InfoPostCategory category) {
+        this.category = category;
     }
 
     public ShowDay getShowDay() {
