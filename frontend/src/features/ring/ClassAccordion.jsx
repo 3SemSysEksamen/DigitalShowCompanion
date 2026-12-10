@@ -11,7 +11,7 @@ export default function ClassAccordion({ ringClass }) {
             {dogs.length === 0
                 ? <p className="text-muted dog-list__empty" style={{padding: '15px'}}>Ingen hunde tilmeldt</p>
                 : <ul className="dog-list">
-                    {dogs.map(dog => <DogRow key={dog.id || dog.dogId} dog={dog} />)}
+                    {dogs.map(dog => <DogRow key={dog.id ?? dog.dogId} dog={dog} />)}
                 </ul>}
         </Accordion>
     );
