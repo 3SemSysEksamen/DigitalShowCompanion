@@ -1,6 +1,5 @@
-import Button from './Button';
 
-export default function Navbar() {
+export default function Navbar({ userName, onLogout }) {
     return (
         <header className="navbar">
             <a href="#/" className="navbar__brand">DKK Show Companion</a>
@@ -21,8 +20,22 @@ export default function Navbar() {
             </nav>
 
             <div className="navbar__actions">
-                <Button variant="outline">Sign in</Button>
-                <Button variant="primary">Register</Button>
+                {userName ? (
+                    <>
+                        <span className="navbar__username">{userName}</span>
+                        <button
+                            className="btn"
+                            onClick={onLogout}
+                        >
+                            Log ud
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <a href="#/login" className="btn btn--outline">Log ind</a>
+                        <a href="#/register" className="btn">Registrer</a>
+                    </>
+                )}
             </div>
         </header>
     );
