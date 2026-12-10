@@ -1,0 +1,64 @@
+import Badge from "./Badge.jsx";
+import FollowButton from "./FollowButton.jsx";
+
+export default function DogCard({ dog, onUnfollow }) {
+    const entry = dog.entry;
+
+    let sexClass = `dog-card--female`;
+    if (dog.sex === `M`) {
+        sexClass = `dog-card--male`;
+    }
+
+    return (
+        <article className={`dog-card ${sexClass}`}>
+
+            {onUnfollow && (
+                <div className="dog-card__follow">
+                    <FollowButton isFollowing={true} onClick={() => onUnfollow(dog)} />
+                </div>
+            )}
+
+            {dog.imageUrl
+                ? <img className="dog-card__image" src={dog.imageUrl} alt={dog.name} />
+                : <div className="dog-card__image dog-card__image--empty">Intet billede</div>}
+
+            <h3 className="dog-card__name">
+                {entry && entry.catalogueNumber && (
+                    <span className="dog-card__cat-num">
+                        #{String(entry.catalogueNumber).padStart(3, `0`)}
+                    </span>
+                )}
+                {dog.name}
+            </h3>
+
+            {dog.nickname && <p>{dog.nickname}</p>}
+            <p>{dog.breed}</p>
+
+            {entry ? (
+                <>
+                    <p className="dog-card__detail">Klasse: {entry.dogClass}</p>
+                    <p className="dog-card__detail">{entry.ringName}</p>
+
+                    <span className={entry.judged ? `status-badge status-badge--judged` : `status-badge`}>
+                        {entry.judged ? `Bedømt` : `Ikke bedømt`}
+                    </span>
+
+                    {/* NYT: ?? [] så kortet ikke crasher hvis awards mangler.
+                        Det skete ikke i den nuværende mock, men backend kan
+                        returnere null i stedet for tom liste. */}
+                    {(entry.awards ?? []).length > 0 && (
+                        <div className="dog-card__certificates">
+                            {entry.awards.map((award) => (
+                                <Badge key={award} type={award}>
+                                    {award.replaceAll(`_`, ` `)}
+                                </Badge>
+                            ))}
+                        </div>
+                    )}
+                </>
+            ) : (
+                <p className="dog-card__muted">Ikke tilmeldt en kommende udstilling</p>
+            )}
+        </article>
+    );
+}
