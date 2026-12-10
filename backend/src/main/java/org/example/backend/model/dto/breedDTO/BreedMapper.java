@@ -23,7 +23,7 @@ public class BreedMapper {
     public BreedDTO breedToDTO(Breed breed){
         List<DogDTO> dogDTOS = new ArrayList<>();
         for(Dog dog: breed.getDogs()){
-            dogDTOS.add(dogMapper.dogToDTO(dog));
+            //dogDTOS.add(dogMapper.dogToDTO(dog));
         }
         return new BreedDTO(
                 breed.getName(),

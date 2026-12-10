@@ -12,7 +12,7 @@ public interface DogService {
     List<Dog> findAllDogs();
     List<Dog> findDogsByBreed(Breed breed);
     List<Dog> findDogsByFCIGroup(FCIGroup fciGroup);
-    DogDTO getDogById(int dogId);
+    DogDTO getDogById(int showdayId, int dogId);
     Dog getDogEntityById(int id);
 
 }
