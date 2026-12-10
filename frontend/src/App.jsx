@@ -10,6 +10,8 @@ import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 import ShowsPage from "./pages/ShowPage.jsx";
 import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
 import LoginPage from './pages/LoginPage';
+import { ShowDayProvider } from "./context/ShowDayContext.jsx";
+
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
 // Tilgængelig på /styleguide når du kører `npm run dev`.
@@ -78,6 +80,9 @@ function App() {
     if (route === '#/login') {
         return <LoginPage onLogin={handleLogin} />;
     }
+    // Hvis URL'en starter med #/showday/:id, gøres id'et tilgængeligt for hele appen.
+    const showDayMatch = route.match(/^#\/showday\/(\d+)/);
+    const currentShowDayId = showDayMatch ? Number(showDayMatch[1]) : null;
 
     // Router logic
     let PageComponent;
@@ -151,10 +156,12 @@ function App() {
     return (
         <>
             <Navbar userName={userName} onLogout={handleLogout} />
+        <ShowDayProvider showDayId={currentShowDayId}>
+            <Navbar />
             <main className="app-container">
                 {PageComponent}
             </main>
-        </>
+        </ShowDayProvider>
     );
 }
 
