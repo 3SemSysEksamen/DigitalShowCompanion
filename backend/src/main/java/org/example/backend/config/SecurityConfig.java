@@ -6,6 +6,7 @@ import org.example.backend.auth.filter.JWTTokenValidatorFilter;
 import org.example.backend.security.JWTTokenGenerator;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.Customizer;
@@ -16,6 +17,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -53,9 +55,16 @@ public class SecurityConfig {
                         BasicAuthenticationFilter.class
                 )
 
-                .httpBasic(Customizer.withDefaults())
+                // Basic auth bruges kun til selve login-kaldet (/api/auth/login).
+                // Egen entry point = rent 401 uden "WWW-Authenticate: Basic"-header,
+                // så browseren ikke viser sin indbyggede login-popup.
+                .httpBasic(basic -> basic.authenticationEntryPoint(
+                        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
 
-                .formLogin(Customizer.withDefaults())
+                // Ingen formLogin: det er et REST-API, og formLogin kan redirecte til en
+                // HTML-loginside, som frontenden så forsøger at parse som JSON.
+                .exceptionHandling(ex -> ex.authenticationEntryPoint(
+                        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/login").permitAll()
