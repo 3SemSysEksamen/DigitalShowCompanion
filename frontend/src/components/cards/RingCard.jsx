@@ -1,9 +1,9 @@
-import Button from './Button';
-import LocationBadge from './LocationBadge';
-import TimeBadge from './TimeBadge'; // Tilføjet
-import { formatClock } from '../utils/time';
-import FollowButton from './FollowButton.jsx';
-import { useShowDayId } from '../context/ShowDayContext.jsx';
+import Button from '../Button.jsx';
+import LocationBadge from '../badge/LocationBadge.jsx';
+import TimeBadge from '../badge/TimeBadge.jsx'; // Tilføjet
+import { formatClock } from '../../utils/time.js';
+import FollowButton from '../FollowButton.jsx';
+import { useShowDayId } from '../../context/ShowDayContext.jsx';
 
 export default function RingCard({ ring, isFollowing, onToggleFollow }) {
     const showDayId = useShowDayId();

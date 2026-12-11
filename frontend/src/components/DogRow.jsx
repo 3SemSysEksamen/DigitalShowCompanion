@@ -1,6 +1,6 @@
 import Badge from './Badge';
 import FollowButton from './FollowButton';
-import TimeBadge from './TimeBadge';
+import TimeBadge from './badge/TimeBadge.jsx';
 import { useShowDayId } from '../context/ShowDayContext.jsx';
 
 export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { search } from '../api/SearchApi.js';
+import { search } from '../../api/SearchApi.js';
 
 // Oversætter backendens type til dansk tekst i dropdown
 const TYPE_LABELS = { GROUP: 'Gruppe', BREED: 'Race', RING: 'Ring', DOG: 'Hund', SHOW: 'Udstilling'};
