@@ -27,11 +27,10 @@ export default function RingListPage({ showDayId }) {
                 setLoading(true);
                 setError(null);
 
+                // I RingListPage.jsx -> useEffect
                 const [data, followedData] = await Promise.all([
                     getRingList(showDayId),
-                    // Fulgte ringe er valgfrie: hvis de fejler (fx ikke logget ind),
-                    // skal ringoversigten stadig vises, bare uden markerede ringe.
-                    getFollowedRings(CURRENT_USER_ID).catch(() => [])
+                    getFollowedRings(CURRENT_USER_ID).catch(() => []) // <-- Fanger fejlen og returnerer tom liste
                 ]);
 
                 setRings(data.rings);
