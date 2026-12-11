@@ -1,5 +1,5 @@
 import ExternalLink from '../../components/ExternalLink.jsx';
-import {PhoneIcon, LinkIcon} from '../../components/icons.jsx';
+import {PhoneIcon, LinkIcon} from '../../components/Icons.jsx';
 
 // DEMO-PLACEHOLDER:
 // BreederDTO har felterne `phone` og `link`, men for nuværende demo-data

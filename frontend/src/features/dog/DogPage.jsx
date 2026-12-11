@@ -6,7 +6,7 @@ import DogRingBadges from './DogRingBadges.jsx';
 import DogCritiqueDialog from './DogCritiqueDialog.jsx';
 import DogBreederContact from './DogBreederContact.jsx';
 import DogHistory from './DogHistory.jsx';
-import { PawIcon } from '../../components/icons.jsx';
+import { PhoneIcon, LinkIcon, PawIcon } from '../../components/Icons.jsx';
 
 /**
  * Detaljeside for én hund.
