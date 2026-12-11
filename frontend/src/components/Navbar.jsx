@@ -6,7 +6,7 @@ import ContextualNav from './ContextualNav.jsx';
  * GlobalNav er altid synlig; ContextualNav skjuler sig selv,
  * hvis der ikke er et showday-id i context.
  */
-export default function Navbar({ route }) {
+export default function Navbar({ route, userName, onLogout }) {
     return (
         <header>
             <GlobalNav
