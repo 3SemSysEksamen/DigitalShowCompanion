@@ -1,22 +1,24 @@
 import Badge from './Badge';
 import FollowButton from './FollowButton';
-import { formatJudgedTime } from '../utils/time';
+import TimeBadge from './TimeBadge';
 import { useShowDayId } from '../context/ShowDayContext.jsx';
 
-export default function DogRow({ dog, isFollowing, onToggleFollow }) {
-    // Hvis onToggleFollow er givet, ved vi at vi er på race-siden.
-    // Hvis ikke, er vi på ring-siden.
+export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
     const showFollow = Boolean(onToggleFollow);
     const isJudged = Boolean(dog.grade || dog.judgedAt);
     const showDayId = useShowDayId();
-    // Racesiden giver `id` (via toDogRow), ringsiden giver `dogId` (RingDogDTO).
     const dogId = dog.id ?? dog.dogId;
 
-    // Rækken er kun klikbar hvis vi kender både dag og hund (fx ikke i StyleGuide).
-    const canNavigate = Boolean(showDayId && dogId);
+    // Rækken er klikbar hvis vi har et dogId.
+    // Hvis vi er på en showday, går vi til den specifikke dag. Ellers til den globale profil.
+    const canNavigate = Boolean(dogId);
 
     function goToDog() {
-        window.location.hash = `/showday/${showDayId}/dog/${dogId}`;
+        if (showDayId) {
+            window.location.hash = `/showday/${showDayId}/dog/${dogId}`;
+        } else {
+            window.location.hash = `/dog/${dogId}`;
+        }
     }
 
     // Tastatur: Enter/mellemrum åbner hunden — men kun når selve rækken har fokus,
@@ -44,21 +46,29 @@ export default function DogRow({ dog, isFollowing, onToggleFollow }) {
                 <span className="dog-row__cat-num">{dog.catalogueNumber ?? '---'}</span>
                 <div className="dog-row__details">
                     <p className="dog-row__name">{dog.name}</p>
+
+                    {/* NY -> tidsstempel som component */}
+                    <div className="dog-row__status">
+                        <TimeBadge
+                            planned={dog.plannedEntrance}
+                            estimated={estimate?.estimatedEntrance}
+                            isJudged={isJudged}
+                            judgedAt={dog.judgedAt}
+                        />
+                        {!isJudged && <span className="text-muted"> · Ej bedømt endnu</span>}
+                    </div>
+
                     <p className="dog-row__markers">
                         {dog.grade && <Badge type={dog.grade}>{dog.gradeLabel ?? dog.grade}</Badge>}
                         {dog.hasCk && <Badge type="CK">CK</Badge>}
+
+                        {/* NYT: Render eventuelle andre præmieringer fra awards-arrayet */}
+                        {dog.awards?.filter(a => a !== 'CK').map(award => (
+                            <Badge key={award} type={award} />
+                        ))}
+
                         {dog.critique && <span className="marker-critique">Kritik</span>}
                     </p>
-                    {dog.judgedAt && (
-                        <p className="dog-row__judged text-muted">
-                            Bedømt kl <time dateTime={dog.judgedAt}>{formatJudgedTime(dog.judgedAt)}</time>
-                        </p>
-                    )}
-                    {!isJudged && dog.plannedEntrance && (
-                        <p className="dog-row__status text-muted">
-                            Kl {dog.plannedEntrance} · Ej bedømt endnu
-                        </p>
-                    )}
                 </div>
             </div>
 
