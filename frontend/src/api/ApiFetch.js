@@ -7,12 +7,14 @@ export class ApiError extends Error {
      * @param {number} status  HTTP-status, eller NETWORK_ERROR
      * @param {string} message teknisk besked til console/log
      * @param {string|null} detail brugervenlig besked fra backendens ProblemDetail, hvis der er en
+     * @param {string|null} code fast fejlkode fra backenden, fx "CATALOGUE_NOT_PUBLISHED", hvis der er en
      */
-    constructor(status, message, detail = null) {
+    constructor(status, message, detail = null, code = null) {
         super(message);
         this.name = "ApiError";
         this.status = status;
         this.detail = detail;
+        this.code = code;
     }
 }
 
@@ -35,11 +37,13 @@ export async function apiFetch(path, options = {}) {
 
 // Backenden svarer på fejl med ProblemDetail (RFC 9457):
 // { "status": 404, "title": "Ikke fundet", "detail": "Hunden med id 7 findes ikke." }
+// Nogle fejl har også en fast "code", som en side kan reagere på (se GroupsPage).
 // Ikke alle fejl kommer fra vores backend (fx nginx eller Vite-proxyen), så body kan mangle.
 async function toApiError(response) {
     const body = await response.json().catch(() => null);
     const detail = body?.detail ?? null;
-    return new ApiError(response.status, detail ?? `${response.status} ${response.statusText}`, detail);
+    const code = body?.code ?? null;
+    return new ApiError(response.status, detail ?? `${response.status} ${response.statusText}`, detail, code);
 }
 
 async function send(path, options) {
