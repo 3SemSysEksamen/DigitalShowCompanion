@@ -6,7 +6,7 @@ import RingFilters from "../components/RingFilters";
 import {getFollowedRings, followRing, unfollowRing} from "../api/UserApi.js";
 import { CURRENT_USER_ID } from "../utils/currentUser.js";
 import ErrorMessage from "../components/ErrorMessage.jsx";
-
+import CatalogueTabs from "../components/CatalogueTabs.jsx";
 
 export default function RingListPage({ showDayId }) {
     const [rings, setRings] = useState([]);

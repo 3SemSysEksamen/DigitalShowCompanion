@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import GroupAccordion from '../features/GroupAccordion';
 import { getGroups } from '../api/RingApi';
 import ErrorMessage from '../components/ErrorMessage.jsx';
+import CatalogueTabs from "../components/CatalogueTabs.jsx";
+
 
 // Backenden sender denne kode (CatalogueNotFoundException), når dagen findes,
 // men ringene ikke er offentliggjort endnu. Det er ikke en fejl for brugeren.
