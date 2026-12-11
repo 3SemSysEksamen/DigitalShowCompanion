@@ -5,8 +5,6 @@ import org.example.backend.judging.JudgingRules;
 import org.example.backend.model.Award;
 import org.example.backend.model.Breed;
 import org.example.backend.model.Dog;
-import org.example.backend.model.Facility;
-import org.example.backend.model.InfoPost;
 import org.example.backend.model.Judging;
 import org.example.backend.model.Staff;
 import org.example.backend.model.StaffAssignment;
@@ -16,7 +14,6 @@ import org.example.backend.model.enums.Grade;
 import org.example.backend.model.enums.Sex;
 import org.example.backend.model.enums.ShowType;
 import org.example.backend.model.enums.StaffRole;
-import org.example.backend.model.enums.Type;
 import org.example.backend.model.show.DogShow;
 import org.example.backend.model.show.DogShowing;
 import org.example.backend.model.show.Entry;
@@ -108,10 +105,9 @@ class ShowBuilder {
             day.setDescription(dayDescription(start, end, dayNo, dayGroups));
             run.em.persist(day);
             days.add(day);
-            addFacilities(day, venueKey, show.getShowType() == ShowType.INTERNATIONAL_CACIB);
             dayNo++;
         }
-        addInfoPosts(show, days.get(0), venueKey);
+        new ShowInfoBuilder(run).build(show, days, venueKey);
 
         boolean catalogue = !start.isAfter(today);
         boolean entriesExist = catalogue || ChronoUnit.DAYS.between(today, start) <= ENTRIES_VISIBLE_DAYS_BEFORE;
@@ -690,63 +686,5 @@ class ShowBuilder {
         if (start.equals(end)) return "Udstilling";
         String groups = dayNo < dayGroups.length ? " – FCI-gruppe " + dayGroups[dayNo].replace(",", ", ") : "";
         return "Dag " + (dayNo + 1) + groups;
-    }
-
-    private void addFacilities(ShowDay day, String venueKey, boolean large) {
-        List<VenueLocation> locations = run.venueLocations.get(venueKey);
-        VenueLocation main = locations.get(0);
-        VenueLocation last = locations.get(locations.size() - 1);
-        facility(day, "Parkering", Type.outdoor, last);
-        facility(day, "Sekretariat", Type.indoor, main);
-        facility(day, "Cafeteria", Type.indoor, main);
-        facility(day, "Toiletter", Type.indoor, main);
-        if (large) {
-            facility(day, "Dyrlæge", Type.indoor, main);
-            facility(day, "Fodersponsor-stand", Type.indoor, locations.get(Math.min(1, locations.size() - 1)));
-            facility(day, "Luftegård", Type.outdoor, last);
-        }
-    }
-
-    private void facility(ShowDay day, String name, Type type, VenueLocation location) {
-        Facility f = new Facility();
-        f.setName(name);
-        f.setType(type);
-        f.setLocation(location);
-        f.setShowDay(day);
-        run.em.persist(f);
-    }
-
-    private void addInfoPosts(DogShow show, ShowDay firstDay, String venueKey) {
-        LocalDate today = run.props.getToday();
-        LocalDate announced = show.getStartDate().minusDays(60);
-        if (announced.isAfter(today)) announced = today.minusDays(1);
-        LocalDateTime publishedAt = announced.atTime(12, 0);
-        String venue = show.getVenue().getName();
-        boolean dkk = show.getShowType() == ShowType.INTERNATIONAL_CACIB;
-
-        info(firstDay, "Velkommen til " + show.getName(),
-                "Indgangene åbner kl. 08.30, og bedømmelserne starter kl. 10.00 i alle ringe. "
-                        + (dkk ? "Konkurrencerne i Store Ring begynder ca. kl. 16.00. " : "")
-                        + "Husk vaccinationsattest og stamtavle. Ret til ændringer forbeholdes.",
-                publishedAt);
-        info(firstDay, "Parkering og ankomst",
-                "Der er gratis parkering ved " + venue + ". Følg skiltningen til udstillerparkeringen, "
-                        + "og hold din hund i snor på hele området.",
-                publishedAt.plusDays(2));
-        if (dkk) {
-            info(firstDay, "Katalog og resultater",
-                    "Udstillingskataloget offentliggøres, når dørene åbner kl. 08.30 på første udstillingsdag. "
-                            + "Resultaterne opdateres live, efterhånden som racerne er bedømt.",
-                    publishedAt.plusDays(5));
-        }
-    }
-
-    private void info(ShowDay day, String title, String body, LocalDateTime publishedAt) {
-        InfoPost p = new InfoPost();
-        p.setTitle(title);
-        p.setBody(body);
-        p.setPublishedAt(publishedAt);
-        p.setShowDay(day);
-        run.em.persist(p);
     }
 }

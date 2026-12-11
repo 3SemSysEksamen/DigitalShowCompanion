@@ -35,11 +35,27 @@ body {
   margin: 0 auto;
   padding: 20px;
 }
+/* =========================================
+   NAVBAR
+   ========================================= */
+.navbar--contextual {
+  background-color: var(--color-bg-main); /* Lidt mørkere/anderledes end topbaren */
+  padding: 10px 20px;
+  margin-bottom: 30px; /* Luft ned til indholdet */
+  border-bottom: 2px solid var(--color-primary); /* Markerer at man er "inde" i et show */
+}
 
-/* Top Nav Bar */
+.navbar--contextual .navbar__brand {
+  font-size: 1.2rem;
+}
+
+.navbar--contextual .navbar__link {
+  font-size: 0.9rem;
+}
 .navbar {
   background-color: var(--color-bg-card);
-  padding: 15px 20px;
+  height: 70px;
+  padding: 0 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -50,6 +66,22 @@ body {
 .navbar__brand {
   font-weight: bold;
   font-size: 1.1rem;
+}
+
+/* =========================================
+   NAVBAR ACTIVE STATES
+   ========================================= */
+.navbar__link--active {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin: -6px -12px; /* Trækker paddingen tilbage, så det ikke skubber de andre links */
+}
+
+/* Gør det lidt tydeligere på den kontekstuelle bar, hvis det er nødvendigt */
+.navbar--contextual .navbar__link--active {
+  background-color: rgba(255, 255, 255, 0.6); /* Hvidlig baggrund i stedet */
+  font-weight: 600;
 }
 
 /* =========================================
@@ -235,6 +267,25 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   margin-left: auto; /* knappen er altid til højre */
 }
 
+/* Hele rækken fører til hundesiden */
+.dog-row--clickable {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dog-row--clickable:hover {
+  background-color: #f6f4f1;
+}
+
+.dog-row--clickable:hover .dog-row__name {
+  color: var(--color-primary);
+}
+
+.dog-row--clickable:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* =========================================
    8. NAVBAR ADDITIONS
    ========================================= */
@@ -256,7 +307,13 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 
 .navbar__actions {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar__username {
+  display: flex;
+  align-items: center;
 }
 /* =========================================
    8.1 SearchBar
@@ -358,6 +415,9 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   text-transform: uppercase;
 }
 
+.badge--very-promising { background-color: #f6aacc; color: white; } /* Pastel Pink */
+.badge--promising { background-color: #acd2ef; color: white; } /* Baby Blå */
+.badge--less-promising { background-color: #e3d1a8; color: white; } /* Gul - samme som sufficient */
 .badge--excellent { background-color: #e38e8e; color: white; } /* Rød */
 .badge--very-good { background-color: #7ca1c7; color: white; } /* Blå */
 .badge--good { background-color: #96c099; color: white; } /* Grøn */
@@ -804,6 +864,12 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
    ========================================= */
 .show-details { display: flex; flex-direction: column; gap: 24px; }
 
+.show-details__section {
+  background-color: var(--color-bg-card);
+  border-radius: 8px;
+  padding: 20px;
+}
+
 .show-details__back { font-size: 0.9rem; }
 
 /* Billede med titel */
@@ -878,6 +944,25 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 
 
 .show-details__post + .show-details__post { margin-top: 16px; }
+
+/* Dagens program */
+.program + .program { margin-top: 16px; }
+.program__list { list-style: none; padding: 0; margin: 0; }
+.program__item {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+}
+.program__time {
+  flex: 0 0 56px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Faciliteter */
+.facility-list { padding-left: 20px; margin: 8px 0 16px; }
+.facility-list li + li { margin-top: 4px; }
 
 .show-details__facts {
   display: grid;
@@ -954,4 +1039,331 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   margin: 10px;
   border-block: solid;
   writing-mode: horizontal-tb;
+}
+/* =========================================
+   DOG HISTORY (Global View)
+   ========================================= */
+.dog-history {
+  margin-top: 24px;
+}
+
+.dog-history h3 {
+  margin-bottom: 16px;
+}
+
+.dog-history__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Lidt luft mellem rækkerne */
+}
+
+.dog-history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dog-history-row:last-child {
+  border-bottom: none;
+}
+
+.dog-history-row__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dog-history-row__class {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.dog-history-row__judge {
+  font-size: 0.85rem;
+}
+
+.dog-history-row__result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dog-history-row__action {
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--color-border);
+}
+
+/* Gør knappen i historikken mindre (da den står i en tættere række) */
+.dog-history-row__action .btn {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+/* =========================================
+   DOG PAGE ACTIONS (View 1)
+   ========================================= */
+.dog-page__actions {
+  margin: 16px 0;
+}
+
+/* =========================================
+    TIME BADGES
+   ========================================= */
+
+.text-red {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.time-badge s {
+  margin-right: 4px;
+  text-decoration-color: var(--color-primary);
+}
+/* Sikr at TimeBadge i ring cards ikke skubber layoutet */
+.ring-card__start .time-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  margin-bottom: 4px;
+}
+/* =========================================
+   DEFINITION LIST
+   ========================================= */
+.definition-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  margin: 12px 0;
+}
+
+.definition-list dt { font-weight: 600; }
+.definition-list dd { margin: 0; }
+
+/* =========================================
+   DIALOG (native <dialog>)
+   ========================================= */
+.dialog[open] {
+  /* RETTET: Gendan browserens auto-centrering, som * { margin: 0 } ødelagde */
+  margin: auto;
+
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-bg-card);
+  color: var(--color-text-main);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  width: min(600px, 90vw);
+  max-height: 85vh;
+
+  /* Tilføj dette for at sikre, at indholdet ikke flyder ud over kanten */
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog::backdrop {
+  background-color: rgba(20, 24, 40, 0.55);
+}
+
+.dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dialog__header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.icon-inline {
+  display: inline-block;
+  vertical-align: middle;
+  transform: translateY(-1px);
+  padding: 0.1em;
+  margin: auto;
+  margin-left: 6px;
+  margin-right: 6px;
+  background-position: center;
+}
+
+/* =========================================
+   DOG PAGE (udvidelse)
+   ========================================= */
+.dog-page__badges,
+.dog-page__rings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.dog-page__breeder {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.dog-page__breeder h4 {
+  margin: 0 0 12px 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+}
+
+.dog-page__contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dog-page__contact li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dog-page__contact svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.dog-page__contact a {
+  color: var(--color-text-main);
+  text-decoration: none;
+}
+
+.dog-page__contact a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* =========================================
+   CRITIQUE DIALOG
+   ========================================= */
+.critique-dialog__list {
+  list-style: none;
+  padding: 20px;
+  margin: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.critique-dialog__list li {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.critique-dialog__list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.critique-dialog__list time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.critique-dialog__list p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+
+
+
+
+/* =========================================
+   LOGIN PAGE
+   ========================================= */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  gap: 30px;
+}
+
+.login-container h1 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.login-container h2 {
+  font-size: 1.2rem;
+  font-weight: normal;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-container form {
+  width: 100%;
+  max-width: 360px;
+  background-color: var(--color-bg-card);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.login-container input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.login-container button {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.login-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-container p {
+  margin-top: 12px;
+  color: var(--color-primary);
+  text-align: center;
 }

@@ -10,6 +10,7 @@ on:
 jobs:
   maven-test:
     uses: ./.github/workflows/maven-test.yml
+    secrets: inherit
 
   frontend-test:
     uses: ./.github/workflows/frontend-test.yml
@@ -17,3 +18,4 @@ jobs:
   docker-test:
     needs: maven-test
     uses: ./.github/workflows/docker-test.yml
+    secrets: inherit
