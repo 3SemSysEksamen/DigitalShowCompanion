@@ -27,11 +27,20 @@ export default function RingDetailsPage({ showDayId, ringId }) {
     if (error) return <ErrorMessage title="Kunne ikke hente ringen" error={error} />;
     if (!ring) return <p>Henter ring...</p>;
 
+    // TODO: Når backend understøtter det, skal ring.estimatesByEntryId hentes herfra.
+    // Indtil da sender vi et tomt objekt, så TimeBadge falder tilbage til "planned".
+    const estimatesByEntryId = ring.estimatesByEntryId || {};
+
     return (
         <section className="ring-page">
             <RingHeader ring={ring} />
             {ring.breedsInRing.map(breed => (
-                <BreedSection key={breed.breedName} breed={breed} />
+                <BreedSection
+                    key={breed.breedName}
+                    breed={breed}
+                    ringStart={ring.plannedStart}
+                    estimatesByEntryId={estimatesByEntryId}
+                />
             ))}
         </section>
     );
