@@ -6,11 +6,13 @@ export default function GroupAccordion({ group, defaultOpen = false }) {
 
     return (
         <Accordion title={title} defaultOpen={defaultOpen}>
-            <div className="breed-grid">
-                {group.breeds.map(breed => (
-                     <BreedCard key={breed.id} breed={breed} />
-                ))}
-            </div>
+            <a
+                key={breed.id}
+                href={`#/showday/${showDayId}/breed/${breed.id}`}
+                style={{ textDecoration: 'none', color: 'inherit' }}
+            >
+                <BreedCard breed={breed} />
+            </a>
         </Accordion>
     );
 }
