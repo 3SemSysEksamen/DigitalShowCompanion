@@ -171,6 +171,7 @@ function App() {
         <ShowDayProvider showDayId={currentShowDayId}>
             {/* Send userName og onLogout videre til Navbar */}
             <Navbar
+                showDayId={currentShowDayId}
                 route={route}
                 userName={userName}
                 onLogout={handleLogout}

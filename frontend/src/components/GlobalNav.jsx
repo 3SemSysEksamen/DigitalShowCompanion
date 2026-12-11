@@ -7,7 +7,10 @@
  *
  * Bruger route fra App.jsx for at håndtere active state.
  */
-export default function GlobalNav({ route, userName, onLogout }) {
+
+import SearchBar from './SearchBar.jsx';
+
+export default function GlobalNav({ route, userName, onLogout, showDayId }) {
     // "Udstillinger" skal være aktiv på alle show-relaterede sider.
     const isShowsActive = route === '#/shows' || route.startsWith('#/showday/');
 
@@ -31,6 +34,11 @@ export default function GlobalNav({ route, userName, onLogout }) {
                 <li><a href="#/join" className={linkClass(false)}>Bliv medlem</a></li>
                 <li><a href="#/profile" className={linkClass(false)}>Min Side</a></li>
             </ul>
+
+            {/* Søgefelt */}
+            <div className="navbar__search">
+                <SearchBar showDayId={showDayId} />
+            </div>
 
             {/* Johans login flow integreret */}
             <div className="navbar__actions">
