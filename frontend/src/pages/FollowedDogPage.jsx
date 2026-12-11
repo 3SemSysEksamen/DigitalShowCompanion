@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import DogCard from "../components/DogCard.jsx";
 import { getFollowedDog, unfollowDog } from "../api/UserApi.js";
 import { CURRENT_USER_ID } from "../utils/currentUser.js";
+import ErrorMessage from "../components/ErrorMessage.jsx";
 
 const REFRESH_INTERVAL = 60000; // = 1 min.
 
@@ -10,6 +11,7 @@ export default function FollowedDogPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [message, setMessage] = useState(null);
+    const [actionError, setActionError] = useState(null);
 
     useEffect(() => {
         async function loadDogs() {
@@ -18,7 +20,7 @@ export default function FollowedDogPage() {
                 setDogs(data); setError(null);
             } catch (err) {
                 console.error(err);
-                setError(`Could not retrieve followed dogs.`);
+                setError(err);
             } finally {
                 setLoading(false);
             }
@@ -34,15 +36,17 @@ export default function FollowedDogPage() {
     }, []);
 
     async function handleUnfollow(dog) {
+        setMessage(null);
+        setActionError(null);
         if (!window.confirm(`Er du sikker på at du vil stoppe med at følge ${dog.name}?`)) return;
 
         try {
             await unfollowDog(CURRENT_USER_ID, dog.id);
-            setDogs((current) => current.filter((d) => d.id !== dog.id));
-            setMessage(`No longer following ${dog.name}`);
+            setDogs(dogs.filter((d) => d.id !== dog.id));
+            setMessage(`Du følger ikke længere ${dog.name}.`);
         } catch (err) {
             console.error(err);
-            setMessage(`Could not unfollow ${dog.name}.`);
+            setActionError({ error: err, dogName: dog.name });
         }
     }
 
@@ -58,7 +62,12 @@ export default function FollowedDogPage() {
             </div>
 
             {loading && <p>Henter hunde...</p>}
-            {error && <p className="error">{error}</p>}
+            <ErrorMessage title="Kunne ikke hente de hunde, du følger" error={error} />
+            <ErrorMessage
+                title={`Kunne ikke stoppe med at følge ${actionError?.dogName}`}
+                error={actionError?.error}
+                onDismiss={() => setActionError(null)}
+            />
             {!loading && !error && dogs.length === 0 && <p>Du følger ingen hunde endnu.</p>}
             {message && <p className="followed-page__message">{message}</p>}
 

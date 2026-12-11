@@ -2,15 +2,12 @@
 package org.example.backend.security;
 
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
-import org.example.backend.auth.SecurityConstants;
 import org.example.backend.model.AppUser;
 import org.example.backend.repository.userRepository.AppUserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
-import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.stream.Collectors;
 
@@ -18,13 +15,11 @@ import java.util.stream.Collectors;
 public class JWTTokenGenerator {
 
     private final AppUserRepository appUserRepository;
+    private final SecretKey secretKey;
 
-    private final SecretKey secretKey = Keys.hmacShaKeyFor(
-            SecurityConstants.JWT_KEY.getBytes(StandardCharsets.UTF_8)
-    );
-
-    public JWTTokenGenerator(AppUserRepository appUserRepository) {
+    public JWTTokenGenerator(AppUserRepository appUserRepository, SecretKey jwtSecretKey) {
         this.appUserRepository = appUserRepository;
+        this.secretKey = jwtSecretKey;
     }
 
     public String generateToken(Authentication authentication) {
