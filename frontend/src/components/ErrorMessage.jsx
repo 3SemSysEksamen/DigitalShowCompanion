@@ -14,24 +14,17 @@ import { describeError } from "../utils/errorMessage.js";
  * Komponenten renderer ingenting, når `error` er null. Derfor kan den bare stå
  * i JSX'en: <ErrorMessage error={actionError} ... />
  */
-export default function ErrorMessage({ title, error, onDismiss, children }) {
-    if (!error) return null;
 
-    const needsLogin = error.status === 401;
+export default function ErrorMessage({ title, error }) {
+    // Håndterer både strenge, ApiError-objekter og generiske fejl
+    const message = typeof error === 'string'
+        ? error
+        : (error?.message || "Der skete en uventet fejl");
 
     return (
-        // role="alert" får skærmlæsere til at læse fejlen op, når den dukker op
-        <div className="error-message" role="alert">
-            {title && <p className="error-message__title">{title}</p>}
-            <p>{describeError(error)}</p>
-
-            {(needsLogin || onDismiss || children) && (
-                <div className="error-message__actions">
-                    {needsLogin && <a className="btn" href="#/login">Log ind</a>}
-                    {children}
-                    {onDismiss && <Button variant="outline" onClick={onDismiss}>Luk</Button>}
-                </div>
-            )}
+        <div className="error-message">
+            <strong>{title}</strong>
+            <p>{message}</p>
         </div>
     );
 }
