@@ -1095,6 +1095,17 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   font-size: 1.25rem;
 }
 
+.icon-inline {
+  display: inline-block;
+  vertical-align: middle;
+  transform: translateY(-1px);
+  padding: 0.1em;
+  margin: auto;
+  margin-left: 6px;
+  margin-right: 6px;
+  background-position: center;
+}
+
 /* =========================================
    DOG PAGE (udvidelse)
    ========================================= */
