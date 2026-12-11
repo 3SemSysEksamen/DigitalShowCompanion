@@ -13,7 +13,7 @@ import java.util.List;
 @Component
 public class BreedMapper {
     DogMapper dogMapper;
-    @Value("${app.images.base-url:}")
+    @Value("${breed.images.base-url:}")
     private String imageBaseUrl;
 
     public BreedMapper(DogMapper dogMapper) {

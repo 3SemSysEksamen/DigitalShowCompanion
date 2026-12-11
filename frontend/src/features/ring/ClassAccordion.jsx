@@ -2,26 +2,34 @@ import Accordion from '../../components/Accordion';
 import DogRow from '../../components/DogRow.jsx';
 import TimeBadge from '../../components/TimeBadge';
 import { formatClock, formatClockWithDuration } from '../../utils/time';
+import { parseIsoDuration } from '../../utils/duration';
 
-export default function ClassAccordion({ ringStart, ringClass, estimatesByEntryId = {} }) {
+export default function ClassAccordion({ ringStart, ringClass, estimatesByEntryId }) {
     const { dogClass, plannedStart, dogs } = ringClass;
 
-    // Find den første hunds estimate for at beregne starttiden for klassen
-    const firstDogId = dogs.length > 0 ? (dogs[0].id ?? dogs[0].dogId) : null;
-    const firstDogEstimate = firstDogId ? estimatesByEntryId[firstDogId] : null;
+    // Safe lookup helper: works whether estimatesByEntryId is a Map or an Object
+    const getEstimate = (id) => {
+        if (!id || !estimatesByEntryId) return null;
+        if (typeof estimatesByEntryId.get === 'function') {
+            return estimatesByEntryId.get(id) ?? null;
+        }
+        return estimatesByEntryId[id] ?? null;
+    };
 
-    // Hvis vi har et estimate, oversæt duration-offset til et klokkeslæt
-    const estimatedClassStart = firstDogEstimate
-        ? formatClockWithDuration(ringStart, firstDogEstimate.baselineStart)
+    const firstDogId = dogs.length > 0 ? (dogs[0].id ?? dogs[0].dogId) : null;
+    const firstDogEstimate = getEstimate(firstDogId);
+
+    // Parse ISO-duration → ms, så formatClockWithDuration kan regne på det
+    const estimatedClassStart = firstDogEstimate?.baselineStart
+        ? formatClockWithDuration(ringStart, parseIsoDuration(firstDogEstimate.baselineStart))
         : null;
 
-    // Render timebadge i headeren
     const trailing = plannedStart ? (
         <div className="accordion-trailing">
             <TimeBadge
                 planned={formatClock(plannedStart)}
                 estimated={estimatedClassStart}
-                isJudged={false} // Vi viser ikke "Bedømt kl" for hele klassen, kun for hunden
+                isJudged={false}
             />
         </div>
     ) : null;
@@ -36,13 +44,17 @@ export default function ClassAccordion({ ringStart, ringClass, estimatesByEntryI
                 <ul className="dog-list">
                     {dogs.map(dog => {
                         const dogId = dog.id ?? dog.dogId;
-                        const estimate = estimatesByEntryId[dogId];
+                        const estimate = getEstimate(dogId); // <-- Use helper here too
 
-                        // Oversæt duration-offset til et klokkeslæt for hunden
-                        const formattedEstimate = estimate && ringStart ? {
-                            ...estimate,
-                            estimatedEntrance: formatClockWithDuration(ringStart, estimate.estimatedStart)
-                        } : null;
+                        const formattedEstimate = estimate?.estimatedStart
+                            ? {
+                                ...estimate,
+                                estimatedEntrance: formatClockWithDuration(
+                                    ringStart,
+                                    parseIsoDuration(estimate.estimatedStart),
+                                ),
+                            }
+                            : null;
 
                         return (
                             <DogRow
