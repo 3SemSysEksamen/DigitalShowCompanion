@@ -1,4 +1,4 @@
-import RingBadge from '../../components/RingBadge.jsx';
+import RingBadge from '../../components/badge/RingBadge.jsx';
 
 /**
  * Viser hvilke ringe hunden er tilmeldt (fra `dogShowingDTOList`).

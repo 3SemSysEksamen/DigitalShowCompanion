@@ -1,5 +1,5 @@
-import { useShowDayId } from '../context/ShowDayContext.jsx';
-import { useShowName } from '../hooks/useShowName.js';
+import { useShowDayId } from '../../context/ShowDayContext.jsx';
+import { useShowName } from '../../hooks/useShowName.js';
 
 /**
  * Kontekstuel navigation (Tier 2) der kun vises, når brugeren
@@ -19,7 +19,8 @@ export default function ContextualNav({ route }) {
 
     // Her matcher vi specifikke sider.
     // Bemærk: Både /groups og /rings hører under "Katalog" i din wireframe.
-    const isKatalogActive = route.includes('/groups') || route.includes('/rings') || route.includes('/breed');
+    const isGroupsActive = route.includes('/groups') || route.includes('/breed');
+    const isRingsActive = route.includes('/rings') || route.includes('/ring/');
     const isFollowsActive = route.includes('/follows');
     const isInfoActive = route.includes('/info');
     const isContactActive = route.includes('/contact');
@@ -36,8 +37,13 @@ export default function ContextualNav({ route }) {
 
             <ul className="navbar__list">
                 <li>
-                    <a href={`${basePath}/groups`} className={linkClass(isKatalogActive)}>
-                        Katalog
+                    <a href={`${basePath}/groups`} className={linkClass(isGroupsActive)}>
+                        Katalog - grupper
+                    </a>
+                </li>
+                <li>
+                    <a href={`${basePath}/rings`} className={linkClass(isRingsActive)}>
+                        Katalog - ringe
                     </a>
                 </li>
                 <li>

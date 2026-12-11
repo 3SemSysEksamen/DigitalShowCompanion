@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { getRingList } from "../api/RingApi";
-import RingCard from "../components/RingCard";
+import RingCard from "../components/cards/RingCard.jsx";
 import RingFilters from "../components/RingFilters";
 import {getFollowedRings, followRing, unfollowRing} from "../api/UserApi.js";
 import { CURRENT_USER_ID } from "../utils/currentUser.js";
@@ -24,15 +24,21 @@ export default function RingListPage({ showDayId }) {
                 setLoading(true);
                 setError(null);
 
-                const [data, followedData] = await Promise.all([
-                    getRingList(showDayId),
-                    getFollowedRings(CURRENT_USER_ID)
-                ]);
+                // 1) Ringene: skal altid virke, også for gæster
+                const data = await getRingList(showDayId);
+>>>>>>> theirs
 
                 setRings(data.rings);
                 setShowDate(data.showDate);
-                setFollowedRings(followedData);
 
+                // 2) Fulgte ringe: kun hvis man er logget ind, og en fejl her må ikke vælte siden
+                if (sessionStorage.getItem(`jwtToken`)) {
+                    try {
+                        setFollowedRings(await getFollowedRings(CURRENT_USER_ID));
+                    } catch (err) {
+                        console.error(`Kunne ikke hente fulgte ringe:`, err);
+                    }
+                }
             } catch (error) {
                 console.error("Fejl ved hentning af ringe:", error);
                 setError("Kunne ikke hente ringene fra serveren.");
