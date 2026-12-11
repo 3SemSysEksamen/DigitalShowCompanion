@@ -4,6 +4,20 @@ import { SHOW_TYPE_LABELS } from '../utils/showTypes';
 import { formatDateRange, formatLongDate } from '../utils/formatDate';
 import Accordion from "../components/Accordion.jsx";
 import CatalogueBox from "../features/shows/CatalogueBox.jsx";
+import ErrorMessage from '../components/ErrorMessage.jsx';
+
+// Viser en liste af infoposts. Ligger i filen, fordi kun denne side bruger den.
+function PostList({ posts }) {
+    return posts.map((post, i) => (
+        <div key={i} className="show-details__post">
+            <h3>{post.title}</h3>
+            <p>{post.body}</p>
+        </div>
+    ));
+}
+
+// Backend sender enum-navnet, frontend oversætter til dansk
+const FACILITY_TYPE = { indoor: "indendørs", outdoor: "udendørs" };
 
 export default function ShowDetailsPage({ showId }) {
     const [show, setShow] = useState(null);
@@ -19,9 +33,7 @@ export default function ShowDetailsPage({ showId }) {
                 setShow(data);
             } catch (err) {
                 console.error("Fejl ved hentning af udstilling:", err);
-                setError(err.status === 404
-                    ? "Udstillingen findes ikke."
-                    : "Kunne ikke hente udstillingen fra serveren.");
+                setError(err);
             } finally {
                 setLoading(false);
             }
@@ -31,10 +43,31 @@ export default function ShowDetailsPage({ showId }) {
     }, [showId]); // hent igen, hvis man går til en anden udstilling
 
     if (loading) return <p>Henter udstilling...</p>;
-    if (error) return <p>{error} <a href="#/shows">Tilbage til udstillinger</a></p>;
+    if (error) return (
+        <ErrorMessage title="Kunne ikke hente udstillingen" error={error}>
+            <a href="#/shows">Tilbage til udstillinger</a>
+        </ErrorMessage>
+    );
 
     const address = show.venueAddress;
     const org = show.organisation;
+
+    // Opslagene deles op efter hvilken sektion de hører til
+    const byCategory = (category) => show.infoPosts.filter(p => p.category === category);
+    const general = byCategory("GENERAL");
+    const visit = byCategory("VISIT");
+    const entry = byCategory("ENTRY");
+    const practical = byCategory("PRACTICAL");
+
+    // Samme faciliteter findes på flere dage. Map med navnet som nøgle fjerner dubletter.
+    const facilities = [
+        ...new Map(
+            show.showDays.flatMap(d => d.facilities).map(f => [f.name, f])
+        ).values()
+    ];
+
+    const hasProgram = show.showDays.some(d => d.program.length > 0);
+    const severalDays = show.showDays.length > 1;
 
     const mapsUrl = address &&
         `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -68,25 +101,69 @@ export default function ShowDetailsPage({ showId }) {
                                 <p>{day.description}</p>
                             </div>
                         ))}
-                        {show.infoPosts.map((post, i) => (
-                            <div key={i} className="show-details__post">
-                                <h3>{post.title}</h3>
-                                <p>{post.body}</p>
-                            </div>
-                        ))}
+                        <PostList posts={general}/>
                     </section>
 
-                    {address && (
+                    {hasProgram && (
+                        <Accordion title="Dagens program" defaultOpen>
+                            {show.showDays.map(day => (
+                                <div key={day.id} className="program">
+                                    {severalDays && <h3>{formatLongDate(day.date)}</h3>}
+                                    <ol className="program__list">
+                                        {day.program.map(item => (
+                                            <li key={item.time + item.title} className="program__item">
+                                                <time className="program__time" dateTime={item.time}>
+                                                    {item.time.slice(0, 5)}
+                                                </time>
+                                                <span>{item.title}</span>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                </div>
+                            ))}
+                        </Accordion>
+                    )}
+
+                    {visit.length > 0 && (
+                        <Accordion title="Besøg udstillingen">
+                            <PostList posts={visit}/>
+                        </Accordion>
+                    )}
+
+                    {entry.length > 0 && (
+                        <Accordion title="Tilmelding">
+                            <PostList posts={entry}/>
+                        </Accordion>
+                    )}
+
+                    {(address || facilities.length > 0 || practical.length > 0) && (
                         <Accordion title="Praktiske oplysninger">
-                            <dl className="show-details__facts">
-                                <dt>Adresse</dt>
-                                <dd>
-                                    {show.venueName}<br/>
-                                    {address.address}<br/>
-                                    {address.postalCode} {address.city}<br/>
-                                    <a href={mapsUrl} target="_blank" rel="noreferrer">Vis rute på kort</a>
-                                </dd>
-                            </dl>
+                            {address && (
+                                <dl className="show-details__facts">
+                                    <dt>Adresse</dt>
+                                    <dd>
+                                        {show.venueName}<br/>
+                                        {address.address}<br/>
+                                        {address.postalCode} {address.city}<br/>
+                                        <a href={mapsUrl} target="_blank" rel="noreferrer">Vis rute på kort</a>
+                                    </dd>
+                                </dl>
+                            )}
+
+                            {facilities.length > 0 && (
+                                <>
+                                    <h3>Faciliteter</h3>
+                                    <ul className="facility-list">
+                                        {facilities.map(f => (
+                                            <li key={f.name}>
+                                                <strong>{f.name}:</strong> {f.location} ({FACILITY_TYPE[f.type] ?? f.type})
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </>
+                            )}
+
+                            <PostList posts={practical}/>
                         </Accordion>
                     )}
 

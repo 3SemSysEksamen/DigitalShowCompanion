@@ -9,7 +9,6 @@ import org.example.backend.model.show.Entry;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,16 +18,15 @@ public class FollowedDogMapper {
     @Value("${app.images.base-url:}")
     private String imageBaseUrl;
 
-    public FollowedDogDTO toDTO(Dog dog, LocalDate today) {
+    public FollowedDogDTO toDTO(Dog dog, Entry currentEntry, Integer showDayId) {
         String imageUrl = null;
         if (dog.getImagePath() != null) {
             imageUrl = imageBaseUrl + dog.getImagePath();
         }
 
         FollowedDogEntryDTO entryDTO = null;
-        Entry entry = findCurrentEntry(dog, today);
-        if ( entry != null) {
-            entryDTO = entryToDTO(entry);
+        if (currentEntry != null) {
+            entryDTO = entryToDTO(currentEntry);
         }
 
         return new FollowedDogDTO(
@@ -38,26 +36,15 @@ public class FollowedDogMapper {
                 dog.getSex().name(),
                 imageUrl,
                 dog.getBreed().getName(),
-                entryDTO
+                entryDTO,
+                showDayId
         );
     }
 
-    private Entry findCurrentEntry(Dog dog, LocalDate today) {
-        Entry currentEntry = null;
-        for (Entry entry : dog.getEntryList()) {
-            LocalDate date = entry.getShowDay().getShowDate();
-            boolean notOver = !date.isBefore(today);
-            boolean earlierThanCurrentEntry = currentEntry == null || date.isBefore(currentEntry.getShowDay().getShowDate());
-            if (notOver && earlierThanCurrentEntry) {
-                currentEntry = entry;
-            }
-        }
-        return currentEntry;
-    }
 
     private FollowedDogEntryDTO entryToDTO(Entry entry) {
         String ringName = null;
-        Boolean judged = false;
+        boolean judged = false;
         List<String> awards = new ArrayList<>();
 
         for (DogShowing showing : entry.getDogShowings()) {

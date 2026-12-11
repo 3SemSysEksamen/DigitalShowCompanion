@@ -7,6 +7,7 @@ import org.example.backend.model.enums.GradeScale;
 import org.example.backend.model.enums.Sex;
 
 import java.time.LocalTime;
+import java.util.List;
 
 @Entity
 public class JudgingBlock {
@@ -31,6 +32,9 @@ public class JudgingBlock {
     @ManyToOne
     @JoinColumn(name = "breed_id")
     private Breed breed;
+
+    @OneToMany(mappedBy = "judgingBlock")
+    List<DogShowing> dogShowingList;
 
     /** En blok er race + køn + klasse, fx "Beagle, hanner, juniorklasse". */
     @Enumerated(EnumType.STRING)
@@ -113,6 +117,14 @@ public class JudgingBlock {
 
     public void setGradeScale(GradeScale gradeScale) {
         this.gradeScale = gradeScale;
+    }
+
+    public List<DogShowing> getDogShowingList() {
+        return dogShowingList;
+    }
+
+    public void setDogShowingList(List<DogShowing> dogShowingList) {
+        this.dogShowingList = dogShowingList;
     }
 
     @Override

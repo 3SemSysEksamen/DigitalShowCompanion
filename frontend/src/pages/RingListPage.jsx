@@ -1,11 +1,11 @@
 
 import { useEffect, useState } from "react";
 import { getRingList } from "../api/RingApi";
-import RingCard from "../components/RingCard";
+import RingCard from "../components/cards/RingCard.jsx";
 import RingFilters from "../components/RingFilters";
 import {getFollowedRings, followRing, unfollowRing} from "../api/UserApi.js";
-import { CURRENT_USER_ID } from "../utils/currentUser.js";
-
+import ErrorMessage from "../components/ErrorMessage.jsx";
+import CatalogueTabs from "../components/CatalogueTabs.jsx";
 
 export default function RingListPage({ showDayId }) {
     const [rings, setRings] = useState([]);
@@ -13,6 +13,8 @@ export default function RingListPage({ showDayId }) {
     const [selectedLocations, setSelectedLocations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    // Fejl ved følg/stop med at følge vises over ringene i stedet for at skjule hele siden.
+    const [actionError, setActionError] = useState(null);
     const [followedRings, setFollowedRings] = useState([]);
 
 
@@ -24,18 +26,23 @@ export default function RingListPage({ showDayId }) {
                 setLoading(true);
                 setError(null);
 
-                const [data, followedData] = await Promise.all([
-                    getRingList(showDayId),
-                    getFollowedRings(CURRENT_USER_ID)
-                ]);
+                // 1) Ringene: skal altid virke, også for gæster
+                const data = await getRingList(showDayId);
 
                 setRings(data.rings);
                 setShowDate(data.showDate);
-                setFollowedRings(followedData);
 
+                // 2) Fulgte ringe: kun hvis man er logget ind, og en fejl her må ikke vælte siden
+                if (sessionStorage.getItem(`jwtToken`)) {
+                    try {
+                        setFollowedRings(await getFollowedRings());
+                    } catch (err) {
+                        console.error(`Kunne ikke hente fulgte ringe:`, err);
+                    }
+                }
             } catch (error) {
                 console.error("Fejl ved hentning af ringe:", error);
-                setError("Kunne ikke hente ringene fra serveren.");
+                setError(error);
             } finally {
                 setLoading(false);
             }
@@ -49,7 +56,7 @@ export default function RingListPage({ showDayId }) {
     }
 
     if (error) {
-        return <p>{error}</p>;
+        return <ErrorMessage title="Kunne ikke hente ringene" error={error} />;
     }
 
     // NYT: guard mod null — new Date("nullT12:00:00") giver Invalid Date,
@@ -99,21 +106,22 @@ export default function RingListPage({ showDayId }) {
         );
 
     async function toggleFollow(ringId) {
+        setActionError(null);
         try {
             const isFollowing = followedRings.some(
                 (ring) => ring.id === ringId
             );
 
             if (isFollowing) {
-                await unfollowRing(CURRENT_USER_ID, ringId);
+                await unfollowRing(ringId);
                 setFollowedRings((previous) =>
                     previous.filter((ring) => ring.id !== ringId)
                 );
             } else {
-                await followRing(CURRENT_USER_ID, ringId);
+                await followRing(ringId);
 
-                const ring = rings.find((ring) => ring.ringId === ringId);
-
+                const ring = rings.find((r) => r.ringId === ringId);
+                if (!ring) return; // Safeguard
                 setFollowedRings((previous) => [
                     ...previous,
                     {
@@ -125,17 +133,19 @@ export default function RingListPage({ showDayId }) {
             }
         } catch (error) {
             console.error("Fejl ved ændring af ring-følge:", error);
-            setError("Kunne ikke ændre følge-status.");
+            setActionError(error);
         }
     }
 
 
     return (
         <section className="ring-list-page">
-            <h1>Ringe</h1>
-            {capitalizedDate && (
-                <p className="ring-list__date">{capitalizedDate}</p>
-            )}
+            {/* NYT: Her indsætter vi fanerne og datoen */}
+            <CatalogueTabs
+                showDayId={showDayId}
+                activeTab="rings"
+                dateString={capitalizedDate}
+            />
 
             <RingFilters
                 locations={locations}
@@ -144,12 +154,17 @@ export default function RingListPage({ showDayId }) {
                 onClear={() => setSelectedLocations([])}
             />
 
+            <ErrorMessage
+                title="Kunne ikke ændre, hvilke ringe du følger"
+                error={actionError}
+                onDismiss={() => setActionError(null)}
+            />
+
             <div className="ring-grid">
                 {filteredRings.map((ring) => (
                     <RingCard
                         key={ring.ringId}
                         ring={ring}
-                        showDayId={showDayId}
                         isFollowing={followedRings.some(
                             (followedRing) => followedRing.id === ring.ringId
                         )}
@@ -160,3 +175,4 @@ export default function RingListPage({ showDayId }) {
         </section>
     );
 }
+ 

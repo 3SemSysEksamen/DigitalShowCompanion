@@ -32,8 +32,10 @@ public class EntryServiceImpl implements EntryService {
     @Override
     @Transactional(readOnly = true)
     public EntryBreedDTO getEntryBreedDTO(int showDayId, int breedId) {
-        List<Entry> entries = findByShowDayIdAndBreedId(showDayId, breedId);
+        // Racen slås op først: et ukendt breedId skal give "Racen findes ikke",
+        // ikke "Ingen tilmeldinger".
         Breed breed = breedService.findById(breedId);
+        List<Entry> entries = findByShowDayIdAndBreedId(showDayId, breedId);
 
         return entryMapper.toEntryBreedDTO(breed, entries);
     }
@@ -44,7 +46,7 @@ public class EntryServiceImpl implements EntryService {
         List<Entry> entries = entryRepository.findByShowDay_IdAndDog_Breed_Id(showDayId, breedId);
 
         if (entries.isEmpty()) {
-            throw new EntryNotFoundException("Ingen tilmeldinger for denne race på denne dag");
+            throw new EntryNotFoundException("Der er ingen tilmeldinger for racen med id " + breedId + " på udstillingsdagen med id " + showDayId + ".");
         }
 
         return entries;

@@ -32,6 +32,6 @@ public class BreedServiceImpl implements BreedService{
     @Override
     public Breed findById(int breedId) {
         return breedRepository.findById(breedId).
-                orElseThrow(() -> new BreedNotFoundException("Breed Not Found"));
+                orElseThrow(() -> new BreedNotFoundException(breedId));
     };
 }
