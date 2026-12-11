@@ -31,7 +31,7 @@ export default function ContextualNav({ route }) {
     return (
         <nav className="navbar navbar--contextual">
             <span className="navbar__brand">
-                {showName ?? `Udstilling #${showName}`}
+                {showName || `Udstilling #${showDayId}`}
             </span>
 
             <ul className="navbar__list">

@@ -19,7 +19,6 @@ export default function BreedCard({ breed }) {
                 {breed.name} <span aria-hidden>›</span>
             </h3>
             <p className="breed-card__desc">
-                Brødtekst om racen. Brødtekst BrødtekstBrødtekstBrødtekstBrødtekst
             </p>
             {/* NYT: ?? [] så kortet ikke crasher hvis rings mangler */}
             <ul className="breed-card__rings">
