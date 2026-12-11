@@ -15,16 +15,17 @@ import { describeError } from "../utils/errorMessage.js";
  * i JSX'en: <ErrorMessage error={actionError} ... />
  */
 
-export default function ErrorMessage({ title, error }) {
-    // Håndterer både strenge, ApiError-objekter og generiske fejl
-    const message = typeof error === 'string'
-        ? error
-        : (error?.message || "Der skete en uventet fejl");
+export default function ErrorMessage({ title, error, onDismiss, children }) {
+    if (!error) return null;
+
+    const message = typeof error === `string` ? error : describeError(error);
 
     return (
-        <div className="error-message">
+        <div className="error-message" role="alert">
             <strong>{title}</strong>
             <p>{message}</p>
+            {children}
+            {onDismiss && <Button onClick={onDismiss}>Luk</Button>}
         </div>
     );
 }
