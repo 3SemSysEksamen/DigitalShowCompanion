@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { getEntriesFromBreed } from '../api/BreedEntryApi.js';
 import { followDog, getFollowedDog, unfollowDog } from '../api/UserApi.js';
-import { CURRENT_USER_ID } from '../utils/currentUser.js';
 import BreedHeader from '../features/breed/BreedHeader';
 import SexSection from '../features/breed/SexSection';
 import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
+import ErrorMessage from '../components/ErrorMessage.jsx';
 import { useJudgesForBreed } from '../hooks/useJudgesForBreed.js'; // <-- NYT HOOK
 
 export default function BreedEntryPage({ showDayId, breedId }) {
@@ -12,6 +12,9 @@ export default function BreedEntryPage({ showDayId, breedId }) {
     const [followedIds, setFollowedIds] = useState(new Set());
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    // Fejl ved følg/stop med at følge. Holdes adskilt fra `error`, så en fejlet
+    // handling ikke skjuler hele siden, men vises som en besked over hundene.
+    const [actionError, setActionError] = useState(null);
 
     // NYT: Henter dommere asynkront via vores nye hook
     const judges = useJudgesForBreed(showDayId, breedEntry);
@@ -25,7 +28,7 @@ export default function BreedEntryPage({ showDayId, breedId }) {
                 setBreedEntry(data);
             } catch (err) {
                 console.error('Fejl ved hentning af race:', err);
-                setError('Kunne ikke hente racen fra serveren.');
+                setError(err);
             } finally {
                 setLoading(false);
             }
@@ -38,7 +41,7 @@ export default function BreedEntryPage({ showDayId, breedId }) {
 
         async function fetchFollowed() {
             try {
-                const dogs = await getFollowedDog(CURRENT_USER_ID);
+                const dogs = await getFollowedDog();
                 if (!ignore) setFollowedIds(new Set(dogs.map(d => d.id)));
             } catch (err) {
                 console.error('Kunne ikke hente fulgte hunde:', err);
@@ -51,22 +54,24 @@ export default function BreedEntryPage({ showDayId, breedId }) {
 
     async function handleToggleFollow(dogId) {
         const wasFollowing = followedIds.has(dogId);
+        setActionError(null);
         setFollowedIds(prev => toggleInSet(prev, dogId));
 
         try {
             if (wasFollowing) {
-                await unfollowDog(CURRENT_USER_ID, dogId);
+                await unfollowDog(dogId);
             } else {
-                await followDog(CURRENT_USER_ID, dogId);
+                await followDog(dogId);
             }
         } catch (err) {
             console.error('Ændring i følge fejlede:', err);
-            setFollowedIds(prev => toggleInSet(prev, dogId));
+            setFollowedIds(prev => toggleInSet(prev, dogId)); // rul den optimistiske ændring tilbage
+            setActionError(err);
         }
     }
 
     if (loading) return <p>Henter race...</p>;
-    if (error) return <p>{error}</p>;
+    if (error) return <ErrorMessage title="Kunne ikke hente racen" error={error} />;
     if (!breedEntry) return null;
 
     const { ringName, plannedStart } = getBreedMeta(breedEntry.classesInBreed);
@@ -82,6 +87,12 @@ export default function BreedEntryPage({ showDayId, breedId }) {
                 judges={judges} // <-- Sendes fra hook
                 aboutUrl={breedEntry.link} // <-- Fra BreedDTO (backend)
                 description={breedEntry.description} // <-- Fra BreedDTO (backend)
+            />
+
+            <ErrorMessage
+                title="Kunne ikke ændre, hvilke hunde du følger"
+                error={actionError}
+                onDismiss={() => setActionError(null)}
             />
 
             {sexGroups.map(group => (

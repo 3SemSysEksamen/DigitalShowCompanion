@@ -111,18 +111,15 @@ function App() {
             break;
         }
 
-        case /^#\/ring\/\d+$/.test(route): {
-            const ringId = Number(route.split('/')[2]);
-            PageComponent = <RingDetailsPage ringId={ringId}/>;
-            break;
-        }
-        
-            // fx #/showday/7/ring/12
+        // fx #/showday/7/ring/26 (RingCard linker hertil). Dagen står i URL'en,
+        // så siden virker også efter refresh eller fra et delt link.
         case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
             const [, , showDayId, , ringId] = route.split('/');
-            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)}/>;
+            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)} />;
             break;
         }
+
+
 
         // NYT: Global hundeprofil (View 2)
         case /^#\/dog\/\d+$/.test(route): {

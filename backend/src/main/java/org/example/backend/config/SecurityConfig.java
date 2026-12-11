@@ -3,10 +3,11 @@ package org.example.backend.config;
 
 import org.example.backend.auth.filter.JWTTokenGeneratorFilter;
 import org.example.backend.auth.filter.JWTTokenValidatorFilter;
-import org.example.backend.security.JWTTokenGenerator;
+import io.jsonwebtoken.security.Keys;
+import org.example.backend.auth.JWTTokenGenerator;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -23,17 +24,31 @@ import org.springframework.security.web.authentication.www.BasicAuthenticationFi
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
+    /**
+     * Nøglen, som JWT'er signeres og valideres med. Værdien kommer fra
+     * {@code jwt.key} i application*.properties, som igen læser miljøvariablen
+     * JWT_KEY. Mangler den, starter appen ikke.
+     */
+    @Bean
+    public SecretKey jwtSecretKey(@Value("${jwt.key}") String jwtKey) {
+        return Keys.hmacShaKeyFor(jwtKey.getBytes(StandardCharsets.UTF_8));
+    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             AuthenticationProvider authenticationProvider,
-            JWTTokenGenerator jwtTokenGenerator) throws Exception {
+            JWTTokenGenerator jwtTokenGenerator,
+            SecretKey jwtSecretKey) throws Exception {
 
         http
                 .cors(Customizer.withDefaults())
@@ -51,7 +66,7 @@ public class SecurityConfig {
                 )
 
                 .addFilterBefore(
-                        new JWTTokenValidatorFilter(),
+                        new JWTTokenValidatorFilter(jwtSecretKey),
                         BasicAuthenticationFilter.class
                 )
 
@@ -68,9 +83,12 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/login").permitAll()
+                        .requestMatchers("/api/showday/**").permitAll()
                         .requestMatchers("/api/show/**").permitAll()
                         .requestMatchers("/api/ring/**").permitAll()
+                        .requestMatchers("/api/search/**").permitAll()
                         .requestMatchers("/actuator/health", "/error").permitAll()
+                        .requestMatchers("/api/delay/**").permitAll()
                         .anyRequest().authenticated()
                 );
 
@@ -83,7 +101,7 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+                List.of("http://localhost:5173", "http://localhost:8081", "http://localhost:8080")
         );
 
         configuration.setAllowedMethods(
