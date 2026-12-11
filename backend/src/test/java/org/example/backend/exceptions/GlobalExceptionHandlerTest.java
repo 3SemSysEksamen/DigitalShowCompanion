@@ -29,6 +29,11 @@ class GlobalExceptionHandlerTest {
             throw new DogNotFoundException(dogId);
         }
 
+        @GetMapping("/test/catalogue/{showDayId}")
+        String catalogue(@PathVariable int showDayId) {
+            throw new CatalogueNotFoundException(showDayId);
+        }
+
         @GetMapping("/test/boom")
         String boom() {
             throw new IllegalStateException("hemmelig intern detalje");
@@ -47,6 +52,13 @@ class GlobalExceptionHandlerTest {
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.detail").value("Hunden med id 7 findes ikke."));
+    }
+
+    @Test
+    void catalogueNotFound_includesCodeForFrontend() throws Exception {
+        mockMvc.perform(get("/test/catalogue/9"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value(CatalogueNotFoundException.CODE));
     }
 
     @Test

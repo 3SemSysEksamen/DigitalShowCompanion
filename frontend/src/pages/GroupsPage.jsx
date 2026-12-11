@@ -3,6 +3,10 @@ import GroupAccordion from '../features/GroupAccordion';
 import { getGroups } from '../api/RingApi';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 
+// Backenden sender denne kode (CatalogueNotFoundException), når dagen findes,
+// men ringene ikke er offentliggjort endnu. Det er ikke en fejl for brugeren.
+const CATALOGUE_NOT_PUBLISHED = 'CATALOGUE_NOT_PUBLISHED';
+
 export default function GroupsPage({ showDayId }) {
     const [groups, setGroups] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -26,9 +30,9 @@ export default function GroupsPage({ showDayId }) {
     }, [showDayId]);
 
     if (loading) return <p>Henter katalog...</p>;
-    if (error) return <ErrorMessage title="Kunne ikke hente kataloget" error={error} />;
 
-    if (groups.length === 0) {
+    // Tjekkes før den generelle fejl, så "ikke offentliggjort" vises som en venlig besked
+    if (error?.code === CATALOGUE_NOT_PUBLISHED || (!error && groups.length === 0)) {
         return (
             <section className="groups-page">
                 <h1>Katalog - Grupper</h1>
@@ -37,6 +41,8 @@ export default function GroupsPage({ showDayId }) {
             </section>
         );
     }
+
+    if (error) return <ErrorMessage title="Kunne ikke hente kataloget" error={error} />;
 
     return (
         <section className="groups-page">
