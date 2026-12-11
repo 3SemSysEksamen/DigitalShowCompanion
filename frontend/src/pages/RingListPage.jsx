@@ -5,7 +5,7 @@ import RingCard from "../components/RingCard";
 import RingFilters from "../components/RingFilters";
 import {getFollowedRings, followRing, unfollowRing} from "../api/UserApi.js";
 import ErrorMessage from "../components/ErrorMessage.jsx";
-
+import CatalogueTabs from "../components/CatalogueTabs.jsx";
 
 export default function RingListPage({ showDayId }) {
     const [rings, setRings] = useState([]);
@@ -136,10 +136,12 @@ export default function RingListPage({ showDayId }) {
 
     return (
         <section className="ring-list-page">
-            <h1>Ringe</h1>
-            {capitalizedDate && (
-                <p className="ring-list__date">{capitalizedDate}</p>
-            )}
+            {/* NYT: Her indsætter vi fanerne og datoen */}
+            <CatalogueTabs
+                showDayId={showDayId}
+                activeTab="rings"
+                dateString={capitalizedDate}
+            />
 
             <RingFilters
                 locations={locations}
