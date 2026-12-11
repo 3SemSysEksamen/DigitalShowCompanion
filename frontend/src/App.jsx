@@ -110,18 +110,17 @@ function App() {
             break;
         }
 
-        case /^#\/ring\/\d+$/.test(route): {
+        case /^#\/ring\/(\d+)$/.test(route): {
             const ringId = Number(route.split('/')[2]);
-            PageComponent = <RingDetailsPage ringId={ringId}/>;
+
+            // Vi sender currentShowDayId med (denne udledes af URL'en længere oppe i App.jsx)
+            // Hvis brugeren er kommet fra #/showday/7/rings, vil currentShowDayId være 7.
+            // Hvis brugeren har refreshed siden direkte på #/ring/12, vil den være null.
+            PageComponent = <RingDetailsPage ringId={ringId} showDayId={currentShowDayId} />;
             break;
         }
-        
-            // fx #/showday/7/ring/12
-        case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
-            const [, , showDayId, , ringId] = route.split('/');
-            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)}/>;
-            break;
-        }
+
+
 
         // NYT: Global hundeprofil (View 2)
         case /^#\/dog\/\d+$/.test(route): {
