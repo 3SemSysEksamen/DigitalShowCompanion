@@ -42,6 +42,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ProblemDetail handleNotFound(ResourceNotFoundException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         problem.setTitle("Ikke fundet");
+        if (ex.getCode() != null) {
+            problem.setProperty("code", ex.getCode()); // ekstra felt i JSON: "code": "..."
+        }
         return problem;
     }
 
