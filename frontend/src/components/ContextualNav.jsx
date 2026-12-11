@@ -11,7 +11,7 @@ import { useShowName } from '../hooks/useShowName.js';
  */
 export default function ContextualNav({ route }) {
     const showDayId = useShowDayId();
-    const showName = useShowName(showDayId);
+    const name = useShowName(showDayId);
 
     if (!showDayId) return null;
 
@@ -31,7 +31,7 @@ export default function ContextualNav({ route }) {
     return (
         <nav className="navbar navbar--contextual">
             <span className="navbar__brand">
-                {showName ?? `Udstilling #${showName}`}
+                {name || `Udstilling #${showDayId}`}
             </span>
 
             <ul className="navbar__list">
