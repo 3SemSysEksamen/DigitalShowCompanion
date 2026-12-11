@@ -1060,7 +1060,7 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
 /* =========================================
    DIALOG (native <dialog>)
    ========================================= */
-.dialog {
+.dialog[open] {
   /* RETTET: Gendan browserens auto-centrering, som * { margin: 0 } ødelagde */
   margin: auto;
 

@@ -161,7 +161,7 @@ function App() {
             {/* Send userName og onLogout videre til Navbar */}
             <Navbar
                 route={route}
-                userName={user?.name}
+                userName={userName}
                 onLogout={handleLogout}
             />
             <main className="app-container">

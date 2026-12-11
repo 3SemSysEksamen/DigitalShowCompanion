@@ -25,10 +25,11 @@ export default function Dialog({ trigger, title, children, className = '' }) {
         if (e.target === ref.current) close();
     };
 
+    // RETTET: Undgå at læse trigger.props under render
     const triggerWithHandler = trigger
         ? cloneElement(trigger, {
             onClick: (e) => {
-                trigger.props.onClick?.(e);
+                if (trigger.props.onClick) trigger.props.onClick(e);
                 open();
             },
         })
