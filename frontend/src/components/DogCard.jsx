@@ -9,12 +9,25 @@ export default function DogCard({ dog, onUnfollow }) {
         sexClass = `dog-card--male`;
     }
 
+    // (kommende udstilling, ellers seneste). 0 kun hvis hunden aldrig har udstillet.
+    function goToDog() {
+        const showDayId = dog.showDayId ?? 0;
+        window.location.hash = `/showday/${showDayId}/dog/${dog.id}`;
+    }
+
     return (
-        <article className={`dog-card ${sexClass}`}>
+        <article className={`dog-card dog-card--clickable ${sexClass}`} onClick={goToDog}>
 
             {onUnfollow && (
                 <div className="dog-card__follow">
-                    <FollowButton isFollowing={true} onClick={() => onUnfollow(dog)} />
+                    <FollowButton
+                        isFollowing={true}
+                        onClick={(event) => {
+                            // stop klikket her, så kortets onClick ikke også åbner hunden
+                            event.stopPropagation();
+                            onUnfollow(dog);
+                        }}
+                    />
                 </div>
             )}
 

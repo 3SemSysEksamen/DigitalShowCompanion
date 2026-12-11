@@ -8,7 +8,6 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.example.backend.auth.SecurityConstants;
-import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.AuthorityUtils;
@@ -60,7 +59,11 @@ public class JWTTokenValidatorFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(auth);
 
             } catch (Exception e) {
-                throw new BadCredentialsException("Invalid Token received!");
+                // Udløbet eller ugyldigt token: behandl requesten som "ikke logget ind"
+                // i stedet for at kaste. En exception her ligger før Spring Securitys
+                // ExceptionTranslationFilter og ville give fejl på ALLE kald – også
+                // de offentlige. Beskyttede endpoints svarer nu bare 401 som normalt.
+                SecurityContextHolder.clearContext();
             }
         }
 

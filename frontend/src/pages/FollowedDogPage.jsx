@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import DogCard from "../components/DogCard.jsx";
-// ÆNDRET: bruger den fælles CURRENT_USER_ID fra utils/currentUser.js
 import { getFollowedDog, unfollowDog } from "../api/UserApi.js";
 import { CURRENT_USER_ID } from "../utils/currentUser.js";
 import ErrorMessage from "../components/ErrorMessage.jsx";
+
+const REFRESH_INTERVAL = 60000; // = 1 min.
 
 export default function FollowedDogPage() {
     const [dogs, setDogs] = useState([]);
@@ -16,7 +17,7 @@ export default function FollowedDogPage() {
         async function loadDogs() {
             try {
                 const data = await getFollowedDog(CURRENT_USER_ID);
-                setDogs(data);
+                setDogs(data); setError(null);
             } catch (err) {
                 console.error(err);
                 setError(err);
@@ -25,11 +26,20 @@ export default function FollowedDogPage() {
             }
         }
         loadDogs();
+
+        // hent igen hvert minut, så bedømmelser og awards dukker op i løbet af dagen
+        const intervalId = setInterval(loadDogs, REFRESH_INTERVAL);
+
+        // oprydning. Når man forlader siden, stopper vi med at hente.
+        return () => clearInterval(intervalId);
+
     }, []);
 
     async function handleUnfollow(dog) {
         setMessage(null);
         setActionError(null);
+        if (!window.confirm(`Er du sikker på at du vil stoppe med at følge ${dog.name}?`)) return;
+
         try {
             await unfollowDog(CURRENT_USER_ID, dog.id);
             setDogs(dogs.filter((d) => d.id !== dog.id));
@@ -39,6 +49,10 @@ export default function FollowedDogPage() {
             setActionError({ error: err, dogName: dog.name });
         }
     }
+
+    // del hundene op. Aktive = har en udstilling i dag eller senere.
+    const activeDogs = dogs.filter((dog) => dog.entry !== null);
+    const otherDogs = dogs.filter((dog) => dog.entry === null);
 
     return (
         <section className="followed-page">
@@ -57,11 +71,27 @@ export default function FollowedDogPage() {
             {!loading && !error && dogs.length === 0 && <p>Du følger ingen hunde endnu.</p>}
             {message && <p className="followed-page__message">{message}</p>}
 
-            <div className="dog-grid">
-                {dogs.map((dog) => (
-                    <DogCard key={dog.id} dog={dog} onUnfollow={handleUnfollow} />
-                ))}
-            </div>
+            {activeDogs.length > 0 && (
+                <div className="followed-page__section followed-page__section--active">
+                    <h2 className="followed-page__heading">Aktive hunde</h2>
+                    <div className="dog-grid">
+                        {activeDogs.map((dog) => (
+                            <DogCard key={dog.id} dog={dog} onUnfollow={handleUnfollow} />
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {otherDogs.length > 0 && (
+                <div className="followed-page__section">
+                    <h2 className="followed-page__heading">Øvrige hunde</h2>
+                    <div className="dog-grid">
+                        {otherDogs.map((dog) => (
+                            <DogCard key={dog.id} dog={dog} onUnfollow={handleUnfollow} />
+                        ))}
+                    </div>
+                </div>
+            )}
         </section>
     );
 }

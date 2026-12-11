@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface RingRepository extends JpaRepository<Ring, Integer> {
 
     List<Ring> findByShowDay_Id(int showDayId);
+    List<Ring> findTop5ByShowDay_IdAndRingNameContainingIgnoreCase(int showDayId, String ringName);
 }
