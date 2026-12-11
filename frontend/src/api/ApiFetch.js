@@ -9,6 +9,13 @@ export class ApiError extends Error {
 export async function apiFetch(path, options = {}) {
     const response = await send(path, options);
 
+    if (response.status === 401 && sessionStorage.getItem("jwtToken")) {
+        // Tokenet er udløbet/ugyldigt: smid det væk og giv App besked,
+        // så navbaren ikke bliver ved med at vise brugeren som logget ind.
+        sessionStorage.removeItem("jwtToken");
+        window.dispatchEvent(new Event("auth:expired"));
+    }
+
     if (!response.ok) {
         const body = await response.json().catch(() => null);
         throw new ApiError(response.status, body?.message ?? response.statusText);
