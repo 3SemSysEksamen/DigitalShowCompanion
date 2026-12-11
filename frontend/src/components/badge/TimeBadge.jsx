@@ -1,4 +1,4 @@
-import { formatClock } from '../utils/time';
+import { formatClock } from '../../utils/time.js';
 
 export default function TimeBadge({ planned, estimated, isJudged, judgedAt, className = '' }) {
     // 1. Bedømt: Håndter både fuld ISO-streng ("2026-11-07T12:10:00") og ren tid ("12:10:00")

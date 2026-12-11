@@ -1,5 +1,5 @@
 import { formatClock } from '../../utils/time';
-import TimeBadge from '../../components/TimeBadge.jsx';
+import TimeBadge from '../../components/badge/TimeBadge.jsx';
 
 export default function RingHeader({ ring }) {
     const judgeNames = (ring.judgesInRing ?? [])

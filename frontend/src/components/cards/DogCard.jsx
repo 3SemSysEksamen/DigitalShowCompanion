@@ -1,5 +1,5 @@
-import Badge from "./Badge.jsx";
-import FollowButton from "./FollowButton.jsx";
+import Badge from "../Badge.jsx";
+import FollowButton from "../FollowButton.jsx";
 
 export default function DogCard({ dog, onUnfollow }) {
     const entry = dog.entry;

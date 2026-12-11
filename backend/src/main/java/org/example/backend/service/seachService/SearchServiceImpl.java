@@ -97,7 +97,7 @@ public class SearchServiceImpl implements SearchService {
                         "RING",
                         ring.getId(),
                         ring.getRingName(),
-                        "#/ring/" + ring.getId())));
+                        "#/showday/" + showDayId + "/ring/" + ring.getId())));
 
         entryRepository.findTop10ByShowDay_IdAndDog_NameContainingIgnoreCase(showDayId, q).forEach(entry ->
                 results.add(new SearchResultDTO(
