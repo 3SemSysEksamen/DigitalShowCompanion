@@ -7,6 +7,17 @@ import { useShowDayId } from '../context/ShowDayContext.jsx';
 
 export default function RingCard({ ring, isFollowing, onToggleFollow }) {
     const showDayId = useShowDayId();
+
+    // NYT: Guard mod manglende showDayId (f.eks. i StyleGuide)
+    const handleNavigate = () => {
+        if (showDayId) {
+            window.location.hash = `/showday/${showDayId}/ring/${ring.ringId}`;
+        } else {
+            console.warn("Kan ikke navigere til ring uden showDayId");
+            // Alternativt: window.location.hash = `#/ring/${ring.ringId}`; (hvis I vil understøtte det)
+        }
+    };
+
     return (
         <article className="ring-card">
             <div className="ring-card__actions">

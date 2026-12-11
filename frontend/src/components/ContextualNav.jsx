@@ -1,16 +1,17 @@
 import { useShowDayId } from '../context/ShowDayContext.jsx';
+import { useShowName } from '../hooks/useShowName.js';
 
 /**
  * Kontekstuel navigation (Tier 2) der kun vises, når brugeren
  * befinder sig inde på en specifik udstillingsdag (#/showday/:id/...).
  *
- * TODO: Navnet ("Herning 2026") er hardcoded indtil vi har et endpoint
- * der kan hente udstillingens navn ud fra ID'et.
+ * ShowName hentes fra vores hook, som tager vores showDayId herfra.
  *
  * Tager `route` ind for at vide hvilken underside af showet brugeren er på.
  */
 export default function ContextualNav({ route }) {
     const showDayId = useShowDayId();
+    const showName = useShowName(showDayId);
 
     if (!showDayId) return null;
 
@@ -30,7 +31,7 @@ export default function ContextualNav({ route }) {
     return (
         <nav className="navbar navbar--contextual">
             <span className="navbar__brand">
-                Herning 2026 {/* Placeholder */}
+                {showName ?? `Udstilling #${showDayId}`}
             </span>
 
             <ul className="navbar__list">

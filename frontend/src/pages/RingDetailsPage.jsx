@@ -1,16 +1,20 @@
-import { useEffect, useState } from 'react';
-import { getRingDetails } from '../api/RingApi';
 import RingHeader from '../features/ring/RingHeader';
 import BreedSection from '../features/ring/BreedSection';
 import ErrorMessage from '../components/ErrorMessage.jsx';
+import { useEffect, useState } from 'react';
+import { getRingDetails } from '../api/RingApi';
+import { useDelayEstimates } from '../hooks/useDelayEstimates.js';
 
 export default function RingDetailsPage({ showDayId, ringId }) {
     const [ring, setRing] = useState(null);
     const [error, setError] = useState(null);
 
-    useEffect(() => {
-        let ignore = false; // ignorer svar hvis man når at skifte ring før svaret kommer
+    const { estimatesByEntryId } = useDelayEstimates(ringId);
 
+    useEffect(() => {
+        // GUARD: Hvis showDayId mangler, kan vi ikke hente data fra backend.
+        if (!showDayId) return;
+        let ignore = false;
         setRing(null);
         setError(null);
 
@@ -24,12 +28,18 @@ export default function RingDetailsPage({ showDayId, ringId }) {
         return () => { ignore = true; };
     }, [showDayId, ringId]);
 
+    // GUARD: Vis en besked, hvis man refresher direkte på #/ring/12 uden showDayId
+    if (!showDayId) {
+        return (
+            <p className="error">
+                Kan ikke hente ringen, fordi udstillingsdagen mangler.
+                Gå venligst via ringoversigten for at vælge en dag.
+            </p>
+        );
+    }
+
     if (error) return <ErrorMessage title="Kunne ikke hente ringen" error={error} />;
     if (!ring) return <p>Henter ring...</p>;
-
-    // TODO: Når backend understøtter det, skal ring.estimatesByEntryId hentes herfra.
-    // Indtil da sender vi et tomt objekt, så TimeBadge falder tilbage til "planned".
-    const estimatesByEntryId = ring.estimatesByEntryId || {};
 
     return (
         <section className="ring-page">

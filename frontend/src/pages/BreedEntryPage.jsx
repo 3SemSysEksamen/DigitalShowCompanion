@@ -6,6 +6,7 @@ import BreedHeader from '../features/breed/BreedHeader';
 import SexSection from '../features/breed/SexSection';
 import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
 import ErrorMessage from '../components/ErrorMessage.jsx';
+import { useJudgesForBreed } from '../hooks/useJudgesForBreed.js'; // <-- NYT HOOK
 
 export default function BreedEntryPage({ showDayId, breedId }) {
     const [breedEntry, setBreedEntry] = useState(null);
@@ -15,6 +16,9 @@ export default function BreedEntryPage({ showDayId, breedId }) {
     // Fejl ved følg/stop med at følge. Holdes adskilt fra `error`, så en fejlet
     // handling ikke skjuler hele siden, men vises som en besked over hundene.
     const [actionError, setActionError] = useState(null);
+
+    // NYT: Henter dommere asynkront via vores nye hook
+    const judges = useJudgesForBreed(showDayId, breedEntry);
 
     useEffect(() => {
         async function fetchBreedEntry() {
@@ -34,8 +38,6 @@ export default function BreedEntryPage({ showDayId, breedId }) {
     }, [showDayId, breedId]);
 
     useEffect(() => {
-        // NYT: `ignore`-flag, samme mønster som RingDetailsPage bruger.
-        // Forhindrer setState efter unmount når man navigerer væk midt i fetch.
         let ignore = false;
 
         async function fetchFollowed() {
@@ -83,6 +85,9 @@ export default function BreedEntryPage({ showDayId, breedId }) {
                 imageUrl={breedEntry.imageUrl}
                 ringName={ringName}
                 plannedStart={plannedStart}
+                judges={judges} // <-- Sendes fra hook
+                aboutUrl={breedEntry.link} // <-- Fra BreedDTO (backend)
+                description={breedEntry.description} // <-- Fra BreedDTO (backend)
             />
 
             <ErrorMessage
