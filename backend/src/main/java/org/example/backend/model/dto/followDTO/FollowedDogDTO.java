@@ -1,11 +1,5 @@
 package org.example.backend.model.dto.followDTO;
 
-import org.example.backend.model.dto.breederDTO.BreederDTO;
-import org.example.backend.model.dto.dogShowingDTO.DogShowingDTO;
-import org.example.backend.model.dto.fciGroupDTO.DogFCIGroupDTO;
-
-import java.time.LocalDate;
-import java.util.List;
 
 public record FollowedDogDTO (
         int id,
@@ -14,6 +8,6 @@ public record FollowedDogDTO (
         String sex,
         String imageUrl,
         String breed,
-        FollowedDogEntryDTO entry
-
+        FollowedDogEntryDTO entry,
+        Integer showDayId
 ) {}

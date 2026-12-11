@@ -29,6 +29,9 @@ public class EntryMapper {
     @Value("${app.images.base-url:}")
     private String imageBaseUrl;
 
+    @Value("${breed.images.base-url:}")
+    private String breedImageBaseUrl;
+
     public EntryMapper(DogFCIGroupMapper fciGroupMapper, BreederMapper breederMapper,
                        JudgingMapper judgingMapper, DogShowingMapper dogShowingMapper) {
         this.fciGroupMapper = fciGroupMapper;
@@ -70,7 +73,8 @@ public class EntryMapper {
                                 .toList()))
                 .toList();
 
-        return new EntryBreedDTO(breed.getName(), imageUrl(breed.getImagePath()), classes);
+        String breedImageUrl = breed.getImagePath() != null ? breedImageBaseUrl + breed.getImagePath() : null;
+        return new EntryBreedDTO(breed.getName(), breedImageUrl, breed.getBreedDescription(), breed.getLink(), classes);
     }
 
     private EntryDogDTO toEntryDogDTO(Entry entry) {
