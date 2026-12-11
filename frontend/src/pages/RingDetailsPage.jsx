@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import { getRingDetails } from '../api/RingApi';
 import { useDelayEstimates } from '../hooks/useDelayEstimates.js';
 import ErrorMessage from '../components/ErrorMessage.jsx';
+import { useEffect, useState } from 'react';
+import { getRingDetails } from '../api/RingApi';
+import { useDelayEstimates } from '../hooks/useDelayEstimates.js';
 
 export default function RingDetailsPage({ showDayId, ringId }) {
     const [ring, setRing] = useState(null);
@@ -12,6 +15,8 @@ export default function RingDetailsPage({ showDayId, ringId }) {
     const { estimatesByEntryId } = useDelayEstimates(ringId);
 
     useEffect(() => {
+        // GUARD: Hvis showDayId mangler, kan vi ikke hente data fra backend.
+        if (!showDayId) return;
         let ignore = false;
         setRing(null);
         setError(null);
@@ -25,6 +30,16 @@ export default function RingDetailsPage({ showDayId, ringId }) {
 
         return () => { ignore = true; };
     }, [showDayId, ringId]);
+
+    // GUARD: Vis en besked, hvis man refresher direkte på #/ring/12 uden showDayId
+    if (!showDayId) {
+        return (
+            <p className="error">
+                Kan ikke hente ringen, fordi udstillingsdagen mangler.
+                Gå venligst via ringoversigten for at vælge en dag.
+            </p>
+        );
+    }
 
     if (error) return <ErrorMessage title="Kunne ikke hente ringen" error={error} />;
     if (!ring) return <p>Henter ring...</p>;
