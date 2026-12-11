@@ -68,6 +68,25 @@ body {
   font-size: 1.1rem;
 }
 
+.navbar__search {
+  flex: 1; /* midtfor */
+  max-width: 400px;
+  margin: 0 1rem;
+}
+
+.search-bar {
+  position: relative; /* Dropdown positioning - VIGTIG */
+  width: 100%;
+}
+
+.search-bar__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  /* background, border, z-index etc. */
+}
+
 /* =========================================
    NAVBAR ACTIVE STATES
    ========================================= */

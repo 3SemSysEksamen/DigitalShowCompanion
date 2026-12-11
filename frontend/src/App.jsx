@@ -36,8 +36,6 @@ function useHashRoute() {
 
 function App() {
     const route = useHashRoute();
-    const showDayMatch = route.match(/^#\/showday\/(\d+)/);
-    const showDayId = showDayMatch ? Number(showDayMatch[1]) : null;
 
     const [token, setToken] = useState(
         sessionStorage.getItem('jwtToken')
@@ -162,7 +160,7 @@ function App() {
         <ShowDayProvider showDayId={currentShowDayId}>
             {/* Send userName og onLogout videre til Navbar */}
             <Navbar
-                showDayId={showDayId}
+                showDayId={currentShowDayId}
                 route={route}
                 userName={userName}
                 onLogout={handleLogout}
