@@ -5,12 +5,16 @@ import { CURRENT_USER_ID } from '../utils/currentUser.js';
 import BreedHeader from '../features/breed/BreedHeader';
 import SexSection from '../features/breed/SexSection';
 import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
+import { useJudgesForBreed } from '../hooks/useJudgesForBreed.js'; // <-- NYT HOOK
 
 export default function BreedEntryPage({ showDayId, breedId }) {
     const [breedEntry, setBreedEntry] = useState(null);
     const [followedIds, setFollowedIds] = useState(new Set());
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    // NYT: Henter dommere asynkront via vores nye hook
+    const judges = useJudgesForBreed(showDayId, breedEntry);
 
     useEffect(() => {
         async function fetchBreedEntry() {
@@ -30,8 +34,6 @@ export default function BreedEntryPage({ showDayId, breedId }) {
     }, [showDayId, breedId]);
 
     useEffect(() => {
-        // NYT: `ignore`-flag, samme mønster som RingDetailsPage bruger.
-        // Forhindrer setState efter unmount når man navigerer væk midt i fetch.
         let ignore = false;
 
         async function fetchFollowed() {
@@ -77,6 +79,9 @@ export default function BreedEntryPage({ showDayId, breedId }) {
                 imageUrl={breedEntry.imageUrl}
                 ringName={ringName}
                 plannedStart={plannedStart}
+                judges={judges} // <-- Sendes fra hook
+                aboutUrl={breedEntry.link} // <-- Fra BreedDTO (backend)
+                description={breedEntry.description} // <-- Fra BreedDTO (backend)
             />
 
             {sexGroups.map(group => (

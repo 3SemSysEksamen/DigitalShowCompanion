@@ -112,8 +112,8 @@ export default function RingListPage({ showDayId }) {
             } else {
                 await followRing(CURRENT_USER_ID, ringId);
 
-                const ring = rings.find((ring) => ring.ringId === ringId);
-
+                const ring = rings.find((r) => r.ringId === ringId);
+                if (!ring) return; // Safeguard
                 setFollowedRings((previous) => [
                     ...previous,
                     {
