@@ -6,6 +6,7 @@ import DogRingBadges from './DogRingBadges.jsx';
 import DogCritiqueDialog from './DogCritiqueDialog.jsx';
 import DogBreederContact from './DogBreederContact.jsx';
 import DogHistory from './DogHistory.jsx';
+import { PawIcon } from '../../components/icons.jsx';
 
 /**
  * Detaljeside for én hund.
@@ -19,7 +20,15 @@ export default function DogPage({ dog, viewMode = 'show' }) {
     const imageSrc = dog.picture ? toImageSrc(dog.picture) : dog.imageUrl;
     const nickname = dog.nickname ?? dog.nickName;
     const sex = dog.Sex ?? dog.sex;
-    const title = nickname ? `${dog.name} - ${nickname}` : dog.name;
+    const title = nickname ? (
+        <>
+            {dog.name}
+            <PawIcon className="icon-inline" />
+            {nickname}
+        </>
+    ) : (
+        dog.name
+    );
 
     return (
         <Profile title={title}>
