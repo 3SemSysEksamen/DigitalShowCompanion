@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { apiFetch } from '../api/ApiFetch.js';
+
 import DogPage from '../features/dog/DogPage.jsx';
 
 export default function DogDetailsPage({ showdayId, dogId }) {
@@ -12,7 +14,7 @@ export default function DogDetailsPage({ showdayId, dogId }) {
             ? `/api/showday/${showdayId}/dog/${dogId}`
             : `/api/dog/${dogId}`; // Det nye endpoint backend skal lave i morgen
 
-        fetch(url)
+        apiFetch(url)
             .then(res => {
                 if (!res.ok) throw new Error("Kunne ikke hente hund");
                 return res.json();
