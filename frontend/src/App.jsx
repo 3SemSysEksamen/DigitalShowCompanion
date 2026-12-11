@@ -81,7 +81,7 @@ function App() {
         window.addEventListener('auth:expired', handleExpired);
         return () => window.removeEventListener('auth:expired', handleExpired);
     }, []);
-    
+
     // Styleguide vises KUN i development
     // Vis styleguide i development
     if (route === '#/styleguide' && import.meta.env.DEV) {
@@ -123,14 +123,17 @@ function App() {
             break;
         }
 
-        case /^#\/showday\/\d+\/dog\/\d+$/.test(route): {
-            const [, , showDayId, , dogId] = route.split('/');
-            PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
+        // NYT: Global hundeprofil (View 2)
+        case /^#\/dog\/\d+$/.test(route): {
+            const dogId = Number(route.split('/')[2]);
+            // showdayId er null her, hvilket fortæller DogDetailsPage at den skal hente historik
+            PageComponent = <DogDetailsPage dogId={dogId} showdayId={null} />;
             break;
         }
 
-        case route === '#/dog':
-            PageComponent = <DogDetailsPage dog_id={2} />;
+        case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
+            const [, , showDayId, , dogId] = route.split('/');
+            PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
             break;
 
         case route === '#/follows':
@@ -164,18 +167,19 @@ function App() {
             break;
     }
 
-
     return (
-        <>
-            <ShowDayProvider showDayId={currentShowDayId}>
-                <Navbar userName={userName} onLogout={handleLogout} />
-                <main className="app-container">
-                    {PageComponent}
-                </main>
-            </ShowDayProvider>
-        </>
+        <ShowDayProvider showDayId={currentShowDayId}>
+            {/* Send userName og onLogout videre til Navbar */}
+            <Navbar
+                route={route}
+                userName={userName}
+                onLogout={handleLogout}
+            />
+            <main className="app-container">
+                {PageComponent}
+            </main>
+        </ShowDayProvider>
     );
-
 }
 
 export default App;
