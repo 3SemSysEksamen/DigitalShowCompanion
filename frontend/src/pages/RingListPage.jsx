@@ -26,7 +26,6 @@ export default function RingListPage({ showDayId }) {
 
                 // 1) Ringene: skal altid virke, også for gæster
                 const data = await getRingList(showDayId);
->>>>>>> theirs
 
                 setRings(data.rings);
                 setShowDate(data.showDate);
