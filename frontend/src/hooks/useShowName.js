@@ -1,6 +1,4 @@
-import { useEffect, useState } from 'react';
-import { apiFetch } from '../api/ApiFetch.js';
-
+// useShowName.js
 export function useShowName(showDayId) {
     const [name, setName] = useState(null);
 
@@ -9,11 +7,10 @@ export function useShowName(showDayId) {
 
         let cancelled = false;
 
-        apiFetch(`/api/showday/${showDayId}`)
+        apiFetch(`/api/show/${showDayId}`)
             .then((d) => {
                 if (cancelled) return;
-                // dækker både { name } og { show: { name } }
-                setName(d?.name ?? d?.show?.name ?? null);
+                setName(d?.name ?? null);
             })
             .catch(() => { if (!cancelled) setName(null); });
 
