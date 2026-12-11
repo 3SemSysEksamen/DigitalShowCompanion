@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getEntriesFromBreed } from '../api/BreedEntryApi.js';
 import { followDog, getFollowedDog, unfollowDog } from '../api/UserApi.js';
-import { CURRENT_USER_ID } from '../utils/currentUser.js';
 import BreedHeader from '../features/breed/BreedHeader';
 import SexSection from '../features/breed/SexSection';
 import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
@@ -42,7 +41,7 @@ export default function BreedEntryPage({ showDayId, breedId }) {
 
         async function fetchFollowed() {
             try {
-                const dogs = await getFollowedDog(CURRENT_USER_ID);
+                const dogs = await getFollowedDog();
                 if (!ignore) setFollowedIds(new Set(dogs.map(d => d.id)));
             } catch (err) {
                 console.error('Kunne ikke hente fulgte hunde:', err);
@@ -60,9 +59,9 @@ export default function BreedEntryPage({ showDayId, breedId }) {
 
         try {
             if (wasFollowing) {
-                await unfollowDog(CURRENT_USER_ID, dogId);
+                await unfollowDog(dogId);
             } else {
-                await followDog(CURRENT_USER_ID, dogId);
+                await followDog(dogId);
             }
         } catch (err) {
             console.error('Ændring i følge fejlede:', err);
