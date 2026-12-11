@@ -1,8 +1,5 @@
 import RingHeader from '../features/ring/RingHeader';
 import BreedSection from '../features/ring/BreedSection';
-import { useEffect, useState } from 'react';
-import { getRingDetails } from '../api/RingApi';
-import { useDelayEstimates } from '../hooks/useDelayEstimates.js';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import { useEffect, useState } from 'react';
 import { getRingDetails } from '../api/RingApi';
