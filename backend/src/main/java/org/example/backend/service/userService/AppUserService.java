@@ -6,10 +6,11 @@ import org.example.backend.model.dto.followDTO.FollowedRingDTO;
 import java.util.List;
 
 public interface AppUserService {
-    void followDog(int userId, int dogId);
-    void unfollowDog(int userId, int dogId);
-    List<FollowedDogDTO> getFollowedDogs(int userID);
-    void followRing(int userId, int ringId);
-    void unfollowRing(int userId, int ringId);
-    List<FollowedRingDTO> getFollowedRings(int userId);
+    // email = den bruger, der er logget ind (fra JWT'en), ikke et id fra frontenden
+    void followDog(String email, int dogId);
+    void unfollowDog(String email, int dogId);
+    List<FollowedDogDTO> getFollowedDogs(String email);
+    void followRing(String email, int ringId);
+    void unfollowRing(String email, int ringId);
+    List<FollowedRingDTO> getFollowedRings(String email);
 }
