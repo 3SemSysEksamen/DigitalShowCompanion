@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     @PostMapping("/login")
-    public ResponseEntity<String> login() {
-        return ResponseEntity.ok("Login lykkedes");
+    public String login() {
+        return ("Login lykkedes");
     }
 }
