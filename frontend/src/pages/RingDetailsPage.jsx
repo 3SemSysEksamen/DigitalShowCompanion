@@ -28,7 +28,7 @@ export default function RingDetailsPage({ showDayId, ringId }) {
         return () => { ignore = true; };
     }, [showDayId, ringId]);
 
-    // GUARD: Vis en besked, hvis man refresher direkte på #/ring/12 uden showDayId
+    // GUARD: showDayId kommer fra URL'en (#/showday/7/ring/26), så den burde altid være sat
     if (!showDayId) {
         return (
             <p className="error">

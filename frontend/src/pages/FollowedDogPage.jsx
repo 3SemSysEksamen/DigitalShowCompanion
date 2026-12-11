@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import DogCard from "../components/DogCard.jsx";
 import { getFollowedDog, unfollowDog } from "../api/UserApi.js";
-import { CURRENT_USER_ID } from "../utils/currentUser.js";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 
 const REFRESH_INTERVAL = 60000; // = 1 min.
@@ -16,7 +15,7 @@ export default function FollowedDogPage() {
     useEffect(() => {
         async function loadDogs() {
             try {
-                const data = await getFollowedDog(CURRENT_USER_ID);
+                const data = await getFollowedDog();
                 setDogs(data); setError(null);
             } catch (err) {
                 console.error(err);
@@ -41,7 +40,7 @@ export default function FollowedDogPage() {
         if (!window.confirm(`Er du sikker på at du vil stoppe med at følge ${dog.name}?`)) return;
 
         try {
-            await unfollowDog(CURRENT_USER_ID, dog.id);
+            await unfollowDog(dog.id);
             setDogs(dogs.filter((d) => d.id !== dog.id));
             setMessage(`Du følger ikke længere ${dog.name}.`);
         } catch (err) {

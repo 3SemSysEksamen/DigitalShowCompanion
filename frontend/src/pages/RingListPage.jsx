@@ -4,7 +4,6 @@ import { getRingList } from "../api/RingApi";
 import RingCard from "../components/RingCard";
 import RingFilters from "../components/RingFilters";
 import {getFollowedRings, followRing, unfollowRing} from "../api/UserApi.js";
-import { CURRENT_USER_ID } from "../utils/currentUser.js";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 
 
@@ -30,7 +29,7 @@ export default function RingListPage({ showDayId }) {
                 // I RingListPage.jsx -> useEffect
                 const [data, followedData] = await Promise.all([
                     getRingList(showDayId),
-                    getFollowedRings(CURRENT_USER_ID).catch(() => []) // <-- Fanger fejlen og returnerer tom liste
+                    getFollowedRings().catch(() => []) // <-- Fanger fejlen og returnerer tom liste
                 ]);
 
                 setRings(data.rings);
@@ -110,12 +109,12 @@ export default function RingListPage({ showDayId }) {
             );
 
             if (isFollowing) {
-                await unfollowRing(CURRENT_USER_ID, ringId);
+                await unfollowRing(ringId);
                 setFollowedRings((previous) =>
                     previous.filter((ring) => ring.id !== ringId)
                 );
             } else {
-                await followRing(CURRENT_USER_ID, ringId);
+                await followRing(ringId);
 
                 const ring = rings.find((r) => r.ringId === ringId);
                 if (!ring) return; // Safeguard
