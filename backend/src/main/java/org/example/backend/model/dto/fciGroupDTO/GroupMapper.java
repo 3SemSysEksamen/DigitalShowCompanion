@@ -10,7 +10,7 @@ import java.util.*;
 
 @Component
 public class GroupMapper {
-    @Value("${app.images.base-url:}")
+    @Value("${breed.images.base-url:}")
     private String imageBaseUrl;
 
     /** Med breed id som key -> mapper hvilke ringe racerne er i. */

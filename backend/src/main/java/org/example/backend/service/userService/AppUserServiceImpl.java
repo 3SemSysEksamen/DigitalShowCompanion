@@ -8,6 +8,7 @@ import org.example.backend.model.dto.followDTO.FollowedDogDTO;
 import org.example.backend.model.dto.followDTO.FollowedDogMapper;
 import org.example.backend.model.dto.followDTO.FollowedRingDTO;
 import org.example.backend.model.dto.followDTO.FollowedRingMapper;
+import org.example.backend.model.show.Entry;
 import org.example.backend.model.show.Ring;
 import org.example.backend.repository.userRepository.AppUserRepository;
 import org.example.backend.service.dogService.DogService;
@@ -36,7 +37,7 @@ public class AppUserServiceImpl implements AppUserService {
 
     private AppUser getAppUserEntityById(int userId) {
         return appUserRepository.findById(userId)
-                .orElseThrow(() -> new AppUserNotFoundException("User not found."));
+                .orElseThrow(() -> new AppUserNotFoundException(userId));
     }
 
     @Override
@@ -52,9 +53,7 @@ public class AppUserServiceImpl implements AppUserService {
     @Override
     @Transactional
     public void unfollowDog(int userId, int dogId) {
-        AppUser user = appUserRepository.findById(userId)
-                .orElseThrow(() -> new AppUserNotFoundException("user not found"));
-
+        AppUser user = getAppUserEntityById(userId);
         Dog dog = dogService.getDogEntityById(dogId);
 
         user.getDogsIFollow().remove(dog);
@@ -70,12 +69,54 @@ public class AppUserServiceImpl implements AppUserService {
         LocalDate today = LocalDate.of(2026, 12, 5);
         //LocalDate today = LocalDate.now();
 
-       List<FollowedDogDTO> result = new ArrayList<>();
-       for (Dog dog : user.getDogsIFollow()) {
-           result.add(followedDogMapper.toDTO(dog, today));
-       }
+        List<FollowedDogDTO> result = new ArrayList<>();
+        for (Dog dog : user.getDogsIFollow()) {
 
+            // NYT: servicen beslutter hvilken tilmelding der er relevant
+            Entry currentEntry = findCurrentEntry(dog, today);
+
+
+            // Kortet linker til kommende udstilling, ellers seneste
+            Entry linkEntry = currentEntry;
+            if (linkEntry == null) {
+                linkEntry = findLatestEntry(dog);
+            }
+
+            Integer showDayId = null;
+            if (linkEntry != null) {
+                showDayId = linkEntry.getShowDay().getId();
+            }
+
+            result.add(followedDogMapper.toDTO(dog, currentEntry, showDayId));
+        }
         return result;
+    }
+
+
+    //dagens eller næste tilmelding (null hvis ingen)
+    private Entry findCurrentEntry(Dog dog, LocalDate today) {
+        Entry currentEntry = null;
+        for (Entry entry : dog.getEntryList()) {
+            LocalDate date = entry.getShowDay().getShowDate();
+            boolean notOver = !date.isBefore(today);
+            boolean earlierThanCurrentEntry = currentEntry == null || date.isBefore(currentEntry.getShowDay().getShowDate());
+            if (notOver && earlierThanCurrentEntry) {
+                currentEntry = entry;
+            }
+        }
+        return currentEntry;
+    }
+
+    // hundens seneste tilmelding uanset dato (null hvis ingen)
+    private Entry findLatestEntry(Dog dog) {
+        Entry latestEntry = null;
+        for (Entry entry : dog.getEntryList()) {
+            LocalDate date = entry.getShowDay().getShowDate();
+            if (latestEntry == null || date.isAfter(latestEntry.getShowDay().getShowDate())) {
+                latestEntry = entry;
+            }
+        }
+        return latestEntry;
     }
 
     @Override

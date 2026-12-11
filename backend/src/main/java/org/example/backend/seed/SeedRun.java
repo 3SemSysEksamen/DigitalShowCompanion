@@ -96,6 +96,11 @@ class SeedRun {
     private int syntheticRegCounter = 30000;
     /** Billeder til genererede hunde pr. dog.ceo-mappe (fra dog_image_pool.csv). Hentes første gang, de skal bruges. */
     private Map<String, Deque<String>> imagePool;
+    /**
+     * Racens dog.ceo-billede ("husky/xyz.jpg"). Bruges kun til at finde billedpuljen til
+     * genererede hunde. Racens eget billede (Breed.imagePath) kommer fra koebhund.dk.
+     */
+    private final Map<String, String> dogCeoImageByBreed = new HashMap<>();
 
     int judgingCount;
     int ruleViolations;
@@ -146,7 +151,11 @@ class SeedRun {
             b.setEnglishName(row.get("name_en"));
             b.setFciNumber(row.get("fci_number"));
             b.setFciGroup(groups.get(Integer.parseInt(row.get("fci_group"))));
-            b.setImagePath(blankToNull(row.get("image_path")));
+            b.setImagePath(blankToNull(row.get("koebhund_image")));
+            b.setLink(blankToNull(row.get("koebhund_link")));
+            b.setBreedDescription(blankToNull(row.get("description")));
+            String dogCeoImage = blankToNull(row.get("image_path"));
+            if (dogCeoImage != null) dogCeoImageByBreed.put(b.getName(), dogCeoImage);
             em.persist(b);
             breeds.put(b.getName(), b);
         }
@@ -295,21 +304,22 @@ class SeedRun {
     }
 
     /**
-     * Næste billede til en genereret hund af racen. Puljen findes via mappen i racens eget billede
+     * Næste billede til en genereret hund af racen. Puljen findes via mappen i racens dog.ceo-billede
      * ("husky/xyz.jpg" -> "husky"). Billedet lægges bagerst igen, så puljen genbruges, når den er brugt op.
-     * Racer uden billede giver null.
+     * Racer uden dog.ceo-billede giver null.
      */
     private String nextPoolImage(Breed breed) {
-        if (breed.getImagePath() == null) return null;
+        String breedImage = dogCeoImageByBreed.get(breed.getName());
+        if (breedImage == null) return null;
         if (imagePool == null) {
             imagePool = new HashMap<>();
             for (Map<String, String> row : SeedCsv.read("dog_image_pool.csv")) {
                 imagePool.computeIfAbsent(row.get("folder"), k -> new ArrayDeque<>()).add(row.get("image_path"));
             }
         }
-        String folder = breed.getImagePath().substring(0, breed.getImagePath().indexOf('/'));
+        String folder = breedImage.substring(0, breedImage.indexOf('/'));
         Deque<String> pool = imagePool.get(folder);
-        if (pool == null || pool.isEmpty()) return breed.getImagePath();
+        if (pool == null || pool.isEmpty()) return breedImage;
         String img = pool.pollFirst();
         pool.addLast(img);
         return img;

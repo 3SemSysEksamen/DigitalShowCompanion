@@ -4,6 +4,7 @@ import { SHOW_TYPE_LABELS } from '../utils/showTypes';
 import { formatDateRange, formatLongDate } from '../utils/formatDate';
 import Accordion from "../components/Accordion.jsx";
 import CatalogueBox from "../features/shows/CatalogueBox.jsx";
+import ErrorMessage from '../components/ErrorMessage.jsx';
 
 // Viser en liste af infoposts. Ligger i filen, fordi kun denne side bruger den.
 function PostList({ posts }) {
@@ -32,9 +33,7 @@ export default function ShowDetailsPage({ showId }) {
                 setShow(data);
             } catch (err) {
                 console.error("Fejl ved hentning af udstilling:", err);
-                setError(err.status === 404
-                    ? "Udstillingen findes ikke."
-                    : "Kunne ikke hente udstillingen fra serveren.");
+                setError(err);
             } finally {
                 setLoading(false);
             }
@@ -44,7 +43,11 @@ export default function ShowDetailsPage({ showId }) {
     }, [showId]); // hent igen, hvis man går til en anden udstilling
 
     if (loading) return <p>Henter udstilling...</p>;
-    if (error) return <p>{error} <a href="#/shows">Tilbage til udstillinger</a></p>;
+    if (error) return (
+        <ErrorMessage title="Kunne ikke hente udstillingen" error={error}>
+            <a href="#/shows">Tilbage til udstillinger</a>
+        </ErrorMessage>
+    );
 
     const address = show.venueAddress;
     const org = show.organisation;

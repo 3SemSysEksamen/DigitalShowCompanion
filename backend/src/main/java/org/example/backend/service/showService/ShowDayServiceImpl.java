@@ -1,5 +1,6 @@
 package org.example.backend.service.showService;
 
+import org.example.backend.exceptions.ShowDayNotFoundException;
 import org.example.backend.model.show.ShowDay;
 import org.example.backend.repository.ShowDayRepository;
 import org.springframework.stereotype.Service;
@@ -19,8 +20,7 @@ public class ShowDayServiceImpl implements ShowDayService {
     public ShowDay findShowDayById(int showDayId) {
 
         return showDayRepository.findById(showDayId)
-                .orElseThrow(() ->
-                        new RuntimeException("ShowDay not found with id: " + showDayId));
+                .orElseThrow(() -> new ShowDayNotFoundException(showDayId));
     }
 
     @Override
