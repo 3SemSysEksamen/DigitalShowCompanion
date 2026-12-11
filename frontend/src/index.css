@@ -147,6 +147,29 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   background-color: #f0f0f0;
 }
 
+/* Fejlbesked: se components/ErrorMessage.jsx */
+.error-message {
+  background-color: var(--color-bg-card);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.error-message__title {
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.error-message__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
 .badge--light {
   background-color: white;
   color: var(--color-text-main);
@@ -1441,4 +1464,26 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   margin-top: 12px;
   color: var(--color-primary);
   text-align: center;
+}
+
+
+/* =========================================
+   TABAS
+   ========================================= */
+.catalogue-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.catalogue-toolbar__date {
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg-card);
 }

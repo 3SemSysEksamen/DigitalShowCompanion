@@ -33,6 +33,6 @@ public class DogShowServiceImpl implements DogShowService {
     @Override
     public DogShow findOrThrow(int id) {
         return dogShowRepository.findById(id)
-                .orElseThrow(() -> new ShowNotFoundException("Udstilling med id " + id + " findes ikke"));
+                .orElseThrow(() -> new ShowNotFoundException(id));
     }
 }

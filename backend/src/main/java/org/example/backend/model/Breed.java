@@ -26,6 +26,15 @@ public class Breed {
 
     @Column(name = "breed_image_path")
     private String imagePath;
+
+    /** Op til fire sætninger om racen, sammenfattet fra koebhund.dk. */
+    @Column(name = "breed_description", length = 1000)
+    private String breedDescription;
+
+    /** Racens side på koebhund.dk. */
+    @Column(name = "breed_link")
+    private String link;
+    
     @ManyToOne
     @JoinColumn(name = "fci_group_id")
     private FCIGroup fciGroup;
@@ -76,6 +85,22 @@ public class Breed {
 
     public void setImagePath(String imagePath) {
         this.imagePath = imagePath;
+    }
+
+    public String getBreedDescription() {
+        return breedDescription;
+    }
+
+    public void setBreedDescription(String breedDescription) {
+        this.breedDescription = breedDescription;
+    }
+
+    public String getLink() {
+        return link;
+    }
+
+    public void setLink(String link) {
+        this.link = link;
     }
 
     public FCIGroup getFciGroup() {
