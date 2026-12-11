@@ -84,6 +84,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/login").permitAll()
                         .requestMatchers("/api/show/**").permitAll()
+                        .requestMatchers("/api/showday/**").permitAll() // <-- TILFØJ DENNE LINJE
                         .requestMatchers("/api/ring/**").permitAll()
                         .requestMatchers("/actuator/health", "/error").permitAll()
                         .anyRequest().authenticated()
