@@ -1,15 +1,15 @@
 import { Component, useState } from 'react';
 
-import Navbar from '../components/Navbar';
+import Navbar from '../components/navBar/Navbar.jsx';
 import Button from '../components/Button';
 import Badge from '../components/Badge';
-import RingBadge from '../components/RingBadge';
+import RingBadge from '../components/badge/RingBadge.jsx';
 import FollowButton from '../components/FollowButton';
 import Accordion from '../components/Accordion';
-import BreedCard from '../components/BreedCard';
-import RingCard from '../components/RingCard';
+import BreedCard from '../components/cards/BreedCard.jsx';
+import RingCard from '../components/cards/RingCard.jsx';
 import RingFilters from '../components/RingFilters';
-import DogCard from '../components/DogCard';
+import DogCard from '../components/cards/DogCard.jsx';
 
 import GroupAccordion from '../features/GroupAccordion';
 import DogPage from '../features/dog/DogPage.jsx';

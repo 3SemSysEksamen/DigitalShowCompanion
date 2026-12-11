@@ -1,6 +1,6 @@
 import Accordion from '../../components/Accordion';
 import DogRow from '../../components/DogRow.jsx';
-import TimeBadge from '../../components/TimeBadge';
+import TimeBadge from '../../components/badge/TimeBadge.jsx';
 import { formatClock, formatClockWithDuration } from '../../utils/time';
 import { parseIsoDuration } from '../../utils/duration';
 

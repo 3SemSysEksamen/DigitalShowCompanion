@@ -1,6 +1,6 @@
 import Accordion from '../components/Accordion';
-import BreedCard from '../components/BreedCard';
-import { useShowDayId } from '../context/ShowDayContext.jsx'; // <-- NYT
+import { useShowDayId } from '../context/ShowDayContext.jsx';
+import BreedCard from '../components/cards/BreedCard.jsx';
 
 export default function GroupAccordion({ group, defaultOpen = false }) {
     const showDayId = useShowDayId(); // Henter ID'et fra URL'en (f.eks. 7)

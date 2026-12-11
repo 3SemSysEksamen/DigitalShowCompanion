@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import Navbar from './components/Navbar';
+import Navbar from './components/navBar/Navbar.jsx';
 import GroupsPage from './pages/GroupsPage';
 import RingDetailsPage from './pages/RingDetailsPage.jsx';
 import DogDetailsPage from './pages/DogDetailsPage';
@@ -11,6 +11,7 @@ import ShowsPage from "./pages/ShowPage.jsx";
 import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
 import LoginPage from './pages/LoginPage';
 import { ShowDayProvider } from "./context/ShowDayContext.jsx";
+import ComingSoonPage from "./pages/ComingSoonPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -134,6 +135,7 @@ function App() {
             break;
 
         case route === '#/follows':
+        case /^#\/showday\/\d+\/follows$/.test(route):
             PageComponent = <FollowedDogPage />;
             break;
 
@@ -158,9 +160,18 @@ function App() {
             break;
         }
 
+        case /^#\/showday\/\d+\/info$/.test(route):
+            PageComponent = <ComingSoonPage title={`Praktisk info`} />;
+            break;
+        case /^#\/showday\/\d+\/contact$/.test(route):
+            PageComponent = <ComingSoonPage title={`Kontakt`} />;
+            break;
+        case /^#\/showday\/\d+\/help$/.test(route):
+            PageComponent = <ComingSoonPage title={`Hjælp`} />;
+            break;
+
         default:
-            // Fallback hvis hash er tom eller ukendt
-            PageComponent = <ShowsPage />;
+            PageComponent = <ComingSoonPage title={`Siden findes ikke`} />;
             break;
     }
 

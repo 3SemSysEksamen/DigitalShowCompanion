@@ -63,6 +63,11 @@ body {
   margin-bottom: 20px;
 }
 
+/* Ingen luft mellem de to navbars, når den kontekstuelle vises */
+.navbar:has(+ .navbar--contextual) {
+  margin-bottom: 0;
+}
+
 .navbar__brand {
   font-weight: bold;
   font-size: 1.1rem;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import DogCard from "../components/DogCard.jsx";
+import DogCard from "../components/cards/DogCard.jsx";
 import { getFollowedDog, unfollowDog } from "../api/UserApi.js";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 
