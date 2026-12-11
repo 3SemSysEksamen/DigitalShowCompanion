@@ -1,9 +1,7 @@
 import { formatClock } from '../../utils/time';
+import TimeBadge from '../../components/TimeBadge.jsx';
 
-// Fra backend: RingDetailsDTO: judgesInRing og location (RingLocationDTO)
 export default function RingHeader({ ring }) {
-    // defensiv guard — hvis judgesInRing er null/undefined
-    // (fx fra en stub eller et nyt endpoint), crasher vi ikke.
     const judgeNames = (ring.judgesInRing ?? [])
         .map(judge => judge.name)
         .join(', ');
@@ -13,7 +11,11 @@ export default function RingHeader({ ring }) {
             <h1>{ring.ringName}</h1>
             {judgeNames && <p className="text-muted">Dommer: {judgeNames}</p>}
             <p className="ring-header__meta">
-                <span className="badge badge--light">Start kl {formatClock(ring.plannedStart)}</span>
+                {/* NYT: TimeBadge i stedet for statisk badge */}
+                <TimeBadge
+                    planned={formatClock(ring.plannedStart)}
+                    className="badge badge--light"
+                />
                 <span className="badge badge--primary">{ring.location.ringLocationName}</span>
             </p>
         </header>
