@@ -11,7 +11,7 @@ import java.util.List;
 public record DogDTO(
         int id,
         String name,
-        String nickName,
+        String nickname,
         LocalDate birthDate,
         String Sex,
         String color,

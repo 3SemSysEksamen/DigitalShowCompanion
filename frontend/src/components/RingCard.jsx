@@ -1,10 +1,12 @@
 import Button from './Button';
 import LocationBadge from './LocationBadge';
+import TimeBadge from './TimeBadge'; // Tilføjet
 import { formatClock } from '../utils/time';
 import FollowButton from './FollowButton.jsx';
+import { useShowDayId } from '../context/ShowDayContext.jsx';
 
-// ring = RingListItemDTO: { ringId, ringName, location: RingLocationDTO, plannedStart, breedNames }
-export default function RingCard({ ring, showDayId, isFollowing, onToggleFollow }) {
+export default function RingCard({ ring, isFollowing, onToggleFollow }) {
+    const showDayId = useShowDayId();
     return (
         <article className="ring-card">
             <div className="ring-card__actions">
@@ -12,14 +14,14 @@ export default function RingCard({ ring, showDayId, isFollowing, onToggleFollow 
                     isFollowing={isFollowing}
                     onClick={() => onToggleFollow(ring.ringId)}
                 />
-
-                <LocationBadge
-                    label={ring.location.ringLocationName}
-                />
+                <LocationBadge label={ring.location.ringLocationName} />
             </div>
 
             <header className="ring-card__header">
-                <p className="ring-card__start">Start kl. {formatClock(ring.plannedStart)}</p>
+                {/* NYT: TimeBadge i stedet for statisk tekst */}
+                <div className="ring-card__start">
+                    <TimeBadge planned={formatClock(ring.plannedStart)} />
+                </div>
                 <h3 className="ring-card__title">{ring.ringName}</h3>
             </header>
 

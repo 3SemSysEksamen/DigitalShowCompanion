@@ -1,0 +1,65 @@
+import { useShowDayId } from '../context/ShowDayContext.jsx';
+
+/**
+ * Kontekstuel navigation (Tier 2) der kun vises, når brugeren
+ * befinder sig inde på en specifik udstillingsdag (#/showday/:id/...).
+ *
+ * TODO: Navnet ("Herning 2026") er hardcoded indtil vi har et endpoint
+ * der kan hente udstillingens navn ud fra ID'et.
+ *
+ * Tager `route` ind for at vide hvilken underside af showet brugeren er på.
+ */
+export default function ContextualNav({ route }) {
+    const showDayId = useShowDayId();
+
+    if (!showDayId) return null;
+
+    const basePath = `#/showday/${showDayId}`;
+
+    // Her matcher vi specifikke sider.
+    // Bemærk: Både /groups og /rings hører under "Katalog" i din wireframe.
+    const isKatalogActive = route.includes('/groups') || route.includes('/rings') || route.includes('/breed');
+    const isFollowsActive = route.includes('/follows');
+    const isInfoActive = route.includes('/info');
+    const isContactActive = route.includes('/contact');
+    const isHelpActive = route.includes('/help');
+
+    const linkClass = (isActive) =>
+        `navbar__link ${isActive ? 'navbar__link--active' : ''}`.trim();
+
+    return (
+        <nav className="navbar navbar--contextual">
+            <span className="navbar__brand">
+                Herning 2026 {/* Placeholder */}
+            </span>
+
+            <ul className="navbar__list">
+                <li>
+                    <a href={`${basePath}/groups`} className={linkClass(isKatalogActive)}>
+                        Katalog
+                    </a>
+                </li>
+                <li>
+                    <a href={`${basePath}/follows`} className={linkClass(isFollowsActive)}>
+                        Følger
+                    </a>
+                </li>
+                <li>
+                    <a href={`${basePath}/info`} className={linkClass(isInfoActive)}>
+                        Praktisk info
+                    </a>
+                </li>
+                <li>
+                    <a href={`${basePath}/contact`} className={linkClass(isContactActive)}>
+                        Kontakt
+                    </a>
+                </li>
+                <li>
+                    <a href={`${basePath}/help`} className={linkClass(isHelpActive)}>
+                        Hjælp
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    );
+}

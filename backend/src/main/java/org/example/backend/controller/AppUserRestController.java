@@ -2,6 +2,7 @@ package org.example.backend.controller;
 
 import org.example.backend.model.dto.followDTO.FollowedDogDTO;
 import org.example.backend.model.dto.followDTO.FollowedRingDTO;
+import org.example.backend.repository.userRepository.AppUserRepository;
 import org.example.backend.service.userService.AppUserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,9 +15,11 @@ import java.util.List;
 public class AppUserRestController {
 
     private final AppUserService appUserService;
+    private final AppUserRepository appUserRepository;
 
-    public AppUserRestController(AppUserService appUserService) {
+    public AppUserRestController(AppUserService appUserService, AppUserRepository appUserRepository) {
         this.appUserService = appUserService;
+        this.appUserRepository = appUserRepository;
     }
 
     @PostMapping("/dog-follow/{dogId}")

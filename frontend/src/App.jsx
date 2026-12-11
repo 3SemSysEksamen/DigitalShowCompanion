@@ -9,6 +9,8 @@ import BreedEntryPage from "./pages/BreedEntryPage.jsx";
 import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 import ShowsPage from "./pages/ShowPage.jsx";
 import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
+import LoginPage from './pages/LoginPage';
+import { ShowDayProvider } from "./context/ShowDayContext.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -37,10 +39,52 @@ function App() {
     const showDayMatch = route.match(/^#\/showday\/(\d+)/);
     const showDayId = showDayMatch ? Number(showDayMatch[1]) : null;
 
+    const [token, setToken] = useState(
+        sessionStorage.getItem('jwtToken')
+    );
+
+    const getUserNameFromToken = (jwtToken) => {
+        if (!jwtToken) return null;
+
+        try {
+            const payload = JSON.parse(atob(jwtToken.split('.')[1]));
+            return payload.app_user_name;
+        } catch {
+            return null;
+        }
+    };
+
+    const [userName, setUserName] = useState(
+        getUserNameFromToken(sessionStorage.getItem('jwtToken'))
+    );
+
+    const handleLogin = (jwtToken) => {
+        sessionStorage.setItem('jwtToken', jwtToken);
+        setToken(jwtToken);
+        setUserName(getUserNameFromToken(jwtToken));
+
+        window.location.hash = '#/shows';
+    };
+
+    const handleLogout = () => {
+        sessionStorage.removeItem('jwtToken');
+        setToken(null);
+        setUserName(null);
+        window.location.hash = '#/shows';
+    };
+
     // Styleguide vises KUN i development
+    // Vis styleguide i development
     if (route === '#/styleguide' && import.meta.env.DEV) {
         return <StyleGuide />;
     }
+
+    if (route === '#/login') {
+        return <LoginPage onLogin={handleLogin} />;
+    }
+    // Hvis URL'en starter med #/showday/:id, gøres id'et tilgængeligt for hele appen.
+    const showDayMatch = route.match(/^#\/showday\/(\d+)/);
+    const currentShowDayId = showDayMatch ? Number(showDayMatch[1]) : null;
 
     // Router logic
     let PageComponent;
@@ -57,16 +101,27 @@ function App() {
             break;
         }
 
-        // fx #/showday/7/ring/12
-        case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
-            const [, , showDayId, , ringId] = route.split('/');
-            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)} />;
+        case /^#\/ring\/\d+$/.test(route): {
+            const ringId = Number(route.split('/')[2]);
+            PageComponent = <RingDetailsPage ringId={ringId}/>;
             break;
         }
 
-        // NYT: #/dog/:id — samme mønster som ring-ruten ovenfor.
-        // ÅBENT SPØRGSMÅL: Skal den gamle `#/dog` (uden id) stadig virke?
-        // Hvis ikke, slet de to linjer i den efterfølgende case.
+            // fx #/showday/7/ring/12
+        case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
+            const [, , showDayId, , ringId] = route.split('/');
+            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)}/>;
+            break;
+        }
+
+        // NYT: Global hundeprofil (View 2)
+        case /^#\/dog\/\d+$/.test(route): {
+            const dogId = Number(route.split('/')[2]);
+            // showdayId er null her, hvilket fortæller DogDetailsPage at den skal hente historik
+            PageComponent = <DogDetailsPage dogId={dogId} showdayId={null} />;
+            break;
+        }
+
         case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
             const [, , showDayId, , dogId] = route.split('/');
             PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
@@ -104,12 +159,18 @@ function App() {
     }
 
     return (
-        <>
-            <Navbar showDayId={showDayId} />
+        <ShowDayProvider showDayId={currentShowDayId}>
+            {/* Send userName og onLogout videre til Navbar */}
+            <Navbar
+                showDayId={showDayId}
+                route={route}
+                userName={userName}
+                onLogout={handleLogout}
+            />
             <main className="app-container">
                 {PageComponent}
             </main>
-        </>
+        </ShowDayProvider>
     );
 }
 
