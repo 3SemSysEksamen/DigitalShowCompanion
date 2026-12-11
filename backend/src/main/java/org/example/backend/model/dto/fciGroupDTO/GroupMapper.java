@@ -38,9 +38,12 @@ public class GroupMapper {
     }
 
     public GroupViewDTO toGroupView(FCIGroup group, Map<Integer, List<String>> breedIdToRings) {
+        // Kun racer, der er sat i en ring på dagen. De andre har ingen tilmeldinger,
+        // så deres raceside ville give 404.
         List<BreedViewDTO> breeds = group.getBreeds() == null
                 ? List.of()
                 : group.getBreeds().stream()
+                .filter(b -> breedIdToRings.containsKey(b.getId()))
                 .map(b -> toBreedView(b, breedIdToRings))
                 .toList();
 
@@ -55,6 +58,7 @@ public class GroupMapper {
         Map<Integer, List<String>> breedIdToRings = breedIdToRingNames(blocksForDay);
         return groups.stream()
                 .map(g -> toGroupView(g, breedIdToRings))
+                .filter(g -> !g.breeds().isEmpty()) // kun grupper med racer i ringene
                 .sorted(Comparator.comparingInt(GroupViewDTO::groupNumber))
                 .toList();
     }

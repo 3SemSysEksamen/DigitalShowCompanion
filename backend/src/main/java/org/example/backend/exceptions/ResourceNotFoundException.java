@@ -11,4 +11,12 @@ public abstract class ResourceNotFoundException extends RuntimeException {
     protected ResourceNotFoundException(String message) {
         super(message);
     }
+
+    /**
+     * Fast kode, som frontenden kan reagere på, når en bestemt 404 skal vises
+     * anderledes end andre. Sendes som {@code code} i ProblemDetail. null = ingen kode.
+     */
+    public String getCode() {
+        return null;
+    }
 }

@@ -1,5 +1,6 @@
 package org.example.backend.service.dogService;
 
+import org.example.backend.exceptions.CatalogueNotFoundException;
 import org.example.backend.model.Breed;
 import org.example.backend.model.FCIGroup;
 import org.example.backend.model.dto.fciGroupDTO.BreedViewDTO;
@@ -36,9 +37,13 @@ public class FCIGroupServiceImpl implements FCIGroupService {
         // En ukendt dag skal give 404, ikke et tomt katalog. Ellers viser frontenden
         // "Kataloget er ikke offentliggjort endnu" for en dag, der slet ikke findes.
         showDayService.findShowDayById(showDayId);
-        List<FCIGroup> groups = fciGroupRepository.findAll();
+
+        // Uden JudgingBlocks er der ingen ringe og dermed intet katalog for dagen endnu
         List<JudgingBlock> blocksForDay = judgingBlockRepository.findByRing_ShowDay_Id(showDayId);
-        return groupMapper.toCatalogue(groups, blocksForDay);
+        if (blocksForDay.isEmpty()) {
+            throw new CatalogueNotFoundException(showDayId);
+        }
+        return groupMapper.toCatalogue(fciGroupRepository.findAll(), blocksForDay);
     }
 
     @Override
