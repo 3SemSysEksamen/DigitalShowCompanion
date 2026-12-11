@@ -1080,7 +1080,30 @@ h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
   font-size: 0.8rem;
   margin-top: 4px;
 }
+/* Afstand under beskrivelsen */
+.breed-header__description {
+  margin: 8px 0 16px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
 
+/* Afstand til linket nederst */
+.breed-header__link-wrapper {
+  margin-top: 16px;
+}
+
+/* Gør linket tydeligt som en handling */
+.breed-header__link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.breed-header__link:hover {
+  text-decoration: underline;
+}
 /* =========================================
    18. PROFILE & DOG PAGE
    ========================================= */
