@@ -1,11 +1,7 @@
 package org.example.backend.exceptions;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
-
-@ResponseStatus(HttpStatus.NOT_FOUND)
-public class AppUserNotFoundException extends RuntimeException {
-    public AppUserNotFoundException(String message) {
-        super(message);
+public class AppUserNotFoundException extends ResourceNotFoundException {
+    public AppUserNotFoundException(int id) {
+        super("Brugeren med id " + id + " findes ikke.");
     }
 }

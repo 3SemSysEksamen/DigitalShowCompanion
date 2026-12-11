@@ -42,7 +42,7 @@ public class TimeEstimationServiceImpl  implements TimeEstimationService{
 
     public List<EntryEstimate> findEntryEstimates(int ringId){
         Optional<ScheduleResult> delay = calculateSchedule(ringId);
-        return delay.map(ScheduleResult::entries).orElse(null);
+        return delay.map(ScheduleResult::entries).orElse(List.of());
     }
 
 }
