@@ -71,6 +71,17 @@ function App() {
         window.location.hash = '#/shows';
     };
 
+    // ApiFetch sender 'auth:expired', når backenden afviser et gammelt token.
+    // Vi nulstiller login-state, men bliver på siden.
+    useEffect(() => {
+        const handleExpired = () => {
+            setToken(null);
+            setUserName(null);
+        };
+        window.addEventListener('auth:expired', handleExpired);
+        return () => window.removeEventListener('auth:expired', handleExpired);
+    }, []);
+
     // Styleguide vises KUN i development
     // Vis styleguide i development
     if (route === '#/styleguide' && import.meta.env.DEV) {
@@ -104,7 +115,7 @@ function App() {
             PageComponent = <RingDetailsPage ringId={ringId}/>;
             break;
         }
-
+        
             // fx #/showday/7/ring/12
         case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
             const [, , showDayId, , ringId] = route.split('/');
@@ -160,6 +171,7 @@ function App() {
         <ShowDayProvider showDayId={currentShowDayId}>
             {/* Send userName og onLogout videre til Navbar */}
             <Navbar
+                showDayId={currentShowDayId}
                 route={route}
                 userName={userName}
                 onLogout={handleLogout}

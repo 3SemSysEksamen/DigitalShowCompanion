@@ -16,8 +16,9 @@ function LoginPage({ onLogin }) {
         try {
             const credentials = btoa(`${username}:${password}`);
 
+            // Relativ sti: går gennem Vite-proxyen i dev og nginx i Docker/prod.
             const response = await fetch(
-                'http://localhost:8080/api/auth/login',
+                '/api/auth/login',
                 {
                     method: 'POST',
                     headers: {
