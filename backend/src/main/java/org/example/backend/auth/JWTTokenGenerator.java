@@ -1,5 +1,5 @@
 
-package org.example.backend.security;
+package org.example.backend.auth;
 
 import io.jsonwebtoken.Jwts;
 import org.example.backend.model.AppUser;
