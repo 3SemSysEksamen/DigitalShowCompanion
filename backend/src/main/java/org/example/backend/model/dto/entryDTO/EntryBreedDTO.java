@@ -7,6 +7,8 @@ import java.util.List;
 public record EntryBreedDTO(
         String name,
         String imageUrl,
+        String description,
+        String link,
         List<EntryClassDTO> classesInBreed
 ) {
 
