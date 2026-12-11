@@ -4,7 +4,7 @@ package org.example.backend.config;
 import org.example.backend.auth.filter.JWTTokenGeneratorFilter;
 import org.example.backend.auth.filter.JWTTokenValidatorFilter;
 import io.jsonwebtoken.security.Keys;
-import org.example.backend.security.JWTTokenGenerator;
+import org.example.backend.auth.JWTTokenGenerator;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -83,9 +83,11 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/login").permitAll()
+                        .requestMatchers("/api/showday/**").permitAll()
                         .requestMatchers("/api/show/**").permitAll()
-                        .requestMatchers("/api/ring/**").permitAll()
+                        .requestMatchers("/api/search/**").permitAll()
                         .requestMatchers("/actuator/health", "/error").permitAll()
+                        .requestMatchers("/api/delay/**").permitAll()
                         .anyRequest().authenticated()
                 );
 
@@ -98,7 +100,7 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+                List.of("http://localhost:5173", "http://localhost:8081", "http://localhost:8080")
         );
 
         configuration.setAllowedMethods(
