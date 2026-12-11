@@ -37,7 +37,7 @@ public class AppUserServiceImpl implements AppUserService {
 
     private AppUser getAppUserEntityById(int userId) {
         return appUserRepository.findById(userId)
-                .orElseThrow(() -> new AppUserNotFoundException("User not found."));
+                .orElseThrow(() -> new AppUserNotFoundException(userId));
     }
 
     @Override

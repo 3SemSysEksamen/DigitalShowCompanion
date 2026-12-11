@@ -3,6 +3,7 @@ import ShowTable from '../features/shows/ShowTable.jsx';
 import Pagination from '../components/Pagination';
 import { getShows } from '../api/ShowApi';
 import { SHOW_TYPE_LABELS } from '../utils/showTypes';
+import ErrorMessage from '../components/ErrorMessage.jsx';
 
 const PAGE_SIZE = 15;
 
@@ -21,7 +22,7 @@ export default function ShowsPage() {
                 setShows(data);
             } catch (err) {
                 console.error("Fejl ved hentning af udstillinger:", err);
-                setError("Kunne ikke hente udstillingerne fra serveren.");
+                setError(err);
             } finally {
                 setLoading(false);
             }
@@ -40,7 +41,7 @@ export default function ShowsPage() {
     }
 
     if (loading) return <p>Henter udstillinger...</p>;
-    if (error) return <p>{error}</p>;
+    if (error) return <ErrorMessage title="Kunne ikke hente udstillingerne" error={error} />;
 
     const today = new Date().toISOString().slice(0, 10);
 
