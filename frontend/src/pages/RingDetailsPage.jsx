@@ -1,15 +1,20 @@
-import { useEffect, useState } from 'react';
-import { getRingDetails } from '../api/RingApi';
 import RingHeader from '../features/ring/RingHeader';
 import BreedSection from '../features/ring/BreedSection';
+import ErrorMessage from '../components/ErrorMessage.jsx';
+import { useEffect, useState } from 'react';
+import { getRingDetails } from '../api/RingApi';
+import { useDelayEstimates } from '../hooks/useDelayEstimates.js';
 
 export default function RingDetailsPage({ showDayId, ringId }) {
     const [ring, setRing] = useState(null);
     const [error, setError] = useState(null);
 
-    useEffect(() => {
-        let ignore = false; // ignorer svar hvis man når at skifte ring før svaret kommer
+    const { estimatesByEntryId } = useDelayEstimates(ringId);
 
+    useEffect(() => {
+        // GUARD: Hvis showDayId mangler, kan vi ikke hente data fra backend.
+        if (!showDayId) return;
+        let ignore = false;
         setRing(null);
         setError(null);
 
@@ -17,20 +22,35 @@ export default function RingDetailsPage({ showDayId, ringId }) {
             .then(data => { if (!ignore) setRing(data); })
             .catch(err => {
                 console.error('Fejl ved hentning af ring:', err);
-                if (!ignore) setError('Kunne ikke hente ringen fra serveren.');
+                if (!ignore) setError(err);
             });
 
         return () => { ignore = true; };
     }, [showDayId, ringId]);
 
-    if (error) return <p className="error">{error}</p>;
+    // GUARD: showDayId kommer fra URL'en (#/showday/7/ring/26), så den burde altid være sat
+    if (!showDayId) {
+        return (
+            <p className="error">
+                Kan ikke hente ringen, fordi udstillingsdagen mangler.
+                Gå venligst via ringoversigten for at vælge en dag.
+            </p>
+        );
+    }
+
+    if (error) return <ErrorMessage title="Kunne ikke hente ringen" error={error} />;
     if (!ring) return <p>Henter ring...</p>;
 
     return (
         <section className="ring-page">
             <RingHeader ring={ring} />
             {ring.breedsInRing.map(breed => (
-                <BreedSection key={breed.breedName} breed={breed} />
+                <BreedSection
+                    key={breed.breedName}
+                    breed={breed}
+                    ringStart={ring.plannedStart}
+                    estimatesByEntryId={estimatesByEntryId}
+                />
             ))}
         </section>
     );

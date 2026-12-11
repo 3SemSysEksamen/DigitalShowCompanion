@@ -55,12 +55,13 @@ public class RingServiceImpl implements RingService {
     @Transactional(readOnly = true)
     public RingDetailsDTO getRingDetails(int ringId) {
         Ring ring = ringRepo.findById(ringId)
-                .orElseThrow(() -> new RingNotFoundException("Ring " + ringId));
+                .orElseThrow(() -> new RingNotFoundException(ringId));
         List<DogShowing> showings = showingRepo.findByJudgingBlockRing_Id(ringId);
         List<JudgeDTO> judges = staffAssignmentRepo
                 .findByJudgingBlock_Ring_IdAndRole(ringId, StaffRole.dommer)
                 .stream()
                 .map(staffMapper::toJudgeDTO)
+                .distinct()
                 .toList();
         return ringMapper.toDetails(ring, showings, judges);
     }
@@ -69,7 +70,7 @@ public class RingServiceImpl implements RingService {
     @Transactional(readOnly = true)
     public Ring getRingEntityById(int ringId) {
         return ringRepo.findById(ringId)
-                .orElseThrow(() -> new RingNotFoundException("Ring " + ringId));
+                .orElseThrow(() -> new RingNotFoundException(ringId));
     }
 }
 

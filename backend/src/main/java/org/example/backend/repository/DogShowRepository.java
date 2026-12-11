@@ -8,4 +8,5 @@ import java.util.List;
 public interface DogShowRepository extends JpaRepository<DogShow, Integer> {
 
     List<DogShow> findAllByOrderByStartDateAsc();
+    List<DogShow> findTop5ByNameContainingIgnoreCaseOrderByStartDateDesc(String name);
 }

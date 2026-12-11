@@ -72,6 +72,7 @@ public class RingMapper {
                 .collect(Collectors.groupingBy(JudgingBlock::getBreed, LinkedHashMap::new, Collectors.toList()))
                 .entrySet().stream()
                 .map(e -> toBreed(e.getKey(), e.getValue(), showingsByBlockId))
+                .distinct()
                 .toList();
 
         return new RingDetailsDTO(

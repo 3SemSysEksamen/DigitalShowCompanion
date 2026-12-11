@@ -1,9 +1,12 @@
-import RingBadge from './RingBadge';
+import RingBadge from '../badge/RingBadge.jsx';
+import {useShowDayId} from "../../context/ShowDayContext.jsx";
 
 const PLACEHOLDER = '/placeholder-dog.png';
 
 // breed = BreedViewDTO: { id, name, imageUrl, rings: string[] }
 export default function BreedCard({ breed }) {
+    const showDayId = useShowDayId();
+
     return (
         <article className="breed-card">
             <img
@@ -16,10 +19,11 @@ export default function BreedCard({ breed }) {
                 }}
             />
             <h3 className="breed-card__title">
-                {breed.name} <span aria-hidden>›</span>
+                <a href={`#/showday/${showDayId}/breed/${breed.id}`}>
+                    {breed.name} <span aria-hidden>›</span>
+                </a>
             </h3>
             <p className="breed-card__desc">
-                Brødtekst om racen. Brødtekst BrødtekstBrødtekstBrødtekstBrødtekst
             </p>
             {/* NYT: ?? [] så kortet ikke crasher hvis rings mangler */}
             <ul className="breed-card__rings">

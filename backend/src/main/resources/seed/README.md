@@ -48,7 +48,7 @@ separat Random seedet på reg.nr., så de ikke påvirker resten af de genererede
 
 | Fil | Kilde |
 |---|---|
-| `breeds.csv` | DKK's gruppeinddeling 2025 (FCI-nr., gruppe, dansk og engelsk navn). Racer markeret "forbudt i Danmark" er udeladt. |
+| `breeds.csv` | DKK's gruppeinddeling 2025 (FCI-nr., gruppe, dansk og engelsk navn). Racer markeret "forbudt i Danmark" er udeladt. `koebhund_image`, `koebhund_link` og `description` kommer fra racens side på koebhund.dk (se nedenfor). |
 | `dogs.csv` | Hundenavne, reg.nr., fødselsdato, køn og farve fra resultatlisten for Herning 8.11.2026. `champion`/`working` kommer fra championklasse/brugsklasse. |
 | `critiques.csv` | Danske kritikker fra Herning 8.11.2026, opdelt på klassetype, køn og race. Engelske og svenske kritikker er sorteret fra, og alder i starten af teksten er fjernet. |
 | `judges.csv` | Dommernavne fra Herning 8.11.2026. |
@@ -57,7 +57,9 @@ separat Random seedet på reg.nr., så de ikke påvirker resten af de genererede
 | `organisations.csv` | DKK og de specialklubber, der optræder i `shows.csv`. |
 | `dog_image_pool.csv` | Ekstra dog.ceo-billeder pr. mappe til genererede hunde (hvalpe m.m.). |
 
-**Billeder:** `image_path` i `breeds.csv` og `dogs.csv` er en sti relativt til `app.images.base-url` (fx `husky/n02110185_1469.jpg`), valgt fra dog.ceo med `scripts/gen_dog_images.py` (seed 42). Racer uden et dog.ceo-match har tom `image_path` (NULL). Farve- og pelsvarianter deler racens billeder, og racer med få billeder genbruger dem. Billederne stammer fra Stanford Dogs/ImageNet og må kun bruges til undervisning.
+**Racer fra koebhund.dk:** 318 af 436 racer findes på koebhund.dk. For dem er `koebhund_image` en sti relativt til `breed.images.base-url` (racens bannerbillede), `koebhund_link` er racens side, og `description` er højst fire sætninger sammensat af siden: undertitel, første sætning af "Mentalitet" og "Behov" samt størrelse, hjemland, temperament, pelspleje og aktivitetsniveau. Farvevarianter (fx "Pudel, toy, grå/fawn") deler racens side. Racer uden side på koebhund.dk har tomme felter og intet racebillede.
+
+**Billeder:** `image_path` i `breeds.csv` og `dogs.csv` er en sti relativt til `app.images.base-url` (fx `husky/n02110185_1469.jpg`), valgt fra dog.ceo med `scripts/gen_dog_images.py` (seed 42). Racer uden et dog.ceo-match har tom `image_path` (NULL). `image_path` i `breeds.csv` bruges kun til at finde billedpuljen til genererede hunde; racens eget billede er `koebhund_image`. Farve- og pelsvarianter deler racens billeder, og racer med få billeder genbruger dem. Billederne stammer fra Stanford Dogs/ImageNet og må kun bruges til undervisning.
 
 Alle personer (ejere, opdrættere, ringpersonale, aspiranter og elever) er opdigtede, og det samme gælder deres adresser og telefonnumre.
 Genererede hvalpe og supplerende hunde får kennelnavn fra en rigtig hund af samme race og et fiktivt reg.nr.

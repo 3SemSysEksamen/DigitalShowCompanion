@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import Navbar from './components/Navbar';
+import Navbar from './components/navBar/Navbar.jsx';
 import GroupsPage from './pages/GroupsPage';
 import RingDetailsPage from './pages/RingDetailsPage.jsx';
 import DogDetailsPage from './pages/DogDetailsPage';
@@ -9,6 +9,9 @@ import BreedEntryPage from "./pages/BreedEntryPage.jsx";
 import FollowedDogPage from "./pages/FollowedDogPage.jsx";
 import ShowsPage from "./pages/ShowPage.jsx";
 import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
+import LoginPage from './pages/LoginPage';
+import { ShowDayProvider } from "./context/ShowDayContext.jsx";
+import ComingSoonPage from "./pages/ComingSoonPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -35,10 +38,63 @@ function useHashRoute() {
 function App() {
     const route = useHashRoute();
 
+    const [token, setToken] = useState(
+        sessionStorage.getItem('jwtToken')
+    );
+
+    const getUserNameFromToken = (jwtToken) => {
+        if (!jwtToken) return null;
+
+        try {
+            const payload = JSON.parse(atob(jwtToken.split('.')[1]));
+            return payload.app_user_name;
+        } catch {
+            return null;
+        }
+    };
+
+    const [userName, setUserName] = useState(
+        getUserNameFromToken(sessionStorage.getItem('jwtToken'))
+    );
+
+    const handleLogin = (jwtToken) => {
+        sessionStorage.setItem('jwtToken', jwtToken);
+        setToken(jwtToken);
+        setUserName(getUserNameFromToken(jwtToken));
+
+        window.location.hash = '#/shows';
+    };
+
+    const handleLogout = () => {
+        sessionStorage.removeItem('jwtToken');
+        setToken(null);
+        setUserName(null);
+        window.location.hash = '#/shows';
+    };
+
+    // ApiFetch sender 'auth:expired', når backenden afviser et gammelt token.
+    // Vi nulstiller login-state, men bliver på siden.
+    useEffect(() => {
+        const handleExpired = () => {
+            setToken(null);
+            setUserName(null);
+        };
+        window.addEventListener('auth:expired', handleExpired);
+        return () => window.removeEventListener('auth:expired', handleExpired);
+    }, []);
+
     // Styleguide vises KUN i development
+    // Vis styleguide i development
     if (route === '#/styleguide' && import.meta.env.DEV) {
         return <StyleGuide />;
     }
+
+    if (route === '#/login') {
+        return <LoginPage onLogin={handleLogin} />;
+    }
+    // Hvis URL'en starter med #/showday/:id, gøres id'et tilgængeligt for hele appen.
+    const showDayMatch = route.match(/^#\/showday\/(\d+)/);
+    const currentShowDayId = showDayMatch ? Number(showDayMatch[1]) : null;
 
     // Router logic
     let PageComponent;
@@ -55,22 +111,31 @@ function App() {
             break;
         }
 
-        // fx #/showday/7/ring/12
+        // fx #/showday/7/ring/26 (RingCard linker hertil). Dagen står i URL'en,
+        // så siden virker også efter refresh eller fra et delt link.
         case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
             const [, , showDayId, , ringId] = route.split('/');
             PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)} />;
             break;
         }
 
-        // NYT: #/dog/:id — samme mønster som ring-ruten ovenfor.
-        // ÅBENT SPØRGSMÅL: Skal den gamle `#/dog` (uden id) stadig virke?
-        // Hvis ikke, slet de to linjer i den efterfølgende case.
+
+
+        // NYT: Global hundeprofil (View 2)
+        case /^#\/dog\/\d+$/.test(route): {
+            const dogId = Number(route.split('/')[2]);
+            // showdayId er null her, hvilket fortæller DogDetailsPage at den skal hente historik
+            PageComponent = <DogDetailsPage dogId={dogId} showdayId={null} />;
+            break;
+        }
+
         case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
             const [, , showDayId, , dogId] = route.split('/');
             PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
             break;
 
         case route === '#/follows':
+        case /^#\/showday\/\d+\/follows$/.test(route):
             PageComponent = <FollowedDogPage />;
             break;
 
@@ -95,19 +160,34 @@ function App() {
             break;
         }
 
+        case /^#\/showday\/\d+\/info$/.test(route):
+            PageComponent = <ComingSoonPage title={`Praktisk info`} />;
+            break;
+        case /^#\/showday\/\d+\/contact$/.test(route):
+            PageComponent = <ComingSoonPage title={`Kontakt`} />;
+            break;
+        case /^#\/showday\/\d+\/help$/.test(route):
+            PageComponent = <ComingSoonPage title={`Hjælp`} />;
+            break;
+
         default:
-            // Fallback hvis hash er tom eller ukendt
-            PageComponent = <ShowsPage />;
+            PageComponent = <ComingSoonPage title={`Siden findes ikke`} />;
             break;
     }
 
     return (
-        <>
-            <Navbar />
+        <ShowDayProvider showDayId={currentShowDayId}>
+            {/* Send userName og onLogout videre til Navbar */}
+            <Navbar
+                showDayId={currentShowDayId}
+                route={route}
+                userName={userName}
+                onLogout={handleLogout}
+            />
             <main className="app-container">
                 {PageComponent}
             </main>
-        </>
+        </ShowDayProvider>
     );
 }
 

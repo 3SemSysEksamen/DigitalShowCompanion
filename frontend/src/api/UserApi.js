@@ -1,36 +1,32 @@
-// ÆNDRET: hele filen bruger nu apiFetch fra ApiFetch.js, ligesom
-// BreedEntryApi, DogApi og RingApi. Det giver Authorization-header,
-// 204-håndtering og ApiError med status oveni.
-// ÅBENT SPØRGSMÅL: Er det bevidst at follow/unfollow ikke bruger
-// ApiError i dag? Hvis nogen fanger `err.status` fra disse kald,
-// skal de rettes til at læse `err.status` (samme som ApiError-status).
+// Den indloggede brugers fulgte hunde og ringe.
+// "me" betyder: backenden finder brugeren ud fra login-tokenet (JWT'en), som apiFetch
+// sender med. Derfor skal frontenden ikke kende eller sende et bruger-id.
+// Er man ikke logget ind, svarer backenden 401, og apiFetch kaster en ApiError.
 import { apiFetch } from "./ApiFetch.js";
 
-const BASE_URL = "/api/user";
+const BASE_URL = "/api/user/me";
 
-export async function getFollowedDog(userId) {
-    // apiFetch returnerer allerede JSON (eller null ved 204).
-    return apiFetch(`${BASE_URL}/${userId}/dog-follow`);
+export async function getFollowedDog() {
+    return apiFetch(`${BASE_URL}/dog-follow`);
 }
 
-export async function followDog(userId, dogId) {
-    // POST giver 204 No Content — apiFetch returnerer null.
-    // Vi kaster ikke hvis det lykkes; fejl kaster ApiError automatisk.
-    return apiFetch(`${BASE_URL}/${userId}/dog-follow/${dogId}`, { method: "POST" });
+export async function followDog(dogId) {
+    // POST giver 204 No Content, så apiFetch returnerer null
+    return apiFetch(`${BASE_URL}/dog-follow/${dogId}`, { method: "POST" });
 }
 
-export async function unfollowDog(userId, dogId) {
-    return apiFetch(`${BASE_URL}/${userId}/dog-follow/${dogId}`, { method: "DELETE" });
+export async function unfollowDog(dogId) {
+    return apiFetch(`${BASE_URL}/dog-follow/${dogId}`, { method: "DELETE" });
 }
 
-export async function getFollowedRings(userId) {
-    return apiFetch(`${BASE_URL}/${userId}/ring-follow`);
+export async function getFollowedRings() {
+    return apiFetch(`${BASE_URL}/ring-follow`);
 }
 
-export async function followRing(userId, ringId) {
-    return apiFetch(`${BASE_URL}/${userId}/ring-follow/${ringId}`, { method: "POST" });
+export async function followRing(ringId) {
+    return apiFetch(`${BASE_URL}/ring-follow/${ringId}`, { method: "POST" });
 }
 
-export async function unfollowRing(userId, ringId) {
-    return apiFetch(`${BASE_URL}/${userId}/ring-follow/${ringId}`, { method: "DELETE" });
+export async function unfollowRing(ringId) {
+    return apiFetch(`${BASE_URL}/ring-follow/${ringId}`, { method: "DELETE" });
 }
