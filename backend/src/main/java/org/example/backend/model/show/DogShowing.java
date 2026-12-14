@@ -3,7 +3,6 @@ package org.example.backend.model.show;
 import jakarta.persistence.*;
 import org.example.backend.model.Judging;
 
-import java.time.Instant;
 import java.time.LocalTime;
 
 @Entity
@@ -15,8 +14,8 @@ public class DogShowing {
     private int id;
 
     private boolean absent;
-    private Instant plannedEntrance;
-    private Instant actualEntrance;
+    private LocalTime plannedEntrance;
+    private LocalTime actualEntrance;
 
     @ManyToOne
     @JoinColumn(name = "judging_block_id")
@@ -46,19 +45,19 @@ public class DogShowing {
         this.absent = absent;
     }
 
-    public Instant getPlannedEntrance() {
+    public LocalTime getPlannedEntrance() {
         return plannedEntrance;
     }
 
-    public void setPlannedEntrance(Instant plannedEntrance) {
+    public void setPlannedEntrance(LocalTime plannedEntrance) {
         this.plannedEntrance = plannedEntrance;
     }
 
-    public Instant getActualEntrance() {
+    public LocalTime getActualEntrance() {
         return actualEntrance;
     }
 
-    public void setActualEntrance(Instant actualEntrance) {
+    public void setActualEntrance(LocalTime actualEntrance) {
         this.actualEntrance = actualEntrance;
     }
 
