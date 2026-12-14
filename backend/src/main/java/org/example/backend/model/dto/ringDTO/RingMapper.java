@@ -103,6 +103,7 @@ public class RingMapper {
         return new RingDogDTO(
                 dog.getId(), entry.getId(), dog.getName(), entry.getCatalogueNumber(),
                 showing.getPlannedEntrance(), showing.getActualEntrance(),
+                showing.isAbsent(),
                 judgingMapper.toDTO(showing.getJudging()));
     }
 
