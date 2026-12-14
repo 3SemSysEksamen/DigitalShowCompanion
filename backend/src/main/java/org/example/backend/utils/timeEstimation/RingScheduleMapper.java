@@ -39,7 +39,9 @@ public class RingScheduleMapper {
                 .map(t -> LocalDateTime.of(ring.getShowDay().getShowDate(), t));
     }
 
-    /** Slået sammen Ring → blocks (efter sortOrder) → showings (efter catalogueNumber). */
+    /**
+     * Slået sammen Ring → blocks (efter sortOrder) → showings (efter catalogueNumber).
+     */
     private List<DogShowing> orderShowings(Ring ring, List<DogShowing> showings) {
         return showings.stream()
                 .sorted(Comparator
@@ -78,6 +80,7 @@ public class RingScheduleMapper {
         return planned != null ? Duration.between(ringStart.toLocalTime(), planned) : fallback;
     }
 
+
     private Duration actualOffset(DogShowing showing, LocalDateTime ringStart) {
         if (showing.getActualEntrance() != null) {
             return Duration.between(ringStart.toLocalTime(), showing.getActualEntrance());
@@ -88,4 +91,5 @@ public class RingScheduleMapper {
         }
         return null;
     }
+
 }

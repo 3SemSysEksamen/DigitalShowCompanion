@@ -31,6 +31,8 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
         }
     }
 
+    // Tastatur: Enter/mellemrum åbner hunden — men kun når selve rækken har fokus,
+    // ikke når fokus står på follow-knappen inde i rækken (keydown bobler op hertil).
     function handleKeyDown(event) {
         if (event.target !== event.currentTarget) return;
         if (event.key === 'Enter' || event.key === ' ') {
@@ -55,6 +57,7 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                 <div className="dog-row__details">
                     <p className="dog-row__name">{dog.name}</p>
 
+                    {/* NY -> tidsstempel som component */}
                     <div className="dog-row__status">
                         {isAbsent ? (
                             <span className="badge badge--absent">Ikke mødt</span>
@@ -73,15 +76,12 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                     </div>
 
                     <p className="dog-row__markers">
-                        {rosettes.map(award => (
-                            <Rosette key={award} type={award} size={40} />
-                        ))}
                         {dog.grade && <Badge type={dog.grade}>{dog.gradeLabel ?? dog.grade}</Badge>}
                         {dog.hasCk && <Badge type="CK">CK</Badge>}
-                        {textAwards.map(award => (
+                        {dog.awards?.filter(a => a !== 'CK').map(award => (
                             <Badge key={award} type={award} />
                         ))}
-                        <DogRowCritique critique={dog.critique} judgedAt={dog.judgedAt}>Kritik</DogRowCritique>
+                        <DogRowCritique critique={dog.critique} judgedAt={dog.judgedAt} />
                     </p>
                 </div>
             </div>
@@ -105,6 +105,7 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                     )}
                 </div>
             )}
+
         </li>
     );
 }

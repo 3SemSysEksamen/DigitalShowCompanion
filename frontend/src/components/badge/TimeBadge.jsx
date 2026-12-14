@@ -1,3 +1,4 @@
+// badge/TimeBadge.jsx
 import { formatClock } from '../../utils/time.js';
 
 // ISO datetime ("2026-11-07T12:10:00") or time ("12:10:00") -> "12:10"

@@ -3,7 +3,7 @@ import Dialog from './Dialog.jsx';
 export default function DogRowCritique({ critique, judgedAt }) {
     if (!critique) return null;
 
-    // Formatter tid hvis findes (fallback to "Ukendt tid" if missing)
+    // Format the time if it exists (fallback to "Ukendt tid" if missing)
     const displayTime = judgedAt
         ? new Date(judgedAt).toLocaleTimeString('da-DK', {
             hour: '2-digit',

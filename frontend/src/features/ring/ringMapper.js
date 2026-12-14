@@ -20,16 +20,16 @@ export function toRingDogRow(dog) {
         entryId: dog.entryId,
         catalogueNumber: dog.catalogueNumber,
         name: dog.name,
-        absent: Boolean(dog.absent),
+        absent: Boolean(dog.absent),                         // NEW
         grade: judging.grade ?? null,
         hasCk: Boolean(judging.hasCk || dog.hasCk),
-        classPlacement: judging.classPlacement ?? null,
-        sexPlacement: judging.sexPlacement ?? null,
+        classPlacement: judging.classPlacement ?? null,      // NEW
+        sexPlacement: judging.sexPlacement ?? null,          // NEW
         awards: dog.awards ?? [],
         critique: judging.critique ?? null,
         judgedAt: judging.judgedAt ?? null,
         plannedEntrance: formatTime(dog.plannedEntrance),
-        actualEntrance: formatTime(dog.actualEntrance),
+        actualEntrance: formatTime(dog.actualEntrance),      // NEW
     };
 }
 
