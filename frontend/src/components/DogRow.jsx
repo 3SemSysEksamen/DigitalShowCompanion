@@ -73,9 +73,6 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                     </div>
 
                     <p className="dog-row__markers">
-                        {rosettes.map(award => (
-                            <Rosette key={award} type={award} size={40} />
-                        ))}
                         {dog.grade && <Badge type={dog.grade}>{dog.gradeLabel ?? dog.grade}</Badge>}
                         {dog.hasCk && <Badge type="CK">CK</Badge>}
                         {textAwards.map(award => (
@@ -86,7 +83,7 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                 </div>
             </div>
 
-            {(showFollow || hasPlacement) && (
+            {(showFollow || hasPlacement || rosettes.length > 0) && (
                 <div className="dog-row__actions">
                     {showFollow && (
                         <FollowButton
@@ -97,8 +94,11 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                             }}
                         />
                     )}
-                    {hasPlacement && (
+                    {(hasPlacement || rosettes.length > 0) && (
                         <div className="dog-row__placements">
+                            {rosettes.map(award => (
+                                <Rosette key={award} type={award} size={40} />
+                            ))}
                             <PlacementBadge place={dog.classPlacement} />
                             <PlacementBadge place={dog.sexPlacement} label={`BIK ${dog.sexPlacement}`} />
                         </div>

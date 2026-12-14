@@ -535,6 +535,7 @@ a.navbar__brand {
 /* Klasse- og BIK-placering under Følg-knappen */
 .dog-row__placements {
   display: flex;
+  align-items: center;   /* rosetter (højere) og placeringskort flugter midt på */
   gap: 6px;
 }
 
