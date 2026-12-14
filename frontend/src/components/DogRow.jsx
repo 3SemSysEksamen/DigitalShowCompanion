@@ -3,13 +3,14 @@ import FollowButton from './FollowButton';
 import TimeBadge from './badge/TimeBadge.jsx';
 import DogRowCritique from './DogRowCritique.jsx';
 import { useShowDayId } from '../context/ShowDayContext.jsx';
+import PlacementBadge from './badge/PlacementBadge.jsx';
 
 export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
     const showFollow = Boolean(onToggleFollow);
     const isJudged = Boolean(dog.grade || dog.judgedAt);
     const showDayId = useShowDayId();
     const dogId = dog.id ?? dog.dogId;
-
+    const isAbsent = Boolean(dog.absent);
     const canNavigate = Boolean(dogId);
 
     const critique = dog.critique ?? dog.judging?.critique ?? null;
@@ -48,27 +49,32 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                     <p className="dog-row__name">{dog.name}</p>
 
                     <div className="dog-row__status">
-                        <TimeBadge
-                            planned={dog.plannedEntrance}
-                            estimated={estimate?.estimatedEntrance}
-                            isJudged={isJudged}
-                            judgedAt={judgedAt}
-                        />
-                        {!isJudged && <span className="text-muted"> · Ej bedømt endnu</span>}
-                    </div>
-
-                    <div className="dog-row__markers">
-                        {dog.grade && <Badge type={dog.grade} />}
-                        {dog.hasCk && <Badge type="CK" />}
-                        {dog.awards?.filter((a) => a !== 'CK').map((award) => (
-                            <Badge key={award} type={award} />
-                        ))}
-
-                        {/* Using the new, purpose-built component */}
-                        {critique && (
-                            <DogRowCritique critique={critique} judgedAt={judgedAt} />
+                        {isAbsent ? (
+                            <span className="badge badge--absent">Ikke mødt</span>
+                        ) : (
+                            <>
+                                <TimeBadge
+                                    planned={dog.plannedEntrance}
+                                    estimated={estimate?.estimatedEntrance}
+                                    actual={dog.actualEntrance}
+                                    isJudged={isJudged}
+                                    judgedAt={dog.judgedAt}
+                                />
+                                {!isJudged && <span className="text-muted"> · Ej bedømt endnu</span>}
+                            </>
                         )}
                     </div>
+
+                    <p className="dog-row__markers">
+                        <PlacementBadge place={dog.classPlacement} /> -
+                        <PlacementBadge place={dog.sexPlacement} label={`BIK ${dog.sexPlacement}`} />
+                        {dog.grade && <Badge type={dog.grade}>{dog.gradeLabel ?? dog.grade}</Badge>}
+                        {dog.hasCk && <Badge type="CK">CK</Badge>}
+                        {dog.awards?.filter(a => a !== 'CK').map(award => (
+                            <Badge key={award} type={award} />
+                        ))}
+                        <DogRowCritique critique={dog.critique} judgedAt={dog.judgedAt}>Kritik</DogRowCritique>
+                    </p>
                 </div>
             </div>
 

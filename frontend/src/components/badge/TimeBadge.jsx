@@ -1,61 +1,57 @@
 import { formatClock } from '../../utils/time.js';
 
-export default function TimeBadge({ planned, estimated, isJudged, judgedAt, className = '' }) {
-    // 1. Bedømt
-    if (isJudged) {
-        if (!judgedAt) return null;
-        let displayJudged = judgedAt;
-        if (judgedAt.includes('T')) {
-            displayJudged = judgedAt.split('T')[1].slice(0, 5);
-        } else {
-            displayJudged = formatClock(judgedAt);
-        }
+// ISO datetime ("2026-11-07T12:10:00") or time ("12:10:00") -> "12:10"
+const toClock = (value) => {
+    if (!value) return null;
+    return value.includes('T') ? value.split('T')[1].slice(0, 5) : formatClock(value);
+};
 
+const toMinutes = (hhmm) => {
+    if (!hhmm) return null;
+    const [h, m] = hhmm.split(':').map(Number);
+    return h * 60 + m;
+};
+
+// Positive = late, negative = ahead, 0 = on time (or unknown)
+function shiftInMinutes(planned, actual) {
+    const p = toMinutes(planned);
+    const a = toMinutes(actual);
+    return p == null || a == null ? 0 : a - p;
+}
+
+function Shifted({ planned, actual, delta }) {
+    return (
+        <>
+            Kl <s>{planned}</s> <span className={delta > 0 ? 'text-red' : 'text-green'}>{actual}</span>
+        </>
+    );
+}
+
+export default function TimeBadge({ planned, estimated, actual, isJudged, judgedAt, className = '' }) {
+    const cls = `time-badge text-muted ${className}`.trim();
+    const displayPlanned = toClock(planned);
+    const displayActual = toClock(isJudged ? actual : estimated);
+    const delta = shiftInMinutes(displayPlanned, displayActual);
+
+    // Judged, but we don't know when the dog entered: fall back to when it was judged
+    if (isJudged && (!displayActual || !displayPlanned)) {
+        const judgedTime = toClock(judgedAt);
+        if (!judgedTime) return null;
         return (
-            <span className={`time-badge text-muted ${className}`.trim()}>
-                Bedømt kl <time dateTime={judgedAt}>{displayJudged}</time>
+            <span className={cls}>
+                Bedømt kl <time dateTime={judgedAt}>{judgedTime}</time>
             </span>
         );
     }
 
-    // 2. Ingen planned tid
-    if (!planned) return null;
+    if (!displayPlanned) return null;
 
-    const toMinutes = (hhmm) => {
-        if (!hhmm) return null;
-        const [h, m] = hhmm.split(':').map(Number);
-        return h * 60 + m;
-    };
-
-    const displayPlanned = formatClock(planned);
-    const displayEstimated = estimated ? formatClock(estimated) : null;
-
-    const plannedMin = toMinutes(displayPlanned);
-    const estimatedMin = toMinutes(displayEstimated);
-    const delta = (plannedMin != null && estimatedMin != null) ? estimatedMin - plannedMin : 0;
-
-    const isDelayed = delta >= 1;   // minute resolution, so 30 s thresholds are meaningless
-    const isAhead   = delta <= -1;
-    if (isDelayed) {
-        return (
-            <span className={`time-badge text-muted ${className}`.trim()}>
-            Kl <s>{displayPlanned}</s> <span className="text-red">{displayEstimated}</span>
-        </span>
-        );
-    }
-
-    if (isAhead) {
-        return (
-            <span className={`time-badge text-muted ${className}`.trim()}>
-            Kl <s>{displayPlanned}</s> <span className="text-green">{displayEstimated}</span>
-        </span>
-        );
-    }
-
-    // 4. Default
     return (
-        <span className={`time-badge text-muted ${className}`.trim()}>
-            Kl {displayPlanned}
+        <span className={cls}>
+            {delta !== 0
+                ? <Shifted planned={displayPlanned} actual={displayActual} delta={delta} />
+                : <>Kl {displayPlanned}</>}
+            {isJudged && ' · Bedømt'}
         </span>
     );
 }
