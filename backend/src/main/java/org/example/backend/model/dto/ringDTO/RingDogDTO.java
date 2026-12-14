@@ -3,9 +3,9 @@ package org.example.backend.model.dto.ringDTO;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import org.example.backend.model.dto.judgingDTO.JudgingDTO;
 
-import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.List;
+
+
 public record RingDogDTO(
         int dogId,
         int entryId,
@@ -13,6 +13,6 @@ public record RingDogDTO(
         Integer catalogueNumber,
         LocalTime plannedEntrance,
         LocalTime actualEntrance,
-        boolean absent,                
+        boolean absent,
         @JsonUnwrapped JudgingDTO judging
 ) {}
