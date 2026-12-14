@@ -3,8 +3,7 @@ import GroupBySex from './GroupBySex.jsx';
 const SEXES = ['M', 'F'];
 const classesForSex = (breed, sex) => breed.classes.filter(c => c.sex === sex);
 
-export default function BreedSection({ breed, ringStart, estimatesByEntryId, followedIds,
-                                         onToggleFollow }) {
+export default function BreedSection({ breed, ringStart }) {
     return (
         <section className="breed-section">
             <header className="breed-section__header">
@@ -19,9 +18,6 @@ export default function BreedSection({ breed, ringStart, estimatesByEntryId, fol
                         sex={sex}
                         classes={classes}
                         ringStart={ringStart}
-                        estimatesByEntryId={estimatesByEntryId}
-                        followedIds={followedIds}            // <-- NYT
-                        onToggleFollow={onToggleFollow}      // <-- NYT
                     />
                 );
             })}

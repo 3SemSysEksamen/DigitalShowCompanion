@@ -8,10 +8,10 @@ import java.time.LocalTime;
 import java.util.List;
 public record RingDogDTO(
         int dogId,
+        int entryId,          
         String name,
         Integer catalogueNumber,
         LocalTime plannedEntrance,
         LocalTime actualEntrance,
-        @JsonUnwrapped
-        JudgingDTO judging
+        @JsonUnwrapped JudgingDTO judging
 ) {}
