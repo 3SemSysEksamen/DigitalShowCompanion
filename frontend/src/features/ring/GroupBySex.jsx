@@ -2,7 +2,8 @@ import ClassAccordion from "./ClassAccordion.jsx";
 
 const SEX_LABEL = { M: 'Hanner', F: 'Tæver' };
 
-export default function GroupBySex({ sex, classes, ringStart, estimatesByEntryId }) {
+export default function GroupBySex({ sex, classes, ringStart, estimatesByEntryId, followedIds,
+                                       onToggleFollow }) {
     return (
         <section className="sex-group">
             <h3 className="sex-divider">{SEX_LABEL[sex]}</h3>
@@ -12,6 +13,8 @@ export default function GroupBySex({ sex, classes, ringStart, estimatesByEntryId
                     ringClass={ringClass}
                     ringStart={ringStart}
                     estimatesByEntryId={estimatesByEntryId}
+                    followedIds={followedIds}            // <-- NYT
+                    onToggleFollow={onToggleFollow}      // <-- NYT
                 />
             ))}
         </section>

@@ -25,9 +25,7 @@ import org.example.backend.seed.SeedRun.DogSeed;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.time.*;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -56,6 +54,7 @@ class ShowBuilder {
 
     private static final Logger log = LoggerFactory.getLogger(ShowBuilder.class);
 
+    private static final ZoneId ZONE = ZoneId.of("Europe/Copenhagen");
     private static final int MINUTES_PER_DOG = 3;
     private static final int BIK_MINUTES = 2;
     private static final int BIR_MINUTES = 3;
@@ -411,8 +410,7 @@ class ShowBuilder {
             Breed traineeBreed = (r == aspirantRing || r == elevRing) ? ringParts.get(r).get(0).breed : null;
             StaffRole traineeRole = r == aspirantRing ? StaffRole.aspirant : StaffRole.elev;
 
-            LocalTime clock = RING_START;
-            int sortOrder = 1;
+            ZonedDateTime clock = ZonedDateTime.of(day.getShowDate(), RING_START, ZONE);            int sortOrder = 1;
             for (BreedPart part : ringParts.get(r)) {
                 for (Sex sex : List.of(Sex.M, Sex.F)) {
                     boolean anyInSex = false;
@@ -431,7 +429,7 @@ class ShowBuilder {
                         block.setSex(sex);
                         block.setDogClass(cls);
                         block.setGradeScale(cls.scale());
-                        block.setPlannedStart(clock);
+                        block.setPlannedStart(clock.toInstant());
                         run.em.persist(block);
 
                         StaffAssignment judgeAssignment = assign(judge, StaffRole.dommer, day, block);
@@ -444,7 +442,7 @@ class ShowBuilder {
                             DogShowing showing = new DogShowing();
                             showing.setEntry(e.entry);
                             showing.setJudgingBlock(block);
-                            showing.setPlannedEntrance(clock);
+                            showing.setPlannedEntrance(clock.toInstant());
                             showing.setAbsent(false);
                             run.em.persist(showing);
                             e.showing = showing;
@@ -487,17 +485,19 @@ class ShowBuilder {
             blocks.sort(Comparator.comparingInt(JudgingBlock::getSortOrder));
             int delay = random.nextInt(6);
             for (JudgingBlock b : blocks) {
-                delay = Math.max(-5, delay + random.nextInt(5) - 1);
-                LocalTime actual = b.getPlannedStart().plusMinutes(delay);
+                // Cap drift. Var en time før.
+                delay = Math.max(-5, Math.min(30, delay + random.nextInt(5) - 1));
+                Instant actual = b.getPlannedStart().plus(Duration.ofMinutes(delay));
                 b.setActualStart(actual);
-                LocalTime t = actual;
+
+                Instant t = actual;
                 for (EntrySeed e : byBlock.get(b)) {
                     if (random.nextDouble() < absentRate) {
                         e.showing.setAbsent(true);
                         continue;
                     }
                     e.showing.setActualEntrance(t);
-                    t = t.plusMinutes(MINUTES_PER_DOG - 1 + random.nextInt(3));
+                    t = t.plus(Duration.ofMinutes(MINUTES_PER_DOG - 1 + random.nextInt(3)));
                 }
             }
         }
@@ -643,7 +643,7 @@ class ShowBuilder {
         j.setHasCk(e.ck);
         j.setSexPlacement(e.sexPlacement);
         j.setCritique(critiqueFor(e));
-        j.setJudgedAt(LocalDateTime.of(e.day.getShowDate(), e.showing.getActualEntrance().plusMinutes(2)));
+        j.setJudgedAt(e.showing.getActualEntrance().plus(Duration.ofMinutes(2)));
         for (AwardType t : e.awards) {
             Award a = new Award();
             a.setAwardType(t);

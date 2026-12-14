@@ -1,6 +1,7 @@
 import Badge from './Badge';
 import FollowButton from './FollowButton';
 import TimeBadge from './badge/TimeBadge.jsx';
+import DogRowCritique from './DogRowCritique.jsx';
 import { useShowDayId } from '../context/ShowDayContext.jsx';
 
 export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
@@ -9,9 +10,10 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
     const showDayId = useShowDayId();
     const dogId = dog.id ?? dog.dogId;
 
-    // Rækken er klikbar hvis vi har et dogId.
-    // Hvis vi er på en showday, går vi til den specifikke dag. Ellers til den globale profil.
     const canNavigate = Boolean(dogId);
+
+    const critique = dog.critique ?? dog.judging?.critique ?? null;
+    const judgedAt = dog.judgedAt ?? dog.judging?.judgedAt ?? null;
 
     function goToDog() {
         if (showDayId) {
@@ -21,12 +23,10 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
         }
     }
 
-    // Tastatur: Enter/mellemrum åbner hunden — men kun når selve rækken har fokus,
-    // ikke når fokus står på follow-knappen inde i rækken (keydown bobler op hertil).
     function handleKeyDown(event) {
         if (event.target !== event.currentTarget) return;
         if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault(); // undgå at mellemrum scroller siden
+            event.preventDefault();
             goToDog();
         }
     }
@@ -47,28 +47,28 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                 <div className="dog-row__details">
                     <p className="dog-row__name">{dog.name}</p>
 
-                    {/* NY -> tidsstempel som component */}
                     <div className="dog-row__status">
                         <TimeBadge
                             planned={dog.plannedEntrance}
                             estimated={estimate?.estimatedEntrance}
                             isJudged={isJudged}
-                            judgedAt={dog.judgedAt}
+                            judgedAt={judgedAt}
                         />
                         {!isJudged && <span className="text-muted"> · Ej bedømt endnu</span>}
                     </div>
 
-                    <p className="dog-row__markers">
-                        {dog.grade && <Badge type={dog.grade}>{dog.gradeLabel ?? dog.grade}</Badge>}
-                        {dog.hasCk && <Badge type="CK">CK</Badge>}
-
-                        {/* NYT: Render eventuelle andre præmieringer fra awards-arrayet */}
-                        {dog.awards?.filter(a => a !== 'CK').map(award => (
+                    <div className="dog-row__markers">
+                        {dog.grade && <Badge type={dog.grade} />}
+                        {dog.hasCk && <Badge type="CK" />}
+                        {dog.awards?.filter((a) => a !== 'CK').map((award) => (
                             <Badge key={award} type={award} />
                         ))}
 
-                        {dog.critique && <span className="marker-critique">Kritik</span>}
-                    </p>
+                        {/* Using the new, purpose-built component */}
+                        {critique && (
+                            <DogRowCritique critique={critique} judgedAt={judgedAt} />
+                        )}
+                    </div>
                 </div>
             </div>
 
@@ -77,14 +77,12 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                     <FollowButton
                         isFollowing={isFollowing}
                         onClick={(event) => {
-                            // Stop klikket her, så rækkens onClick ikke også navigerer væk.
                             event.stopPropagation();
-                            onToggleFollow(dog.id);
+                            onToggleFollow(dogId);
                         }}
                     />
                 </div>
             )}
-
         </li>
     );
 }

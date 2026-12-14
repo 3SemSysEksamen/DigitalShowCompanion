@@ -1,4 +1,6 @@
-// useShowName.js
+import { useState, useEffect } from 'react';
+import { apiFetch} from "../api/ApiFetch.js";
+
 export function useShowName(showDayId) {
     const [name, setName] = useState(null);
 
