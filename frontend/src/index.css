@@ -135,13 +135,6 @@ a.navbar__brand {
 
 /* Red brand dot before the wordmark */
 .navbar__brand::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(153, 0, 46, 0.22);
-  flex-shrink: 0;
 }
 
 /* Secondary wordmark — lighter weight, muted white */
@@ -166,6 +159,17 @@ a.navbar__brand {
 .navbar--contextual .navbar__brand-sub {
   color: var(--color-text-muted);
   border-left-color: var(--color-border);
+}
+
+.navbar--contextual .navbar__brand::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(153, 0, 46, 0.22);
+  flex-shrink: 0;
+}
 }
 
 /* Mobile: hide the sub-wordmark so it doesn't crowd the bar */
@@ -1907,7 +1911,6 @@ a.navbar__brand {
    30. RESPONSIVE — Mobile (≤ 768px)
    ========================================= */
 @media (max-width: 768px) {
-  /* Navbar wraps: brand + actions top row, search full width below */
   .navbar {
     height: auto;
     min-height: 64px;
