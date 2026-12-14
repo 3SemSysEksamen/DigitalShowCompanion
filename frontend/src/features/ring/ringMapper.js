@@ -29,7 +29,7 @@ export function toRingDogRow(dog) {
         critique: judging.critique ?? null,
         judgedAt: judging.judgedAt ?? null,
         plannedEntrance: formatTime(dog.plannedEntrance),
-        actualEntrance: formatTime(dog.actualEntrance),      // NEW
+        actualEntrance: formatTime(dog.actualEntrance),
     };
 }
 
