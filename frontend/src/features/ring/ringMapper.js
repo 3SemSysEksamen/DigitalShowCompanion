@@ -17,15 +17,19 @@ export function toRingDogRow(dog) {
 
     return {
         id: dog.id ?? dog.dogId,
-        entryId: dog.entryId,            // nøglen til estimaterne
+        entryId: dog.entryId,
         catalogueNumber: dog.catalogueNumber,
         name: dog.name,
+        absent: Boolean(dog.absent),
         grade: judging.grade ?? null,
         hasCk: Boolean(judging.hasCk || dog.hasCk),
+        classPlacement: judging.classPlacement ?? null,
+        sexPlacement: judging.sexPlacement ?? null,
         awards: dog.awards ?? [],
         critique: judging.critique ?? null,
         judgedAt: judging.judgedAt ?? null,
         plannedEntrance: formatTime(dog.plannedEntrance),
+        actualEntrance: formatTime(dog.actualEntrance),      // NEW
     };
 }
 
