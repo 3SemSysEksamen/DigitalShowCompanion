@@ -1,111 +1,1489 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --color-bg-main: #d1cdc7;
+  --color-bg-card: #ffffff;
+  --color-primary: #8b2c2b;
+  --color-primary-hover: #6b2221;
+  --color-text-main: #222222;
+  --color-text-muted: #666666;
+  --color-border: #cccccc;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
+  background-color: var(--color-bg-main);
+  font-family: var(--font-family), sans-serif;
+  color: var(--color-text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* =========================================
+   2. LAYOUT & CONTAINERS
+   ========================================= */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+/* =========================================
+   NAVBAR
+   ========================================= */
+.navbar--contextual {
+  background-color: var(--color-bg-main); /* Lidt mørkere/anderledes end topbaren */
+  padding: 10px 20px;
+  margin-bottom: 30px; /* Luft ned til indholdet */
+  border-bottom: 2px solid var(--color-primary); /* Markerer at man er "inde" i et show */
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+.navbar--contextual .navbar__brand {
+  font-size: 1.2rem;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
+.navbar--contextual .navbar__link {
+  font-size: 0.9rem;
+}
+.navbar {
+  background-color: var(--color-bg-card);
+  height: 70px;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 20px;
+}
+
+/* Ingen luft mellem de to navbars, når den kontekstuelle vises */
+.navbar:has(+ .navbar--contextual) {
+  margin-bottom: 0;
+}
+
+.navbar__brand {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.navbar__search {
+  flex: 1; /* midtfor */
+  max-width: 400px;
+  margin: 0 1rem;
+}
+
+.search-bar {
+  position: relative; /* Dropdown positioning - VIGTIG */
+  width: 100%;
+}
+
+.search-bar__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  /* background, border, z-index etc. */
+}
+
+/* =========================================
+   NAVBAR ACTIVE STATES
+   ========================================= */
+.navbar__link--active {
+  background-color: rgba(0, 0, 0, 0.05);
   border-radius: 4px;
-  color: var(--text-h);
+  padding: 6px 12px;
+  margin: -6px -12px; /* Trækker paddingen tilbage, så det ikke skubber de andre links */
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
+/* Gør det lidt tydeligere på den kontekstuelle bar, hvis det er nødvendigt */
+.navbar--contextual .navbar__link--active {
+  background-color: rgba(255, 255, 255, 0.6); /* Hvidlig baggrund i stedet */
+  font-weight: 600;
+}
+
+/* =========================================
+   3. TYPOGRAPHY
+   ========================================= */
+h1 { font-size: 2rem; margin-bottom: 5px; }
+h2 { font-size: 1.5rem; margin-bottom: 10px; }
+h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; }
+
+.text-muted { color: var(--color-text-muted); font-size: 0.9rem; }
+
+/* =========================================
+   4. COMPONENTS: BUTTONS & BADGES
+   ========================================= */
+.btn {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn--outline {
+  background-color: white;
+  color: var(--color-text-main);
+  border: 1px solid var(--color-border);
+}
+
+.btn--outline:hover {
+  background-color: #f0f0f0;
+}
+
+/* Fejlbesked: se components/ErrorMessage.jsx */
+.error-message {
+  background-color: var(--color-bg-card);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.error-message__title {
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.error-message__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.badge--light {
+  background-color: white;
+  color: var(--color-text-main);
+  border: 1px solid var(--color-border);
+}
+
+.badge--primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* =========================================
+   5. RING PAGE
+   ========================================= */
+.ring-header {
+  margin-bottom: 30px;
+}
+
+.ring-header__meta {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.breed-section {
+  margin-bottom: 40px;
+}
+
+.breed-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.sex-divider {
+  margin: 20px 0 10px 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* =========================================
+   6. ACCORDION COMPONENT
+   ========================================= */
+.accordion {
+  background-color: var(--color-bg-card);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.accordion__header {
+  width: 100%;
+  background: none;
+  border: none; /* Vigtigt */
+  padding: 15px;
+  display: flex;
+  justify-content: space-between; /* Dette skubber chevron til højre */
+  align-items: center;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.accordion__header:hover {
+  background-color: #f9f9f9;
+}
+
+.accordion__chevron {
+  transition: transform 0.2s;
+}
+
+.accordion__chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.accordion__body {
+  padding: 0 15px 15px 15px;
+  border-top: 1px solid #eeeeee;
+}
+
+.accordion__header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.accordion__trailing-text {
+  font-weight: normal;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* =========================================
+   7. DOG ROWS
+   ========================================= */
+.dog-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* mobile friendly */
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.dog-row:last-child {
+  border-bottom: none;
+}
+
+.dog-row__info {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.dog-row__cat-num {
+  font-weight: bold;
+  font-size: 1.1rem;
+  min-width: 40px;
+}
+
+.dog-row__name {
+  font-weight: 600;
+}
+
+.dog-row__markers {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 0.8rem;
+}
+
+.marker-grade { color: var(--color-primary); font-weight: bold; }
+.marker-ck { color: var(--color-primary); font-weight: bold; }
+.marker-critique { color: var(--color-text-muted); }
+
+.dog-row__actions {
+  margin-left: auto; /* knappen er altid til højre */
+}
+
+/* Hele rækken fører til hundesiden */
+.dog-row--clickable {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dog-row--clickable:hover {
+  background-color: #f6f4f1;
+}
+
+.dog-row--clickable:hover .dog-row__name {
+  color: var(--color-primary);
+}
+
+.dog-row--clickable:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   8. NAVBAR ADDITIONS
+   ========================================= */
+.navbar__list {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.navbar__link {
+  text-decoration: none;
+  color: var(--color-text-main);
+  font-size: 0.95rem;
+}
+
+.navbar__link:hover {
+  color: var(--color-primary);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar__username {
+  display: flex;
+  align-items: center;
+}
+/* =========================================
+   8.1 SearchBar
+   ========================================= */
+
+/* Skjuler et element visuelt, men skærmlæsere kan stadig læse det */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.search-bar {
+  position: relative;          /* dropdown placeres i forhold til denne */
+  width: 100%;
+  max-width: 320px;
+}
+
+.search-bar__input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-card);
+  color: var(--color-text-main);
+  font: inherit;
+}
+
+.search-bar__input:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.search-bar__input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.search-bar__dropdown {
+  position: absolute;
+  top: calc(100% + 4px);       /* lige under feltet */
+  left: 0;
+  right: 0;
+  z-index: 100;                /* ligger oven på siden */
+  max-height: 360px;
+  overflow-y: auto;            /* scroll hvis mange forslag */
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.search-bar__item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  color: var(--color-text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-bar__item:hover,
+.search-bar__item:focus {
+  background: #f2f2f2;
+}
+
+.search-bar__type {
+  min-width: 52px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.search-bar__empty {
+  padding: 8px 12px;
+  color: var(--color-text-muted);
+}
+
+/* =========================================
+   9. DKK BADGES
+   ========================================= */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.badge--very-promising { background-color: #f6aacc; color: white; } /* Pastel Pink */
+.badge--promising { background-color: #acd2ef; color: white; } /* Baby Blå */
+.badge--less-promising { background-color: #e3d1a8; color: white; } /* Gul - samme som sufficient */
+.badge--excellent { background-color: #e38e8e; color: white; } /* Rød */
+.badge--very-good { background-color: #7ca1c7; color: white; } /* Blå */
+.badge--good { background-color: #96c099; color: white; } /* Grøn */
+.badge--sufficient { background-color: #e3d1a8; color: #222; } /* Gul */
+.badge--ck { background-color: #e0e0e0; color: #222; border: 1px solid #bdbdbd; } /* Sølv/Grå */
+.badge--default { background-color: #9e9e9e; color: white; }
+
+/* =========================================
+   10. RING CARDS & GRID
+   ========================================= */
+
+.ring-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.ring-card {
+  background-color: var(--color-bg-card);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+}
+
+
+.ring-card__actions {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: max-content;
+  z-index: 1;
+}
+
+.ring-card__actions .follow-button {
+  display: inline-flex;
+  width: auto;
+  white-space: nowrap;
+}
+
+
+.ring-card__location-badge {
+  background-color: rgba(128, 128, 128, 0.35);
+  color: #222222;
+  font-size: 0.7rem;
+  font-weight: 600;
   padding: 4px 8px;
-  background: var(--code-bg);
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+
+.ring-card__header {
+  margin-top: 0;
+  margin-bottom: 15px;
+  max-width: calc(100% - 130px);
+}
+
+.ring-card__title {
+  font-size: 2rem;
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+.ring-card__start {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+
+.ring-card__breed-list {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+  color: var(--color-text-muted);
+}
+
+.ring-card__breed-list li {
+  margin-bottom: 5px;
+}
+
+
+.ring-card__btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+
+/* =========================================
+   11. MISC
+   ========================================= */
+.breed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px; /* større gap */
+  padding: 20px 0;
+}
+
+/* =========================================
+   12. BREED CARDS
+   ========================================= */
+.breed-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+}
+
+.breed-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.breed-card__image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 4px;
+  background-color: #e0e0e0; /* Fallback farve hvis foto mangler */
+  margin-bottom: 10px;
+}
+
+.breed-card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.breed-card__desc {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: 15px;
+  flex-grow: 1; /* Ringe er i bunden af kortet */
+  line-height: 1.4;
+}
+
+.breed-card__rings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;       /* browsers tilføjer default left-padding til ULs */
+  margin: 0;
+}
+
+/* =========================================
+   13. RING BADGES
+   ========================================= */
+.ring-badge {
+  display: inline-block;
+  background-color: #333333; /* mørk grå fra wireframe, skal rettes */
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   14. RING LIST PAGE
+   ========================================= */
+
+.ring-list__date {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-top: -10px;
+  margin-bottom: 24px;
+}
+
+.ring-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.ring-filters__button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: white;
+  color: var(--color-text-main);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.ring-filters__button:hover {
+  background-color: #f2f2f2;
+}
+
+.ring-filters__button--active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.ring-filters__button--active:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.ring-filters__clear:hover {
+  background-color: #f2f2f2;
+}
+
+
+/* =========================================
+   15. TABS
+   ========================================= */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tabs__tab {
+  background-color: white;
+  color: var(--color-text-main);
+  border: 1px solid var(--color-border);
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.tabs__tab--active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.tabs__tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   16. DOG CARDS & GRID
+   ========================================= */
+.dog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.dog-card {
+  position: relative;
+  background-color: var(--color-bg-card);
+  border: 5px solid var(--color-border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.dog-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.dog-card--male { border-color: #3E6DB8; }               /* Blå = han */
+.dog-card--female { border-color: var(--color-primary); } /* Rød = tæve */
+
+.dog-card__image {
+  width: 75%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #e0e0e0;
+  margin-bottom: 12px;
+}
+
+.dog-card__image--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  width: 75%; /* Matcher .dog-card__image */
+  aspect-ratio: 4 / 3;
+  background-color: #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.dog-card__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.dog-card__cat-num {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.dog-card__detail { line-height: 1.2; }
+
+.dog-card__muted { color: var(--color-text-muted); font-size: 0.85rem; }
+
+.status-badge {
+  margin-top: 16px;
+  padding: 6px 20px;
+  border-radius: 6px;
+  background-color: #b3b3b3;
+  color: white;
+  text-transform: uppercase;
+}
+
+.status-badge--judged { background-color: #96c099; }
+
+.dog-card__certificates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.dog-card__follow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.dog-card--clickable {
+  cursor: pointer; transition: box-shadow 0.2s;
+}
+
+.dog-card--clickable:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.dog-card--clickable { cursor: pointer; }
+.dog-card--clickable:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+
+.followed-page__section {
+  margin-bottom: 30px;
+}
+
+/* Aktive hunde: visuelt adskilt med baggrund og kant */
+.followed-page__section--active {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 6px;
+  padding: 15px 20px 20px 20px;
+}
+
+.followed-page__heading {
+  margin: 10px 0 15px 0;
+}
+
+
+/* =========================================
+   17. FOLLOW BUTTON
+   ========================================= */
+
+.follow-button {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+/* =========================================
+   SHOWS PAGE
+   ========================================= */
+.shows-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin: 20px 0 16px;
+}
+
+.shows-page__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.shows-page__filter select {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-bg-card);
+}
+
+/* Tabel */
+.show-table__wrapper {
+  overflow-x: auto;       /* scroll sidelæns på små skærme */
+  background-color: var(--color-bg-card);
+  border-radius: 8px;
+}
+
+.show-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.show-table th,
+.show-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  max-width: 200px;
+  vertical-align: top;
+}
+
+/* Dato og knap må aldrig deles */
+.show-table__date,
+.show-table td:last-child {
+  white-space: nowrap;
+}
+
+.show-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.show-table tbody tr:hover { background-color: #f7f6f3; }
+
+.show-table__date { color: var(--color-primary); font-weight: 600; }
+
+/* Sideskift */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Skjult for øjet, men læses af skærmlæsere */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* =========================================
+   SHOW DETAILS PAGE
+   ========================================= */
+.show-details { display: flex; flex-direction: column; gap: 24px; }
+
+.show-details__section {
+  background-color: var(--color-bg-card);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.show-details__back { font-size: 0.9rem; }
+
+/* Billede med titel */
+.show-hero {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 6;
+  min-height: 220px;
+  max-height: 420px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #2e395a center / cover no-repeat;
+  /* senere: background-image: url("/show-hero.jpg"); */
+}
+
+.show-hero__text {
+  width: 100%;
+  padding: 16px 20px;
+  background-color: rgba(20, 24, 40, 0.65);
+  color: white;
+}
+
+.show-hero__text h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; }
+.show-hero__kicker { font-weight: 600; font-size: 0.9rem; }
+
+.show-details__layout {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 48px;
+}
+
+.show-details__main {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Katalogboks */
+.catalogue-box {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: var(--color-bg-card);
+}
+
+.catalogue-box__toggle { width: 100%; min-height: 48px; font-size: 1rem; font-weight: 600; }
+.catalogue-box__panel { display: flex; flex-direction: column; gap: 8px; }
+.catalogue-box__step { margin: 4px 0 0; font-size: 0.85rem; font-weight: 600; }
+.catalogue-box__days { display: flex; gap: 8px; }
+.catalogue-box__days .tabs__tab { flex: 1; min-height: 44px; }
+
+.catalogue-box__link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.catalogue-box__link:hover { border-color: var(--color-primary); }
+
+
+.show-details__post + .show-details__post { margin-top: 16px; }
+
+/* Dagens program */
+.program + .program { margin-top: 16px; }
+.program__list { list-style: none; padding: 0; margin: 0; }
+.program__item {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+}
+.program__time {
+  flex: 0 0 56px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Faciliteter */
+.facility-list { padding-left: 20px; margin: 8px 0 16px; }
+.facility-list li + li { margin-top: 4px; }
+
+.show-details__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+}
+
+.show-details__facts dt { font-weight: 600; }
+
+/* =========================================
+   6. BREED PAGE
+   ========================================= */
+.breed-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.breed-header__image {
+  width: 320px;
+  max-width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.breed-header__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breed-header__info h1 {
+  margin: 0;
+}
+
+.breed-header__link {
+  color: inherit;
+  font-weight: 600;
+}
+
+.dog-row__status {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+/* Afstand under beskrivelsen */
+.breed-header__description {
+  margin: 8px 0 16px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Afstand til linket nederst */
+.breed-header__link-wrapper {
+  margin-top: 16px;
+}
+
+/* Gør linket tydeligt som en handling */
+.breed-header__link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.breed-header__link:hover {
+  text-decoration: underline;
+}
+/* =========================================
+   18. PROFILE & DOG PAGE
+   ========================================= */
+.profile {
+  background-color: var(--color-bg-card);
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+.profile h3 {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dog-page img {
+  max-width: 300px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.dog-page__critique {
+  margin: 10px;
+  border-block: solid;
+  writing-mode: horizontal-tb;
+}
+/* =========================================
+   DOG HISTORY (Global View)
+   ========================================= */
+.dog-history {
+  margin-top: 24px;
+}
+
+.dog-history h3 {
+  margin-bottom: 16px;
+}
+
+.dog-history__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Lidt luft mellem rækkerne */
+}
+
+.dog-history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dog-history-row:last-child {
+  border-bottom: none;
+}
+
+.dog-history-row__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dog-history-row__class {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.dog-history-row__judge {
+  font-size: 0.85rem;
+}
+
+.dog-history-row__result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dog-history-row__action {
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--color-border);
+}
+
+/* Gør knappen i historikken mindre (da den står i en tættere række) */
+.dog-history-row__action .btn {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+/* =========================================
+   DOG PAGE ACTIONS (View 1)
+   ========================================= */
+.dog-page__actions {
+  margin: 16px 0;
+}
+
+/* =========================================
+    TIME BADGES
+   ========================================= */
+
+.text-red {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.time-badge s {
+  margin-right: 4px;
+  text-decoration-color: var(--color-primary);
+}
+/* Sikr at TimeBadge i ring cards ikke skubber layoutet */
+.ring-card__start .time-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  margin-bottom: 4px;
+}
+/* =========================================
+   DEFINITION LIST
+   ========================================= */
+.definition-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  margin: 12px 0;
+}
+
+.definition-list dt { font-weight: 600; }
+.definition-list dd { margin: 0; }
+
+/* =========================================
+   DIALOG (native <dialog>)
+   ========================================= */
+.dialog[open] {
+  /* RETTET: Gendan browserens auto-centrering, som * { margin: 0 } ødelagde */
+  margin: auto;
+
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-bg-card);
+  color: var(--color-text-main);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  width: min(600px, 90vw);
+  max-height: 85vh;
+
+  /* Tilføj dette for at sikre, at indholdet ikke flyder ud over kanten */
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog::backdrop {
+  background-color: rgba(20, 24, 40, 0.55);
+}
+
+.dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dialog__header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.icon-inline {
+  display: inline-block;
+  vertical-align: middle;
+  transform: translateY(-1px);
+  padding: 0.1em;
+  margin: auto;
+  margin-left: 6px;
+  margin-right: 6px;
+  background-position: center;
+}
+
+/* =========================================
+   DOG PAGE (udvidelse)
+   ========================================= */
+.dog-page__badges,
+.dog-page__rings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.dog-page__breeder {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.dog-page__breeder h4 {
+  margin: 0 0 12px 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+}
+
+.dog-page__contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dog-page__contact li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dog-page__contact svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.dog-page__contact a {
+  color: var(--color-text-main);
+  text-decoration: none;
+}
+
+.dog-page__contact a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* =========================================
+   CRITIQUE DIALOG
+   ========================================= */
+.critique-dialog__list {
+  list-style: none;
+  padding: 20px;
+  margin: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.critique-dialog__list li {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.critique-dialog__list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.critique-dialog__list time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.critique-dialog__list p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+
+
+
+
+/* =========================================
+   LOGIN PAGE
+   ========================================= */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  gap: 30px;
+}
+
+.login-container h1 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.login-container h2 {
+  font-size: 1.2rem;
+  font-weight: normal;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-container form {
+  width: 100%;
+  max-width: 360px;
+  background-color: var(--color-bg-card);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.login-container input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.login-container button {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.login-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-container p {
+  margin-top: 12px;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+
+/* =========================================
+   TABAS
+   ========================================= */
+.catalogue-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.catalogue-toolbar__date {
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg-card);
 }
