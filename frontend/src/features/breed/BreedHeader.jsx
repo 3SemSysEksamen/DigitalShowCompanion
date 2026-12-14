@@ -1,4 +1,6 @@
-import ExternalLink from '../../components/ExternalLink.jsx'; // Juster sti hvis nødvendigt
+import ExternalLink from '../../components/ExternalLink.jsx';
+import TimeBadge from "../../components/badge/TimeBadge.jsx";
+import RingBadge from "../../components/badge/RingBadge.jsx";
 
 export default function BreedHeader({
                                         name,
@@ -24,9 +26,10 @@ export default function BreedHeader({
                 )}
 
                 <div className="ring-header__meta">
-                    {ringName && <span className="badge badge--primary">{ringName}</span>}
-                    {plannedStart && <span className="badge badge--light">Start kl {plannedStart}</span>}
-                </div>
+                    {ringName && <RingBadge ringName={ringName} />}
+                    {plannedStart && (
+                        <TimeBadge planned={plannedStart} className="badge badge--light" />
+                    )}                </div>
 
                 {judges.length > 0 && (
                     <p className="text-muted">

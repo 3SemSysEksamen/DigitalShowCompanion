@@ -14,26 +14,20 @@ public final class ScheduleCalculator {
 
     public ScheduleResult calculate(List<ScheduledEntry> ordered) {
         List<EntryEstimate> estimates = new ArrayList<>(ordered.size());
-        Duration baseline = Duration.ZERO;
         Duration drift = Duration.ZERO;
+        Duration plannedEnd = Duration.ZERO;
 
         for (ScheduledEntry e : ordered) {
-            // estimated judgedAt = ideal (baseline) + current lag
-            Duration estStart = baseline.plus(drift);
             boolean judged = e.actualOffset() != null;
-
             if (judged) {
-                // "lag" = der hvor hunden faktisk landede kontra vores ideelle tid
-                drift = e.actualOffset().minus(baseline);
-                estStart = e.actualOffset();     // actual, not estimate
+                drift = e.actualOffset().minus(e.plannedOffset());   // how late/early the last dog actually was
             }
+            Duration estimatedStart = judged ? e.actualOffset() : e.plannedOffset().plus(drift);
 
             estimates.add(new EntryEstimate(
-                    e.entryId(), baseline, estStart, judged, e.plannedDuration()));
-
-            baseline = baseline.plus(e.plannedDuration());
+                    e.entryId(), e.plannedOffset(), estimatedStart, judged, e.plannedDuration()));
+            plannedEnd = e.plannedOffset().plus(e.plannedDuration());
         }
-
-        return new ScheduleResult(drift, baseline.plus(drift), estimates);
+        return new ScheduleResult(drift, plannedEnd.plus(drift), estimates);
     }
 }

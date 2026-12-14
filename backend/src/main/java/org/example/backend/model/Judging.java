@@ -5,7 +5,10 @@ import jakarta.persistence.*;
 import org.example.backend.model.enums.Grade;
 import org.example.backend.model.show.DogShowing;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.Set;
 

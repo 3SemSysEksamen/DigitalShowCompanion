@@ -2,6 +2,7 @@ package org.example.backend.utils.timeEstimation.dto;
 
 
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 public record EntryEstimate(
