@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import org.example.backend.model.enums.Grade;
 import org.example.backend.model.show.DogShowing;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -37,7 +37,7 @@ public class Judging {
     private Integer sexPlacement;
     @Column(length = 2000)
     private String critique;
-    private Instant judgedAt;
+    private LocalDateTime judgedAt;
 
 
     public int getId() {
@@ -104,11 +104,11 @@ public class Judging {
         this.critique = critique;
     }
 
-    public Instant getJudgedAt() {
+    public LocalDateTime getJudgedAt() {
         return judgedAt;
     }
 
-    public void setJudgedAt(Instant judgedAt) {
+    public void setJudgedAt(LocalDateTime judgedAt) {
         this.judgedAt = judgedAt;
     }
 

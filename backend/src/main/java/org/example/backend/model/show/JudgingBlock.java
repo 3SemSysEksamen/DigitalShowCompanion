@@ -6,12 +6,11 @@ import org.example.backend.model.enums.DogClass;
 import org.example.backend.model.enums.GradeScale;
 import org.example.backend.model.enums.Sex;
 
-import java.time.Instant;
 import java.time.LocalTime;
 import java.util.List;
 
 @Entity
-public class  JudgingBlock {
+public class JudgingBlock {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,8 +18,8 @@ public class  JudgingBlock {
     private int id;
 
     private int sortOrder;
-    private Instant plannedStart;
-    private Instant actualStart;
+    private LocalTime plannedStart;
+    private LocalTime actualStart;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ring_id")
@@ -64,19 +63,19 @@ public class  JudgingBlock {
         this.sortOrder = sortOrder;
     }
 
-    public Instant getPlannedStart() {
+    public LocalTime getPlannedStart() {
         return plannedStart;
     }
 
-    public void setPlannedStart(Instant plannedStart) {
+    public void setPlannedStart(LocalTime plannedStart) {
         this.plannedStart = plannedStart;
     }
 
-    public Instant getActualStart() {
+    public LocalTime getActualStart() {
         return actualStart;
     }
 
-    public void setActualStart(Instant actualStart) {
+    public void setActualStart(LocalTime actualStart) {
         this.actualStart = actualStart;
     }
 

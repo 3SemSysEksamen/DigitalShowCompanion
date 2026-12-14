@@ -12,7 +12,6 @@ import org.example.backend.utils.timeEstimation.dto.ScheduledEntry;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Comparator;
@@ -35,14 +34,15 @@ public class RingScheduleMapper {
             List<ScheduledEntry> inputs = orderShowings(ring, showings).stream()
                     .map(s -> toScheduledEntry(s, start))
                     .toList();
-            return calculator.calculate(inputs, start);
+            return calculator.calculate(inputs);
         });
     }
-    private Optional<Instant> ringStart(Ring ring) {
+    private Optional<LocalDateTime> ringStart(Ring ring) {
         return ring.getJudgingBlocks().stream()
                 .map(JudgingBlock::getPlannedStart)
                 .filter(Objects::nonNull)
-                .min(Comparator.naturalOrder());
+                .min(Comparator.naturalOrder())
+                .map(t -> LocalDateTime.of(ring.getShowDay().getShowDate(), t));
     }
 
     /** Slået sammen Ring → blocks (efter sortOrder) → showings (efter catalogueNumber). */
@@ -57,7 +57,7 @@ public class RingScheduleMapper {
                 .toList();
     }
 
-    private ScheduledEntry toScheduledEntry(DogShowing showing, Instant ringStart) {
+    private ScheduledEntry toScheduledEntry(DogShowing showing, LocalDateTime ringStart) {
         Judging judging = showing.getJudging();
         Duration actualOffset = (judging != null && judging.getJudgedAt() != null)
                 ? Duration.between(ringStart, judging.getJudgedAt())
