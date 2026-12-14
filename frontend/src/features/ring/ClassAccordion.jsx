@@ -1,40 +1,46 @@
 import Accordion from '../../components/Accordion';
 import DogRow from '../../components/DogRow.jsx';
 import TimeBadge from '../../components/badge/TimeBadge.jsx';
+import { useRingContext } from '../../context/RingContext.jsx';
 import { formatClock, formatClockWithDuration } from '../../utils/time';
 import { parseIsoDuration } from '../../utils/duration';
 
-export default function ClassAccordion({ ringStart, ringClass, estimatesByEntryId, followedIds,
-                                           onToggleFollow }) {
+// EntryEstimate -> "HH:MM", eller null hvis der ikke er noget estimat
+function estimatedClock(ringStart, estimate) {
+    if (!estimate?.estimatedStart) return null;
+    return formatClockWithDuration(ringStart, parseIsoDuration(estimate.estimatedStart));
+}
+
+export default function ClassAccordion({ ringStart, ringClass }) {
     const { dogClass, plannedStart, dogs } = ringClass;
+    const { getEstimate, followedIds, onToggleFollow } = useRingContext();
 
-    // Safe lookup helper: works whether estimatesByEntryId is a Map or an Object
-    const getEstimate = (id) => {
-        if (!id || !estimatesByEntryId) return null;
-        if (typeof estimatesByEntryId.get === 'function') {
-            return estimatesByEntryId.get(id) ?? null;
-        }
-        return estimatesByEntryId[id] ?? null;
-    };
-
-    const firstDogId = dogs.length > 0 ? (dogs[0].id ?? dogs[0].dogId) : null;
-    const firstDogEstimate = getEstimate(firstDogId);
-
-
-    // Parse ISO-duration → ms, så formatClockWithDuration kan regne på det
-    const estimatedClassStart = firstDogEstimate?.baselineStart
-        ? formatClockWithDuration(ringStart, parseIsoDuration(firstDogEstimate.baselineStart))
-        : null;
+    const classEstimate = estimatedClock(ringStart, getEstimate(dogs[0]?.entryId));
 
     const trailing = plannedStart ? (
         <div className="accordion-trailing">
             <TimeBadge
                 planned={formatClock(plannedStart)}
-                estimated={estimatedClassStart}
+                estimated={classEstimate}
                 isJudged={false}
             />
         </div>
     ) : null;
+
+    function renderDog(dog) {
+        const estimate = getEstimate(dog.entryId);
+        const estimatedEntrance = estimatedClock(ringStart, estimate);
+
+        return (
+            <DogRow
+                key={dog.entryId ?? dog.id}
+                dog={dog}
+                estimate={estimatedEntrance ? { ...estimate, estimatedEntrance } : null}
+                isFollowing={followedIds.has(dog.id)}
+                onToggleFollow={onToggleFollow}
+            />
+        );
+    }
 
     return (
         <Accordion title={dogClass} trailing={trailing} defaultOpen={dogs.length > 0}>
@@ -44,32 +50,7 @@ export default function ClassAccordion({ ringStart, ringClass, estimatesByEntryI
                 </p>
             ) : (
                 <ul className="dog-list">
-                    {dogs.map(dog => {
-                        const dogId = dog.id ?? dog.dogId;
-                        const estimate = getEstimate(dogId); // <-- Use helper here too
-
-                        const formattedEstimate = estimate?.estimatedStart
-                            ? {
-                                ...estimate,
-                                estimatedEntrance: formatClockWithDuration(
-                                    ringStart,
-                                    parseIsoDuration(estimate.estimatedStart),
-                                ),
-                            }
-                            : null;
-
-                        return (
-                            <DogRow
-                                key={dog.id}
-                                dog={dog}
-                                estimate={formattedEstimate}
-                                isFollowing={followedIds?.has(dog.id)}  // <-- NYT
-                                onToggleFollow={onToggleFollow}        // <-- NYT
-                            />
-
-                        );
-
-                    })}
+                    {dogs.map(renderDog)}
                 </ul>
             )}
         </Accordion>

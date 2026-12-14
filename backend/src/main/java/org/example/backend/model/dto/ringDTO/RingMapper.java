@@ -101,7 +101,7 @@ public class RingMapper {
         Entry entry = showing.getEntry();
         Dog dog = entry.getDog();
         return new RingDogDTO(
-                dog.getId(), dog.getName(), entry.getCatalogueNumber(),
+                dog.getId(), entry.getId(), dog.getName(), entry.getCatalogueNumber(),
                 showing.getPlannedEntrance(), showing.getActualEntrance(),
                 judgingMapper.toDTO(showing.getJudging()));
     }

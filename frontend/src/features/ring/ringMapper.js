@@ -1,8 +1,5 @@
-// ------------------------------------------------------------------
 // Oversætter backendens RingDetailsDTO til det komponenterne skal bruge.
-// Komponenterne (BreedSection, GroupBySex, ClassAccordion) kender IKKE
-// til DTO-strukturen. Ændrer backend formatet, er det KUN denne fil.
-// ------------------------------------------------------------------
+// Ændrer backend formatet, er det KUN denne fil.
 
 // "10:03:00" -> "10:03"
 export const formatTime = (time) => {
@@ -11,13 +8,16 @@ export const formatTime = (time) => {
     return time.slice(0, 5);
 };
 
-// EntryDogDTO (fra ringen) -> fladt objekt til <DogRow />
-export function toRingDogRow(dog) {
-    console.log('[1. RAW]', dog.name, JSON.stringify(dog, null, 2));
+// RingDogDTO har judging-felterne fladt på hunden (@JsonUnwrapped),
+// men vi tåler også et indlejret judging-objekt.
+const judgingOf = (dog) => dog.judgings?.[0] ?? dog.judging ?? dog;
 
-    const judging = dog.judgings?.[0] ?? dog.judging ?? dog;
-    const result = {
+export function toRingDogRow(dog) {
+    const judging = judgingOf(dog);
+
+    return {
         id: dog.id ?? dog.dogId,
+        entryId: dog.entryId,            // nøglen til estimaterne
         catalogueNumber: dog.catalogueNumber,
         name: dog.name,
         grade: judging.grade ?? null,
@@ -25,35 +25,29 @@ export function toRingDogRow(dog) {
         awards: dog.awards ?? [],
         critique: judging.critique ?? null,
         judgedAt: judging.judgedAt ?? null,
-        plannedEntrance: formatTime(dog.plannedEntrance) ?? null,
+        plannedEntrance: formatTime(dog.plannedEntrance),
     };
-
-    console.log('[2. MAPPED]', result.name, { critique: result.critique });
-    return result;
 }
 
-// Mapper en hel ring (fra RingDetailsPage) og beriger alle hunde
+function mapClass(ringClass) {
+    return {
+        ...ringClass,
+        dogs: (ringClass.dogs ?? []).map(toRingDogRow),
+    };
+}
+
+function mapBreed(breed) {
+    return {
+        ...breed,
+        classes: (breed.classes ?? []).map(mapClass),
+    };
+}
+
 export function mapRingDetails(rawRing) {
     if (!rawRing) return null;
 
-    // Vi antager at ring.breedsInRing er en liste af breeds med classes
-    const mappedBreeds = (rawRing.breedsInRing ?? []).map(breed => {
-        const mappedClasses = (breed.classes ?? []).map(ringClass => {
-            return {
-                ...ringClass,
-                // Berig hver hund med den flade struktur
-                dogs: (ringClass.dogs ?? []).map(toRingDogRow)
-            };
-        });
-
-        return {
-            ...breed,
-            classes: mappedClasses
-        };
-    });
-
     return {
         ...rawRing,
-        breedsInRing: mappedBreeds
+        breedsInRing: (rawRing.breedsInRing ?? []).map(mapBreed),
     };
 }

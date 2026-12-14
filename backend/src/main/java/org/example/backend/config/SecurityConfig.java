@@ -88,7 +88,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/ring/**").permitAll()
                         .requestMatchers("/api/search/**").permitAll()
                         .requestMatchers("/actuator/health", "/error").permitAll()
-                        .requestMatchers("/api/delay/**").permitAll()
+                        .requestMatchers("/api/delays/**").permitAll()
                         .anyRequest().authenticated()
                 );
 
