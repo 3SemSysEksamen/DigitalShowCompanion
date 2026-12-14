@@ -16,6 +16,7 @@ import DogPage from '../features/dog/DogPage.jsx';
 import RingHeader from '../features/ring/RingHeader';
 import BreedSection from '../features/ring/BreedSection';
 import DogRow from '../components/DogRow';
+import Rosette, { ROSETTES } from '../components/badge/Rosette.jsx';
 import BreedHeader from '../features/breed/BreedHeader';
 import SexSection from '../features/breed/SexSection';
 import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
@@ -145,6 +146,44 @@ function RingDetailsPageDemo() {
     );
 }
 
+/* ---------- Rosetter ---------- */
+function RosettesDemo() {
+    return (
+        <>
+            <Row>
+                {Object.keys(ROSETTES).map(type => (
+                    <figure key={type} style={{ margin: 0, textAlign: 'center' }}>
+                        <Rosette type={type} size={56} />
+                        <figcaption className="text-muted"><code>{type}</code></figcaption>
+                    </figure>
+                ))}
+            </Row>
+            <h3>I en DogRow</h3>
+            <Frame>
+                <ul className="dog-list">
+                    <DogRow
+                        dog={{
+                            id: 1, catalogueNumber: 811, name: 'BIR-vinder', grade: 'EXCELLENT', hasCk: true,
+                            classPlacement: 1, sexPlacement: 1, awards: ['CK', 'BIR', 'CAC'],
+                            judgedAt: '2026-11-07T12:10:00',
+                        }}
+                        isFollowing
+                        onToggleFollow={noop}
+                    />
+                    <DogRow
+                        dog={{
+                            id: 2, catalogueNumber: 812, name: 'Bedste hvalp', grade: 'SAERDELES_LOVENDE',
+                            classPlacement: 1, sexPlacement: 1, awards: ['BEST_PUPPY_IN_BREED'],
+                            judgedAt: '2026-11-07T12:20:00',
+                        }}
+                        onToggleFollow={noop}
+                    />
+                </ul>
+            </Frame>
+        </>
+    );
+}
+
 /* ---------- Dog Rows ---------- */
 function DogRowsDemo() {
     const [followed, setFollowed] = useState(false);
@@ -242,6 +281,7 @@ export const SECTIONS = [
     { id: 'buttons', title: 'Buttons', usedOn: 'components/Button', Demo: ButtonsDemo },
     { id: 'follow', title: 'Follow button', usedOn: 'components/FollowButton', Demo: FollowButtonDemo },
     { id: 'badges', title: 'Badges', usedOn: 'components/Badge, RingBadge', Demo: BadgesDemo },
+    { id: 'rosettes', title: 'Rosetter', usedOn: 'components/badge/Rosette (DogRow)', Demo: RosettesDemo },
     { id: 'accordion', title: 'Accordion', usedOn: 'components/Accordion', Demo: AccordionDemo },
     { id: 'breed-cards', title: 'Breed cards', usedOn: 'components/BreedCard', Demo: BreedCardsDemo },
     { id: 'groups-page', title: 'Side: Grupper (#/groups)', Demo: GroupsPageDemo },
