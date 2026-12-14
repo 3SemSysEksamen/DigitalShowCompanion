@@ -8,6 +8,7 @@ import org.example.backend.utils.timeEstimation.RingScheduleMapper;
 import org.example.backend.utils.timeEstimation.dto.EntryEstimate;
 import org.example.backend.utils.timeEstimation.dto.ScheduleResult;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 
 import java.time.Duration;
@@ -26,7 +27,8 @@ public class TimeEstimationServiceImpl  implements TimeEstimationService{
     }
 
 
-    private Optional<ScheduleResult> calculateSchedule(int ringId){
+    @Transactional(readOnly = true)
+    public Optional<ScheduleResult> calculateSchedule(int ringId){
         Ring ring = ringService.getRingEntityById(ringId);
         List<DogShowing> dogShowingList = new ArrayList<>();
         for(JudgingBlock judgingBlock: ring.getJudgingBlocks()){
@@ -35,11 +37,15 @@ public class TimeEstimationServiceImpl  implements TimeEstimationService{
         return ringScheduleMapper.calculateForRing(ring, dogShowingList);
     }
 
-    public Duration findDelayForRing(int ringId){
-        Optional<ScheduleResult> delay = calculateSchedule(ringId);
-        return delay.map(ScheduleResult::totalDrift).orElse(Duration.ZERO);
+    @Override
+    @Transactional(readOnly = true)
+    public Duration findDelayForRing(int ringId) {
+        return calculateSchedule(ringId)
+                .map(ScheduleResult::totalDrift)
+                .orElse(Duration.ZERO);
     }
 
+    @Transactional
     public List<EntryEstimate> findEntryEstimates(int ringId){
         Optional<ScheduleResult> delay = calculateSchedule(ringId);
         return delay.map(ScheduleResult::entries).orElse(List.of());

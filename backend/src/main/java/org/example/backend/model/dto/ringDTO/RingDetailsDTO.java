@@ -3,6 +3,7 @@ import org.example.backend.model.dto.adressDTO.RingLocationDTO;
 import org.example.backend.model.dto.staff.JudgeDTO;
 import org.example.backend.model.show.VenueLocation;
 
+import java.time.Instant;
 import java.time.LocalTime;
 import java.util.List;
 
@@ -11,6 +12,6 @@ public record RingDetailsDTO(
         String ringName,
         RingLocationDTO location,
         List<JudgeDTO> judgesInRing,
-        LocalTime plannedStart,
+        Instant plannedStart,
         List<RingBreedDTO> breedsInRing
 ) {}

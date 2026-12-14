@@ -12,6 +12,5 @@ public record RingDogDTO(
         Integer catalogueNumber,
         LocalTime plannedEntrance,
         LocalTime actualEntrance,
-        @JsonUnwrapped
         JudgingDTO judging
 ) {}

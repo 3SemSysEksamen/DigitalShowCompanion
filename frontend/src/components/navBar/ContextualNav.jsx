@@ -1,6 +1,7 @@
 import { useShowDayId } from '../../context/ShowDayContext.jsx';
 import { useShowName } from '../../hooks/useShowName.js';
 
+
 /**
  * Kontekstuel navigation (Tier 2) der kun vises, når brugeren
  * befinder sig inde på en specifik udstillingsdag (#/showday/:id/...).
@@ -18,7 +19,6 @@ export default function ContextualNav({ route }) {
     const basePath = `#/showday/${showDayId}`;
 
     // Her matcher vi specifikke sider.
-    // Bemærk: Både /groups og /rings hører under "Katalog" i din wireframe.
     const isKatalogActive = route.includes('/groups') || route.includes('/breed')
         || route.includes('/rings') || route.includes('/ring/');
     const isFollowsActive = route.includes('/follows');

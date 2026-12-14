@@ -4,7 +4,8 @@ import TimeBadge from '../../components/badge/TimeBadge.jsx';
 import { formatClock, formatClockWithDuration } from '../../utils/time';
 import { parseIsoDuration } from '../../utils/duration';
 
-export default function ClassAccordion({ ringStart, ringClass, estimatesByEntryId }) {
+export default function ClassAccordion({ ringStart, ringClass, estimatesByEntryId, followedIds,
+                                           onToggleFollow }) {
     const { dogClass, plannedStart, dogs } = ringClass;
 
     // Safe lookup helper: works whether estimatesByEntryId is a Map or an Object
@@ -18,6 +19,7 @@ export default function ClassAccordion({ ringStart, ringClass, estimatesByEntryI
 
     const firstDogId = dogs.length > 0 ? (dogs[0].id ?? dogs[0].dogId) : null;
     const firstDogEstimate = getEstimate(firstDogId);
+
 
     // Parse ISO-duration → ms, så formatClockWithDuration kan regne på det
     const estimatedClassStart = firstDogEstimate?.baselineStart
@@ -58,11 +60,15 @@ export default function ClassAccordion({ ringStart, ringClass, estimatesByEntryI
 
                         return (
                             <DogRow
-                                key={dogId}
+                                key={dog.id}
                                 dog={dog}
                                 estimate={formattedEstimate}
+                                isFollowing={followedIds?.has(dog.id)}  // <-- NYT
+                                onToggleFollow={onToggleFollow}        // <-- NYT
                             />
+
                         );
+
                     })}
                 </ul>
             )}
