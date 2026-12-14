@@ -14,10 +14,7 @@ import org.springframework.stereotype.Component;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 @Component
 public class RingScheduleMapper {
@@ -30,13 +27,10 @@ public class RingScheduleMapper {
     }
 
     public Optional<ScheduleResult> calculateForRing(Ring ring, List<DogShowing> showings) {
-        return ringStart(ring).map(start -> {
-            List<ScheduledEntry> inputs = orderShowings(ring, showings).stream()
-                    .map(s -> toScheduledEntry(s, start))
-                    .toList();
-            return calculator.calculate(inputs);
-        });
+        return ringStart(ring).map(start ->
+                calculator.calculate(toScheduledEntries(orderShowings(ring, showings), start)));
     }
+
     private Optional<LocalDateTime> ringStart(Ring ring) {
         return ring.getJudgingBlocks().stream()
                 .map(JudgingBlock::getPlannedStart)
@@ -45,7 +39,9 @@ public class RingScheduleMapper {
                 .map(t -> LocalDateTime.of(ring.getShowDay().getShowDate(), t));
     }
 
-    /** Slået sammen Ring → blocks (efter sortOrder) → showings (efter catalogueNumber). */
+    /**
+     * Slået sammen Ring → blocks (efter sortOrder) → showings (efter catalogueNumber).
+     */
     private List<DogShowing> orderShowings(Ring ring, List<DogShowing> showings) {
         return showings.stream()
                 .sorted(Comparator
@@ -57,19 +53,43 @@ public class RingScheduleMapper {
                 .toList();
     }
 
-    private ScheduledEntry toScheduledEntry(DogShowing showing, LocalDateTime ringStart) {
-        Judging judging = showing.getJudging();
-        Duration actualOffset = (judging != null && judging.getJudgedAt() != null)
-                ? Duration.between(ringStart, judging.getJudgedAt())
-                : null;
+    private ScheduledEntry toScheduledEntry(DogShowing showing, LocalDateTime ringStart, Duration fallbackOffset) {
+        long entryId = showing.getEntry().getId();
+        Duration plannedOffset = plannedOffset(showing, ringStart, fallbackOffset);
+        Duration actualOffset = actualOffset(showing, ringStart);
 
         // Probe: policy vil have entryId, men interface
         // kræver ScheduledEntry. Duration.ZERO er en placeholder.
-        ScheduledEntry probe = new ScheduledEntry(
-                showing.getEntry().getId(), actualOffset, Duration.ZERO);
-
-        Duration planned = policy.plannedDurationFor(probe);
-
-        return new ScheduledEntry(showing.getEntry().getId(), actualOffset, planned);
+        ScheduledEntry probe = new ScheduledEntry(entryId, plannedOffset, actualOffset, Duration.ZERO);
+        return new ScheduledEntry(entryId, plannedOffset, actualOffset, policy.plannedDurationFor(probe));
     }
+
+    private List<ScheduledEntry> toScheduledEntries(List<DogShowing> ordered, LocalDateTime ringStart) {
+        List<ScheduledEntry> result = new ArrayList<>();
+        Duration previousEnd = Duration.ZERO;
+        for (DogShowing showing : ordered) {
+            ScheduledEntry entry = toScheduledEntry(showing, ringStart, previousEnd);
+            result.add(entry);
+            previousEnd = entry.plannedOffset().plus(entry.plannedDuration());
+        }
+        return result;
+    }
+
+    private Duration plannedOffset(DogShowing showing, LocalDateTime ringStart, Duration fallback) {
+        LocalTime planned = showing.getPlannedEntrance();
+        return planned != null ? Duration.between(ringStart.toLocalTime(), planned) : fallback;
+    }
+
+
+    private Duration actualOffset(DogShowing showing, LocalDateTime ringStart) {
+        if (showing.getActualEntrance() != null) {
+            return Duration.between(ringStart.toLocalTime(), showing.getActualEntrance());
+        }
+        Judging judging = showing.getJudging();
+        if (judging != null && judging.getJudgedAt() != null) {
+            return Duration.between(ringStart, judging.getJudgedAt());
+        }
+        return null;
+    }
+
 }

@@ -9,6 +9,7 @@
  */
 
 import SearchBar from './SearchBar.jsx';
+import {DkkLogoIcon} from "../Icons.jsx";
 
 export default function GlobalNav({ route, userName, onLogout, showDayId }) {
     // "Udstillinger" skal være aktiv på alle show-relaterede sider.
@@ -19,8 +20,9 @@ export default function GlobalNav({ route, userName, onLogout, showDayId }) {
 
     return (
         <nav className="navbar">
-            <a href="#/shows" className="navbar__brand">
-                DKK Show Companion
+            {/*<DkkLogoIcon aria-hidden="true" size="auto"/>*/}
+            <a href="/" className="navbar__brand">
+                DKK <span className="navbar__brand-sub">Digital Show Companion</span>
             </a>
 
             <ul className="navbar__list">
