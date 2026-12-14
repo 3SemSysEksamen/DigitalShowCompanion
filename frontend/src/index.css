@@ -524,7 +524,27 @@ a.navbar__brand {
 .marker-ck    { color: var(--color-primary); font-weight: 700; }
 .marker-critique { color: var(--color-text-muted); }
 
-.dog-row__actions { margin-left: auto; }
+.dog-row__actions {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;   /* Følg-knap og placeringer højrestilles */
+  gap: 6px;
+}
+
+/* Klasse- og BIK-placering under Følg-knappen */
+.dog-row__placements {
+  display: flex;
+  gap: 6px;
+}
+
+/* Roset i DogRow: flugter med badges, båndene må gerne gå lidt under linjen */
+.rosette {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
 
 .dog-row--clickable {
   cursor: pointer;
@@ -2007,6 +2027,7 @@ a.navbar__brand {
   .dog-row__actions {
     margin-left: 0;
     align-self: stretch;
+    align-items: stretch;
   }
 
   .dog-row__actions .btn {

@@ -4,6 +4,7 @@ import TimeBadge from './badge/TimeBadge.jsx';
 import DogRowCritique from './DogRowCritique.jsx';
 import { useShowDayId } from '../context/ShowDayContext.jsx';
 import PlacementBadge from './badge/PlacementBadge.jsx';
+import Rosette, { isRosette } from './badge/Rosette.jsx';
 
 export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
     const showFollow = Boolean(onToggleFollow);
@@ -12,6 +13,12 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
     const dogId = dog.id ?? dog.dogId;
     const isAbsent = Boolean(dog.absent);
     const canNavigate = Boolean(dogId);
+    const hasPlacement = Boolean(dog.classPlacement || dog.sexPlacement);
+
+    // BIR, BIM, bedste baby/hvalp vises som roset; resten (CAC, CACIB osv.) som tekst-badge
+    const awards = (dog.awards ?? []).filter(a => a !== 'CK');
+    const rosettes = awards.filter(isRosette);
+    const textAwards = awards.filter(a => !isRosette(a));
 
     const critique = dog.critique ?? dog.judging?.critique ?? null;
     const judgedAt = dog.judgedAt ?? dog.judging?.judgedAt ?? null;
@@ -66,11 +73,12 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                     </div>
 
                     <p className="dog-row__markers">
-                        <PlacementBadge place={dog.classPlacement} /> -
-                        <PlacementBadge place={dog.sexPlacement} label={`BIK ${dog.sexPlacement}`} />
+                        {rosettes.map(award => (
+                            <Rosette key={award} type={award} size={40} />
+                        ))}
                         {dog.grade && <Badge type={dog.grade}>{dog.gradeLabel ?? dog.grade}</Badge>}
                         {dog.hasCk && <Badge type="CK">CK</Badge>}
-                        {dog.awards?.filter(a => a !== 'CK').map(award => (
+                        {textAwards.map(award => (
                             <Badge key={award} type={award} />
                         ))}
                         <DogRowCritique critique={dog.critique} judgedAt={dog.judgedAt}>Kritik</DogRowCritique>
@@ -78,15 +86,23 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                 </div>
             </div>
 
-            {showFollow && (
+            {(showFollow || hasPlacement) && (
                 <div className="dog-row__actions">
-                    <FollowButton
-                        isFollowing={isFollowing}
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            onToggleFollow(dogId);
-                        }}
-                    />
+                    {showFollow && (
+                        <FollowButton
+                            isFollowing={isFollowing}
+                            onClick={(event) => {
+                                event.stopPropagation();
+                                onToggleFollow(dogId);
+                            }}
+                        />
+                    )}
+                    {hasPlacement && (
+                        <div className="dog-row__placements">
+                            <PlacementBadge place={dog.classPlacement} />
+                            <PlacementBadge place={dog.sexPlacement} label={`BIK ${dog.sexPlacement}`} />
+                        </div>
+                    )}
                 </div>
             )}
         </li>
