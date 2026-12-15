@@ -7,9 +7,11 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface StaffAssignmentRepository extends JpaRepository<StaffAssignment, Integer> {
     List<StaffAssignment> findByJudgingBlock_Ring_IdAndRole(int ringId, StaffRole role);
+    Optional<StaffAssignment> findFirstByJudgingBlock_IdAndRoleOrderByIdAsc(int judgingBlockId, StaffRole role);
 
     @Query("""
     SELECT sa FROM StaffAssignment sa

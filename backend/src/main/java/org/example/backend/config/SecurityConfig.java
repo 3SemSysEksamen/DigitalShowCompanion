@@ -1,6 +1,7 @@
 
 package org.example.backend.config;
 
+import org.example.backend.auth.filter.ApiKeyAuthenticationFilter;
 import org.example.backend.auth.filter.JWTTokenGeneratorFilter;
 import org.example.backend.auth.filter.JWTTokenValidatorFilter;
 import io.jsonwebtoken.security.Keys;
@@ -48,7 +49,8 @@ public class SecurityConfig {
             HttpSecurity http,
             AuthenticationProvider authenticationProvider,
             JWTTokenGenerator jwtTokenGenerator,
-            SecretKey jwtSecretKey) throws Exception {
+            SecretKey jwtSecretKey,
+            @Value("${external.api-key:}") String externalApiKey) throws Exception {
 
         http
                 .cors(Customizer.withDefaults())
@@ -70,6 +72,13 @@ public class SecurityConfig {
                         BasicAuthenticationFilter.class
                 )
 
+                // Import-API'et (/api/v1/**) bruger X-API-Key i stedet for JWT. Skal ligge
+                // efter JWT-filteret, så det kan fjerne en JWT-login på /api/v1.
+                .addFilterAfter(
+                        new ApiKeyAuthenticationFilter(externalApiKey),
+                        JWTTokenValidatorFilter.class
+                )
+
                 // Basic auth bruges kun til selve login-kaldet (/api/auth/login).
                 // Egen entry point = rent 401 uden "WWW-Authenticate: Basic"-header,
                 // så browseren ikke viser sin indbyggede login-popup.
@@ -89,6 +98,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/search/**").permitAll()
                         .requestMatchers("/actuator/health", "/error").permitAll()
                         .requestMatchers("/api/delays/**").permitAll()
+                        .requestMatchers("/api/v1/**").hasRole("external")
                         .anyRequest().authenticated()
                 );
 
