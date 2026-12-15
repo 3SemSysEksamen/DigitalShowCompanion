@@ -1,5 +1,4 @@
 import ExternalLink from '../../components/ExternalLink.jsx';
-import DefinitionList from '../../components/DefinitionList.jsx';
 import TimeBadge from "../../components/badge/TimeBadge.jsx";
 import RingBadge from "../../components/badge/RingBadge.jsx";
 
@@ -12,20 +11,6 @@ export default function BreedHeader({
                                         aboutUrl,
                                         description // NYT: Modtager beskrivelse fra BreedDTO
                                     }) {
-    // Ring, tid og dommere vises som term/værdi-par ligesom på hundesiden.
-    // Tomme værdier giver null og filtreres væk af DefinitionList.
-    const facts = [
-        ringName && { term: 'Ring', description: <RingBadge ringName={ringName} /> },
-        plannedStart && {
-            term: 'Tid',
-            description: <TimeBadge planned={plannedStart} className="badge badge--light" />,
-        },
-        judges.length > 0 && {
-            term: judges.length > 1 ? 'Dommere' : 'Dommer',
-            description: judges.map(j => j.name).join(', '),
-        },
-    ];
-
     // Headeren genbruger .profile-kortet (hvid flade, skygge, afrundede hjørner),
     // så teksten ikke flyder direkte på sidens baggrund (#148).
     return (
@@ -42,7 +27,19 @@ export default function BreedHeader({
                     </p>
                 )}
 
-                <DefinitionList items={facts} className="breed-header__facts" />
+                {/* Badges på én række uden "Ring:"/"Tid:", da badgen selv siger, hvad den er (review på #177) */}
+                <div className="ring-header__meta">
+                    {ringName && <RingBadge ringName={ringName} />}
+                    {plannedStart && (
+                        <TimeBadge planned={plannedStart} className="badge badge--light" />
+                    )}
+                </div>
+
+                {judges.length > 0 && (
+                    <p className="text-muted">
+                        Dommer{judges.length > 1 ? 'e' : ''}: {judges.map(j => j.name).join(', ')}
+                    </p>
+                )}
 
                 {/* NYT: Link til koebhund.dk via ExternalLink. Vi fjerner https:// for visuel renhed */}
                 {aboutUrl && (
