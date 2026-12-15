@@ -6,6 +6,7 @@ import org.example.backend.model.Judging;
 import org.example.backend.model.enums.Grade;
 import org.example.backend.model.show.DogShowing;
 import org.example.backend.model.show.JudgingBlock;
+import org.example.backend.utils.AppZone;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -50,7 +51,7 @@ public class LiveScheduleSimulator {
 
         LocalDate showDay = blocks.get(0).getRing().getShowDay().getShowDate();
         LocalDateTime ringStart = LocalDateTime.of(showDay, blocks.get(0).getPlannedStart());
-        LocalDateTime target    = LocalDateTime.now().minus(PRE_ROLL);
+        LocalDateTime target    = LocalDateTime.now(AppZone.ZONE).minus(PRE_ROLL);
         Duration delta          = Duration.between(ringStart, target);
 
         log.info("LiveScheduleSimulator: skyder dagen {} min ({} -> {})",
@@ -75,7 +76,8 @@ public class LiveScheduleSimulator {
     @Scheduled(fixedDelay = 15_000)
     @Transactional
     public void advance() {
-        LocalDateTime now = LocalDateTime.now();
+        // Planen er lokal dansk tid, så "nu" måles i samme zone
+        LocalDateTime now = LocalDateTime.now(AppZone.ZONE);
         List<DogShowing> due = em.createQuery("""
                 select s from DogShowing s
                 where not exists (select 1 from Judging j where j.dogShowing = s)
@@ -92,7 +94,7 @@ public class LiveScheduleSimulator {
             Judging j = new Judging();
             j.setDogShowing(s);
             j.setGrade(Grade.EXCELLENT);
-            j.setJudgedAt(planned.plusSeconds(ThreadLocalRandom.current().nextInt(MAX_JITTER_SECONDS)));
+            j.setJudgedAt(AppZone.toInstant(planned.plusSeconds(ThreadLocalRandom.current().nextInt(MAX_JITTER_SECONDS))));
             // hvis Judging kræver en dommer: sæt fra blokkens StaffAssignment(dommer)
             em.persist(j);
             judged++;
