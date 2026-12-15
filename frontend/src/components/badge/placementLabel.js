@@ -12,5 +12,5 @@ export const PLACEMENT_KIND = {
  */
 export function placementLabel(place, kind = PLACEMENT_KIND.CLASS) {
     if (!place) return '';
-    return kind === PLACEMENT_KIND.SEX ? `BIK ${place}` : `${place}. i klassen`;
+    return kind === PLACEMENT_KIND.SEX ? `BIK ${place}` : `${place}. plads`;
 }
