@@ -35,10 +35,13 @@ services:
         condition: service_healthy
     healthcheck:
       test: [ "CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health >/dev/null 2>&1 || exit 1" ]
+      # Seederen fylder databasen ved opstart, og imens svarer health med 503.
+      # På GitHubs runnere tager det af og til over 20 s, så testen blev tilfældigt rød.
+      # start_period + retries giver op til ca. 2 min; den går videre, så snart appen er klar.
       interval: 5s
       timeout: 2s
-      retries: 2
-      start_period: 10s
+      retries: 12
+      start_period: 60s
 
   frontend:
     build:
