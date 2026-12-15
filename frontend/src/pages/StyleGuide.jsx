@@ -165,7 +165,7 @@ function RosettesDemo() {
                         dog={{
                             id: 1, catalogueNumber: 811, name: 'BIR-vinder', grade: 'EXCELLENT', hasCk: true,
                             classPlacement: 1, sexPlacement: 1, awards: ['CK', 'BIR', 'CAC'],
-                            judgedAt: '2026-11-07T12:10:00',
+                            judgedAt: '2026-11-07T11:10:00Z',
                         }}
                         isFollowing
                         onToggleFollow={noop}
@@ -174,7 +174,7 @@ function RosettesDemo() {
                         dog={{
                             id: 2, catalogueNumber: 812, name: 'Bedste hvalp', grade: 'SAERDELES_LOVENDE',
                             classPlacement: 1, sexPlacement: 1, awards: ['BEST_PUPPY_IN_BREED'],
-                            judgedAt: '2026-11-07T12:20:00',
+                            judgedAt: '2026-11-07T11:20:00Z',
                         }}
                         onToggleFollow={noop}
                     />
