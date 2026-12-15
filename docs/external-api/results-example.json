@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "entryId": 706,
+      "grade": "SAERDELES_LOVENDE",
+      "judgedAt": "2026-12-05T10:02:00+01:00",
+      "classPlacement": 1,
+      "critique": "Lovende hvalp i god kondition. Glad og åben i ringen.",
+      "awards": []
+    },
+    {
+      "entryId": 760,
+      "grade": "LOVENDE",
+      "judgedAt": "2026-12-05T10:07:00+01:00",
+      "critique": "Lidt utrænet, men korrekt bygget."
+    },
+    {
+      "entryId": 1017,
+      "grade": "EXCELLENT",
+      "judgedAt": "2026-12-05T10:11:00+01:00",
+      "hasCk": true,
+      "classPlacement": 1,
+      "critique": "Velbygget junior med gode bevægelser fra siden.",
+      "awards": ["JUNIOR_CERT"]
+    },
+    {
+      "entryId": 880,
+      "grade": "VERY_GOOD",
+      "judgedAt": "2026-12-05T09:15:00Z",
+      "classPlacement": 2,
+      "critique": "Pæn helhed, lidt løs i fronten."
+    }
+  ]
+}
