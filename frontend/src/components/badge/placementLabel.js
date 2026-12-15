@@ -7,7 +7,7 @@ export const PLACEMENT_KIND = {
 
 /**
  * Tekst til en placering, så klasseplacering og BIK-placering ikke kan forveksles.
- * placementLabel(1)                     -> "1. i klassen"
+ * placementLabel(1)                     -> "1. plads"
  * placementLabel(1, PLACEMENT_KIND.SEX) -> "BIK 1"
  */
 export function placementLabel(place, kind = PLACEMENT_KIND.CLASS) {
