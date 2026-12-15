@@ -22,11 +22,11 @@ import org.example.backend.model.show.Ring;
 import org.example.backend.model.show.ShowDay;
 import org.example.backend.model.show.VenueLocation;
 import org.example.backend.seed.SeedRun.DogSeed;
+import org.example.backend.utils.AppZone;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -643,7 +643,8 @@ class ShowBuilder {
         j.setHasCk(e.ck);
         j.setSexPlacement(e.sexPlacement);
         j.setCritique(critiqueFor(e));
-        j.setJudgedAt(LocalDateTime.of(e.day.getShowDate(), e.showing.getActualEntrance().plusMinutes(2)));
+        // Indgang er lokal dansk tid; judgedAt er et Instant (UTC), så den konverteres via AppZone
+        j.setJudgedAt(AppZone.toInstant(e.day.getShowDate(), e.showing.getActualEntrance().plusMinutes(2)));
         for (AwardType t : e.awards) {
             Award a = new Award();
             a.setAwardType(t);

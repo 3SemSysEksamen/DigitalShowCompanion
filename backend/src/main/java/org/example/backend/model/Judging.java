@@ -6,9 +6,6 @@ import org.example.backend.model.enums.Grade;
 import org.example.backend.model.show.DogShowing;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -39,7 +36,8 @@ public class Judging {
     private Integer sexPlacement;
     @Column(length = 2000)
     private String critique;
-    private LocalDateTime judgedAt;
+    // Tidspunkt for bedømmelsen som Instant (UTC), se AppZone og #162
+    private Instant judgedAt;
 
 
     public int getId() {
@@ -106,11 +104,11 @@ public class Judging {
         this.critique = critique;
     }
 
-    public LocalDateTime getJudgedAt() {
+    public Instant getJudgedAt() {
         return judgedAt;
     }
 
-    public void setJudgedAt(LocalDateTime judgedAt) {
+    public void setJudgedAt(Instant judgedAt) {
         this.judgedAt = judgedAt;
     }
 
