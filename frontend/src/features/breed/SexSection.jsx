@@ -1,8 +1,10 @@
 import Accordion from '../../components/Accordion';
 import DogRow from '../../components/DogRow';
-import { CLASS_LABELS, SEX_LABELS, toDogRow } from './breedEntryMapper';
+import SexWinnersAccordion from '../results/SexWinnersAccordion';
+import { isClassWinner } from '../results/winners';
+import { CLASS_LABELS, SEX_LABELS } from './breedEntryMapper';
 
-// "Hanner" / "Tæver" + én accordion pr. klasse.
+// "Hanner" / "Tæver" + én accordion pr. klasse og til sidst "Bedste han/tæve".
 // followedIds + onToggleFollow sendes bare videre ned til rækkerne.
 export default function SexSection({ sex, classes, followedIds, onToggleFollow }) {
     return (
@@ -20,14 +22,22 @@ export default function SexSection({ sex, classes, followedIds, onToggleFollow }
                         {cls.dogs.map(dog => (
                             <DogRow
                                 key={dog.id}
-                                dog={toDogRow(dog)}
+                                dog={dog}
                                 isFollowing={followedIds.has(dog.id)}
                                 onToggleFollow={onToggleFollow}
+                                winnerLabel={isClassWinner(dog) ? 'Klassevinder' : null}
                             />
                         ))}
                     </div>
                 </Accordion>
             ))}
+
+            <SexWinnersAccordion
+                sex={sex}
+                classes={classes}
+                followedIds={followedIds}
+                onToggleFollow={onToggleFollow}
+            />
         </section>
     );
 }

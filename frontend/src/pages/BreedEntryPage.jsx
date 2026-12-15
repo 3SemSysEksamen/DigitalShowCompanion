@@ -3,6 +3,7 @@ import { getEntriesFromBreed } from '../api/BreedEntryApi.js';
 import { followDog, getFollowedDog, unfollowDog } from '../api/UserApi.js';
 import BreedHeader from '../features/breed/BreedHeader';
 import SexSection from '../features/breed/SexSection';
+import BreedWinnersAccordion from '../features/results/BreedWinnersAccordion';
 import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import { useJudgesForBreed } from '../hooks/useJudgesForBreed.js'; // <-- NYT HOOK
@@ -104,6 +105,12 @@ export default function BreedEntryPage({ showDayId, breedId }) {
                     onToggleFollow={handleToggleFollow}
                 />
             ))}
+
+            <BreedWinnersAccordion
+                classes={sexGroups.flatMap(group => group.classes)}
+                followedIds={followedIds}
+                onToggleFollow={handleToggleFollow}
+            />
         </>
     );
 }

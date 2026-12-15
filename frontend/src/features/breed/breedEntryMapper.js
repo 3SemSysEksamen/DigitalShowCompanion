@@ -48,6 +48,9 @@ export function toDogRow(dog) {
         grade: judging?.grade ?? null,
         gradeLabel: judging?.grade ? (GRADE_SHORT[judging.grade] ?? judging.grade) : null,
         hasCk: judging?.hasCk ?? false,
+        classPlacement: judging?.classPlacement ?? null,
+        sexPlacement: judging?.sexPlacement ?? null,
+        awards: judging?.awards ?? [],
         critique: judging?.critique ?? null,
         judgedAt: judging?.judgedAt ?? null,
         plannedEntrance: formatTime(showing?.plannedEntrance),
@@ -55,10 +58,11 @@ export function toDogRow(dog) {
 }
 
 // classesInBreed[] -> [{ sex: 'M', classes: [...] }, { sex: 'F', classes: [...] }]
+// Hundene i klasserne er allerede oversat med toDogRow.
 export function groupClassesBySex(classesInBreed = []) {
-    const sorted = [...classesInBreed].sort(
-        (a, b) => CLASS_ORDER.indexOf(a.dogClass) - CLASS_ORDER.indexOf(b.dogClass)
-    );
+    const sorted = [...classesInBreed]
+        .sort((a, b) => CLASS_ORDER.indexOf(a.dogClass) - CLASS_ORDER.indexOf(b.dogClass))
+        .map(cls => ({ ...cls, dogs: (cls.dogs ?? []).map(toDogRow) }));
 
     return ['M', 'F']
         .map(sex => ({ sex, classes: sorted.filter(c => c.sex === sex) }))
