@@ -273,6 +273,25 @@ a.navbar__brand {
   box-shadow: var(--shadow-sm);
 }
 
+/* --- Hamburgermenu (#171) ---
+   Desktop: knappen er skjult, og menu-containeren "forsvinder" (display: contents),
+   så menupunkter og login ligger direkte i navbarens flex-layout som før. */
+.navbar__toggle {
+  display: none;
+}
+
+.navbar__menu {
+  display: contents;
+}
+
+/* Søgefeltet ligger før menuen i DOM'en (så det er synligt på mobil),
+   så rækkefølgen på desktop sættes med order: brand, links, søgning, login */
+@media (min-width: 769px) {
+  .navbar__menu .navbar__list    { order: 1; }
+  .navbar__search                { order: 2; }
+  .navbar__menu .navbar__actions { order: 3; }
+}
+
 /* =========================================
    4. COMPONENTS: BUTTONS
    ========================================= */
@@ -1987,6 +2006,71 @@ a.navbar__brand {
 
   .navbar__actions {
     gap: 8px;
+  }
+
+  /* Hamburger-knap: tre streger, til højre for brand */
+  .navbar__toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .navbar__toggle:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .navbar__toggle:focus-visible {
+    outline: 2px solid var(--color-text-inverse);
+    outline-offset: 2px;
+  }
+
+  .navbar__toggle-bar {
+    display: block;
+    height: 2px;
+    background-color: var(--color-text-inverse);
+    border-radius: 1px;
+  }
+
+  /* Menuen er skjult, indtil knappen åbner den; lægger sig under søgefeltet */
+  .navbar__menu {
+    display: none;
+    order: 20;
+    flex: 1 0 100%;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .navbar__menu--open {
+    display: flex;
+  }
+
+  .navbar__menu .navbar__list {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .navbar__menu .navbar__link {
+    display: block;
+    padding: 10px 4px;           /* touch target */
+    font-size: 1rem;
+  }
+
+  .navbar__menu .navbar__link--active {
+    margin: 0;
+    padding: 10px 12px;
   }
 
   /* Touch targets */
