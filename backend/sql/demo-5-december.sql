@@ -11,7 +11,20 @@
 -- planen og skubber de resterende hundes forventede tider.
 --
 -- Fjern data igen med demo-5-december-reset.sql.
+--
+-- Tidszoner (#162): planned_entrance/actual_entrance er lokal dansk tid
+-- (TIME uden zone), men judging.judged_at er et Instant og gemmes i UTC.
+-- 5/12 er vintertid (CET = UTC+1), så judged_at = lokal tid - 1 time.
 -- =====================================================================
+
+-- judged_at skrives nedenfor som tekst med eksplicit '+00:00'.
+-- MySQL omregner en tekst med offset til sessionens tidszone, før den
+-- gemmes i en DATETIME-kolonne; derfor sættes sessionen midlertidigt til
+-- UTC (nulstilles nederst). Kommandoen står i en MySQL-"versionskommentar"
+-- (/*!40103 ... */, samme trick som mysqldump): MySQL udfører den, H2 ser
+-- den som en kommentar. H2 har judged_at som TIMESTAMP WITH TIME ZONE og
+-- læser '+00:00' direkte. Resultatet er samme øjeblik i begge databaser.
+/*!40103 SET time_zone = '+00:00' */;
 
 DROP TABLE IF EXISTS demo_judged;
 
@@ -49,7 +62,8 @@ SET actual_entrance = (SELECT CAST(d.entered_at AS TIME)
                        WHERE d.dog_showing_id = dog_showing.dog_showing_id)
 WHERE dog_showing_id IN (SELECT dog_showing_id FROM demo_judged);
 
--- 3) Bedømmelserne. judged_at = 2 min efter indgang (samme som seedet).
+-- 3) Bedømmelserne. judged_at = 2 min efter indgang (samme som seedet),
+--    omregnet fra dansk vintertid til UTC: TIMESTAMPADD(HOUR, -1, ...).
 --    Ca. hver 7. hund får næstbedste kvalitet; ca. hver 3. Excellent får CK.
 INSERT INTO judging (dog_showing_id, staff_assignment_id, grade, has_ck, critique, judged_at)
 SELECT d.dog_showing_id,
@@ -63,7 +77,11 @@ SELECT d.dog_showing_id,
        END,
        (d.grade_scale <> 'PUPPY' AND MOD(d.catalogue_number, 7) <> 0 AND MOD(d.catalogue_number, 3) = 0),
        'Velbygget hund i god kondition. Gode bevægelser fra siden. Fremvist godt. (demo)',
-       TIMESTAMPADD(MINUTE, 2, d.entered_at)
+       -- lokal tid (CET) - 1 time = UTC; '+00:00' fortæller databasen at det er UTC
+       CONCAT(TIMESTAMPADD(HOUR, -1, TIMESTAMPADD(MINUTE, 2, d.entered_at)), '+00:00')
 FROM demo_judged d;
 
 DROP TABLE demo_judged;
+
+-- Sessionens tidszone tilbage til serverens standard
+/*!40103 SET time_zone = DEFAULT */;
