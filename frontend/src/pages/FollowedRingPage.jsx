@@ -44,6 +44,7 @@ export default function FollowedRingPage() {
             return;
         }
 
+
         try {
             await unfollowRing(ring.id);
 
