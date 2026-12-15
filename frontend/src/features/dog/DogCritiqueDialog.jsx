@@ -1,3 +1,4 @@
+import { formatJudgedTime } from '../../utils/time.js';
 import Dialog from '../../components/Dialog.jsx';
 
 /**
@@ -25,10 +26,7 @@ export default function DogCritiqueDialog({ judgings = [] }) {
                     <li key={i}>
                         <time dateTime={j.judgedAt}>
                             Bedømt kl{' '}
-                            {new Date(j.judgedAt).toLocaleTimeString('da-DK', {
-                                hour: '2-digit',
-                                minute: '2-digit',
-                            })}
+                            {formatJudgedTime(j.judgedAt)}
                         </time>
                         <p>{j.critique}</p>
                     </li>

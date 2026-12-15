@@ -1,5 +1,6 @@
 import {useMemo} from 'react';
 import Accordion from '../../components/Accordion.jsx';
+import { judgedDate } from '../../utils/time.js';
 import DogHistoryRow from './DogHistoryRow.jsx';
 
 /**
@@ -27,7 +28,7 @@ export default function DogHistory({ judgings = [] }) {
                 if (!groups.has(key)) {
                     groups.set(key, {
                         showName: j.showName ?? 'Ukendt udstilling',
-                        showDate: j.showDate ?? j.judgedAt?.split('T')[0],
+                        showDate: j.showDate ?? judgedDate(j.judgedAt),
                         items: []
                     });
                 }
