@@ -1,111 +1,2171 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Brand — DKK design guide */
+  --color-primary: #99002E;          /* Brand red */
+  --color-primary-hover: #7a0024;
+  --color-primary-light: #c4335c;
+  --color-secondary: #2e395a;        /* Brand navy */
+  --color-secondary-hover: #1f2947;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Warm neutrals from DKK palette */
+  --color-cream-100: #f5f1e8;
+  --color-cream-200: #e7e2d3;
+  --color-cream-300: #c9c2b1;
+  --color-cream-400: #b0a891;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Backgrounds */
+  --color-bg-main: #f2eee4;
+  --color-bg-card: #ffffff;
+  --color-bg-elevated: #faf8f2;
+  --color-bg-subtle: #ece7db;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Text */
+  --color-text-main: #1f2433;
+  --color-text-heading: #2e395a;
+  --color-text-muted: #6b7280;
+  --color-text-inverse: #ffffff;
+
+  /* Borders */
+  --color-border: #ddd6c8;
+  --color-border-strong: #c9c2b1;
+  --color-border-focus: #99002E;
+
+  /* Shadows (navy-tinted for warmth) */
+  --shadow-sm: 0 1px 2px rgba(46, 57, 90, 0.06), 0 1px 3px rgba(46, 57, 90, 0.08);
+  --shadow-md: 0 4px 6px rgba(46, 57, 90, 0.06), 0 2px 4px rgba(46, 57, 90, 0.08);
+  --shadow-lg: 0 10px 20px rgba(46, 57, 90, 0.10), 0 4px 8px rgba(46, 57, 90, 0.06);
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --transition: 150ms ease-in-out;
+
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
+  background-color: var(--color-bg-main);
+  font-family: var(--font-family), sans-serif;
+  color: var(--color-text-main);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+
+/* =========================================
+   2. LAYOUT & CONTAINERS
+   ========================================= */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+/* =========================================
+   3. TYPOGRAPHY
+   ========================================= */
+h1 { font-size: 2rem;   margin-bottom: 6px;  color: var(--color-text-heading); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin-bottom: 12px; color: var(--color-text-heading); font-weight: 700; }
+h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--color-text-heading); font-weight: 600; }
+h4 { font-size: 1rem;   margin-bottom: 8px;  color: var(--color-text-heading); font-weight: 600; }
+
+.text-muted { color: var(--color-text-muted); font-size: 0.9rem; }
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+.navbar {
+  background-color: var(--color-secondary);
+  color: var(--color-text-inverse);
+  height: 72px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 3px solid var(--color-primary);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Ingen luft mellem de to navbars, når den kontekstuelle vises */
+.navbar:has(+ .navbar--contextual) {
+  margin-bottom: 0;
+}
+
+/* --- Logo / brand mark --- */
+.navbar__brand,
+a.navbar__brand {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Red brand dot before the wordmark */
+.navbar__brand::before {
+}
+
+/* Secondary wordmark — lighter weight, muted white */
+.navbar__brand-sub {
+  font-weight: 400;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  line-height: 1;
+}
+
+/* Contextual (light) sub-navbar variant */
+.navbar--contextual .navbar__brand,
+.navbar--contextual a.navbar__brand {
+  color: var(--color-text-heading);
+  font-size: 0.98rem;
+}
+
+.navbar--contextual .navbar__brand-sub {
+  color: var(--color-text-muted);
+  border-left-color: var(--color-border);
+}
+
+.navbar--contextual .navbar__brand::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(153, 0, 46, 0.22);
+  flex-shrink: 0;
+}
+
+
+/* Mobile: hide the sub-wordmark so it doesn't crowd the bar */
+@media (max-width: 640px) {
+  .navbar__brand-sub { display: none; }
+}
+
+.navbar__search {
+  flex: 1;
+  max-width: 420px;
+  margin: 0 16px;
+}
+
+.navbar__list {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.navbar__link {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.navbar__link:hover {
+  color: var(--color-text-inverse);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar__username {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-inverse);
+}
+
+/* On dark navbar, buttons need light variant */
+.navbar .btn {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.navbar .btn:hover {
+  background-color: var(--color-primary-light);
+}
+
+.navbar .btn--outline {
+  background-color: transparent;
+  color: var(--color-text-inverse);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.navbar .btn--outline:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Active state for top navbar (light-on-dark) */
+.navbar__link--active {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  margin: -6px -12px;
+}
+
+/* Contextual sub-navbar — light with red underline */
+.navbar--contextual {
+  background-color: var(--color-cream-100);
+  color: var(--color-text-main);
+  padding: 12px 24px;
+  margin-bottom: 32px;
+  border-bottom: 3px solid var(--color-primary);
+  box-shadow: none;
+}
+
+.navbar--contextual .navbar__brand {
+  font-size: 1.1rem;
+  color: var(--color-text-heading);
+}
+
+.navbar--contextual .navbar__link {
+  color: var(--color-text-main);
+  font-size: 0.9rem;
+}
+
+.navbar--contextual .navbar__link:hover {
+  color: var(--color-primary);
+}
+
+.navbar--contextual .navbar__link--active {
+  background-color: var(--color-bg-card);
+  color: var(--color-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   4. COMPONENTS: BUTTONS
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-primary);
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transition), box-shadow var(--transition),
+  transform var(--transition), border-color var(--transition);
+  box-shadow: 0 1px 2px rgba(46, 57, 90, 0.08);
+}
+
+.btn:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 2px 6px rgba(153, 0, 46, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(46, 57, 90, 0.1);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--outline {
+  background-color: var(--color-bg-card);
+  color: var(--color-text-main);
+  border: 1px solid var(--color-border-strong);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-bg-elevated);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   4.1 ERROR MESSAGE
+   ========================================= */
+.error-message {
+  background-color: var(--color-bg-card);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.error-message__title {
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.error-message__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* =========================================
+   5. RING PAGE
+   ========================================= */
+.ring-header { margin-bottom: 32px; }
+
+.ring-header__meta {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.breed-section { margin-bottom: 40px; }
+
+.breed-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sex-divider {
+  margin: 24px 0 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-heading);
+  border-left: 4px solid var(--color-primary);
+  padding-left: 12px;
+}
+
+/* =========================================
+   6. ACCORDION COMPONENT
+   ========================================= */
+.accordion {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.accordion:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.accordion__header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-heading);
+  text-align: left;
+  transition: background-color var(--transition);
+}
+
+.accordion__header:hover {
+  background-color: var(--color-bg-elevated);
+}
+
+.accordion__chevron {
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.accordion__chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.accordion__body {
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.accordion__header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.accordion__trailing-text {
+  font-weight: normal;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* =========================================
+   7. DOG ROWS
+   ========================================= */
+.dog-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dog-row:last-child { border-bottom: none; }
+
+.dog-row__info {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dog-row__cat-num {
+  font-weight: 700;
+  font-size: 1.1rem;
+  min-width: 40px;
+  color: var(--color-primary);
+}
+
+.dog-row__name {
+  font-weight: 600;
+  transition: color var(--transition);
+}
+/* 1. Ensure the markers container can wrap the dialog and badges nicely */
+.dog-row__markers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px; /* Adjust this if you want more/less space between badges */
+}
+
+/* 2. Strip the default button styling and make it match the badge size */
+.dog-row__markers .btn {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  height: auto;
+  min-height: 0;
+  line-height: 1.4;
+  background-color: transparent;
+  color: var(--color-text-main);
+  border: 1px solid var(--color-border);
+  font-weight: 500;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* 3. Add a nice hover state so it feels clickable */
+.dog-row__markers .btn:hover {
+  background-color: #f2f2f2;
+  border-color: var(--color-border-strong);
+}
+
+/* 4. Fix the wrapper span so it doesn't break the flex alignment */
+.dog-row__markers > span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.marker-grade { color: var(--color-primary); font-weight: 700; }
+.marker-ck    { color: var(--color-primary); font-weight: 700; }
+.marker-critique { color: var(--color-text-muted); }
+
+.dog-row__actions {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;   /* Følg-knap og placeringer højrestilles */
+  gap: 6px;
+}
+
+/* Klasse- og BIK-placering under Følg-knappen */
+.dog-row__placements {
+  display: flex;
+  gap: 6px;
+}
+
+/* Roset i DogRow: flugter med badges, båndene må gerne gå lidt under linjen */
+.rosette {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+.dog-row--clickable {
+  cursor: pointer;
+  transition: background-color 0.15s ease, padding 0.15s ease;
+  border-radius: var(--radius-sm);
+}
+
+.dog-row--clickable:hover {
+  background-color: var(--color-bg-elevated);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.dog-row--clickable:hover .dog-row__name {
+  color: var(--color-primary);
+}
+
+.dog-row--clickable:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   8. SEARCH BAR
+   ========================================= */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.search-bar {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+.navbar .search-bar { max-width: 100%; }
+
+.search-bar__input {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  color: var(--color-text-main);
+  font: inherit;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Mørk navbar  */
+.navbar > .navbar__search .search-bar__input,
+.navbar .search-bar__input {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--color-text-inverse);
+}
+
+.navbar .search-bar__input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.navbar .search-bar__input:focus {
+  outline: none;
+  border-color: var(--color-primary-light);
+  box-shadow: 0 0 0 3px rgba(196, 51, 92, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.search-bar__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(153, 0, 46, 0.15);
+}
+
+.search-bar__input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.search-bar__dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  max-height: 360px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.search-bar__item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: none;
+  color: var(--color-text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.search-bar__item:hover,
+.search-bar__item:focus {
+  background: var(--color-bg-elevated);
+}
+
+.search-bar__type {
+  min-width: 52px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.search-bar__empty {
+  padding: 10px 14px;
+  color: var(--color-text-muted);
+}
+
+/* =========================================
+   9. BADGES — DKK farver
+   ========================================= */
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Baby / Puppy classes */
+.badge--very-promising  { background-color: #d6336c; color: #fff; }        /* Særdeles lovende — rose */
+.badge--promising       { background-color: #5bc0de; color: #fff; }        /* Lovende — light blue */
+.badge--less-promising  { background-color: #e6b800; color: #1f2433; }     /* Mindre lovende — gold */
+
+/* Quality grades (per DKK chart) */
+.badge--excellent       { background-color: #c8102e; color: #fff; }        /* Red */
+.badge--very-good       { background-color: #1e4d8c; color: #fff; }        /* Deep blue */
+.badge--good            { background-color: #e6b800; color: #1f2433; }     /* Gold/yellow */
+.badge--sufficient      { background-color: #4a7c3a; color: #fff; }        /* Forest green */
+.badge--cannot-be-judged{ background-color: #6b4423; color: #fff; }        /* Brown */
+.badge--disqualified    { background-color: #6b7280; color: #fff; }        /* Grey */
+
+/* Champion / competition */
+.badge--ck              { background-color: #f8bbd0; color: #7a0024; border: 1px solid #e8a0c0; } /* Champion quality */
+.badge--certificate     { background-color: #c8102e; color: #fff; }
+.badge--reserve-certificate { background-color: #7ec8e3; color: #1f2433; }
+.badge--cacib           { background-color: #fff; color: #1f2433; border: 1px solid #1f2433; }
+.badge--reserve-cacib   { background-color: #f39c12; color: #fff; }
+.badge--nordic          { background-color: #1a1a1a; color: #fff; }
+.badge--nordic-reserve  { background-color: #6b7280; color: #fff; }
+.badge--junior-certificate   { background-color: #2e8b57; color: #fff; }
+.badge--junior-reserve       { background-color: #7ec8e3; color: #1f2433; }
+.badge--veteran-certificate  { background-color: #99002E; color: #fff; }
+.badge--veteran-reserve      { background-color: #7ec8e3; color: #1f2433; }
+
+/* --- Breed-level awards --- */
+.badge--bir {
+  background-color: #99002E;   /* Red + gold roset at DKK */
+  color: #fff;
+  border: 1px solid #f2c14e;
+}
+.badge--bim {
+  background-color: #4a7c3a;   /* Green + white roset */
+  color: #fff;
+  border: 1px solid #c9e2c0;
+}
+
+/* --- Baby / puppy of breed --- */
+.badge--best-baby {
+  background-color: #d6336c;
+  color: #fff;
+}
+.badge--best-puppy {
+  background-color: #1e4d8c;
+  color: #fff;
+}
+
+.badge--default         { background-color: #9e9e9e; color: #fff; }
+.badge--light           { background-color: #fff; color: var(--color-text-main); border: 1px solid var(--color-border); }
+.badge--primary         { background-color: var(--color-primary); color: #fff; }
+
+
+.text-green { color: #2e7d32; font-weight: 600; }
+.badge--absent { background-color: #9e9e9e; color: white; }
+
+.dog-row__markers { align-items: center; }
+
+.placement {
+  display: inline-block;
+  min-width: 64px;
+  padding: 3px 12px;
+  border-radius: 3px;            /* kort-agtig, ikke pille-formet som .badge */
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.placement--1    { background-color: #e63946; color: white; }  /* rødt kort */
+.placement--2    { background-color: #1f2f5c; color: white; }  /* blåt kort */
+.placement--3    { background-color: #f2d21b; color: #222; }   /* gult kort */
+.placement--4    { background-color: #1e9e5a; color: white; }  /* grønt kort */
+.placement--none { background-color: #e0e0e0; color: #222; box-shadow: none; }
+/* =========================================
+   10. RING CARDS & GRID
+   ========================================= */
+.ring-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.ring-card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: 22px 20px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-top: 4px solid var(--color-primary);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.ring-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.ring-card__actions {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: max-content;
+  z-index: 1;
+}
+
+.ring-card__actions .follow-button {
+  display: inline-flex;
+  width: auto;
+  white-space: nowrap;
+}
+
+.ring-card__location-badge {
+  background-color: rgba(46, 57, 90, 0.12);
+  color: var(--color-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.ring-card__header {
+  margin-top: 0;
+  margin-bottom: 16px;
+  max-width: calc(100% - 130px);
+}
+
+.ring-card__title {
+  font-size: 2rem;
+  margin-bottom: 4px;
+  font-weight: 700;
+  color: var(--color-text-heading);
+  letter-spacing: -0.02em;
+}
+
+.ring-card__start {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.ring-card__breed-list {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.ring-card__breed-list li { margin-bottom: 6px; }
+
+.ring-card__btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* =========================================
+   11. BREED GRID + CARDS
+   ========================================= */
+.breed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.breed-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--transition), border-color var(--transition),
+  transform var(--transition);
+}
+
+.breed-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+  transform: translateY(-2px);
+}
+
+.breed-card__image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-subtle);
+  margin-bottom: 10px;
+}
+
+.breed-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-text-heading);
+  gap: 8px;
+}
+
+.breed-card__title a {
+  color: var(--color-text-heading);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.breed-card__title a:hover {
+  color: var(--color-primary);
+}
+
+.breed-card__title a span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.breed-card__title a:hover span {
+  transform: translateX(4px);
+}
+
+.breed-card__desc {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-bottom: 15px;
+  flex-grow: 1;
+  line-height: 1.5;
+}
+
+.breed-card__rings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* =========================================
+   12. RING BADGES (på breed cards)
+   ========================================= */
+.ring-badge {
+  display: inline-block;
+  background-color: var(--color-secondary);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.ring-badge--link {
+  text-decoration: none;
+  transition: background-color var(--transition), transform var(--transition);
+  display: inline-block;
+}
+
+.ring-badge--link:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   13. RING LIST PAGE
+   ========================================= */
+.ring-list__date {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-top: -10px;
+  margin-bottom: 24px;
+}
+
+.ring-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.ring-filters__button {
+  padding: 9px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+  color: var(--color-text-main);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color var(--transition), color var(--transition),
+  border-color var(--transition), box-shadow var(--transition);
+}
+
+.ring-filters__button:hover {
+  background-color: var(--color-bg-elevated);
+  border-color: var(--color-border-strong);
+}
+
+.ring-filters__button--active {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+  box-shadow: 0 2px 6px rgba(153, 0, 46, 0.25);
+}
+
+.ring-filters__button--active:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.ring-filters__clear:hover {
+  background-color: var(--color-bg-elevated);
+}
+
+/* =========================================
+   14. TABS
+   ========================================= */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.tabs__tab {
+  background-color: var(--color-bg-card);
+  color: var(--color-text-main);
+  border: 1px solid var(--color-border);
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.tabs__tab:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.tabs__tab--active {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+  box-shadow: 0 2px 6px rgba(153, 0, 46, 0.25);
+}
+
+.tabs__tab--active:hover:not(:disabled) {
+  color: #fff;
+  background-color: var(--color-primary-hover);
+}
+
+.tabs__tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   15. DOG CARDS & GRID
+   ========================================= */
+.dog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.dog-card {
+  position: relative;
+  background-color: var(--color-bg-card);
+  border: 4px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.dog-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.dog-card--male    { border-color: #1e4d8c; }                 /* Navy blue = male */
+.dog-card--female  { border-color: var(--color-primary); }    /* Brand red = female */
+
+.dog-card__image {
+  width: 75%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-subtle);
+  margin-bottom: 12px;
+}
+
+.dog-card__image--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  width: 75%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-bg-subtle);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.dog-card__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+  color: var(--color-text-heading);
+}
+
+.dog-card__cat-num {
+  font-weight: 700;
+  margin-right: 8px;
+  color: var(--color-primary);
+}
+
+.dog-card__detail { line-height: 1.3; }
+
+.dog-card__muted {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.status-badge {
+  margin-top: 16px;
+  padding: 7px 18px;
+  border-radius: var(--radius-sm);
+  background-color: #9ca3af;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.status-badge--judged {
+  background-color: #4a7c3a;
+}
+
+.dog-card__certificates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.dog-card__follow {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.dog-card--clickable {
+  cursor: pointer;
+}
+
+.dog-card--clickable:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   16. FOLLOWED PAGE
+   ========================================= */
+.followed-page__section { margin-bottom: 30px; }
+
+.followed-page__section--active {
+  background-color: var(--color-bg-elevated);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 16px 20px 22px;
+}
+
+.followed-page__heading {
+  margin: 10px 0 15px;
+}
+
+/* =========================================
+   17. FOLLOW BUTTON
+   ========================================= */
+.follow-button {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+}
+
+/* --- Follow button: outline -> primary on hover, everywhere --- */
+.follow-button.btn--outline:hover,
+.follow-button.btn--outline:focus-visible {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+  box-shadow: 0 2px 6px rgba(153, 0, 46, 0.28);
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   18. SHOWS PAGE
+   ========================================= */
+.shows-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin: 20px 0 16px;
+}
+
+.shows-page__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-heading);
+}
+
+.shows-page__filter select {
+  font: inherit;
+  font-weight: 400;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-card);
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.shows-page__filter select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(153, 0, 46, 0.15);
+}
+
+.show-table__wrapper {
+  overflow-x: auto;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.show-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.show-table th,
+.show-table td {
+  text-align: left;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--color-border);
+  max-width: 200px;
+  vertical-align: top;
+}
+
+.show-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+  background-color: var(--color-secondary);
+  color: #fff;
+  border-bottom: none;
+  position: sticky;
+  top: 0;
+}
+
+.show-table__date,
+.show-table td:last-child {
+  white-space: nowrap;
+}
+
+.show-table tbody tr {
+  transition: background-color var(--transition);
+}
+
+.show-table tbody tr:hover {
+  background-color: var(--color-bg-elevated);
+}
+
+.show-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.show-table__date {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   19. SHOW DETAILS PAGE
+   ========================================= */
+.show-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.show-details__section {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.show-details__back { font-size: 0.9rem; }
+
+.show-hero {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 6;
+  min-height: 220px;
+  max-height: 420px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(135deg, #2e395a 0%, #1f2947 100%) center / cover no-repeat;
+  position: relative;
+}
+
+.show-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(20, 24, 40, 0.5) 100%);
+  pointer-events: none;
+}
+
+.show-hero__text {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 20px 24px;
+  background-color: rgba(20, 24, 40, 0.72);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  border-top: 4px solid var(--color-primary);
+}
+
+.show-hero__text h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.1;
+  color: #fff;
+}
+
+.show-hero__kicker {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
+  margin-bottom: 6px;
+}
+
+.show-details__layout {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 40px;
+}
+
+.show-details__main {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.catalogue-box {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--color-primary);
+}
+
+.catalogue-box__toggle {
+  width: 100%;
+  min-height: 48px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.catalogue-box__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.catalogue-box__step {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-heading);
+}
+
+.catalogue-box__days {
+  display: flex;
+  gap: 8px;
+}
+
+.catalogue-box__days .tabs__tab {
+  flex: 1;
+  min-height: 44px;
+}
+
+.catalogue-box__link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.catalogue-box__link:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-bg-elevated);
+}
+
+.show-details__post + .show-details__post { margin-top: 16px; }
+
+.program + .program { margin-top: 16px; }
+
+.program__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.program__item {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.program__item:first-child { border-top: none; }
+
+.program__time {
+  flex: 0 0 64px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.facility-list {
+  padding-left: 20px;
+  margin: 8px 0 16px;
+}
+
+.facility-list li + li { margin-top: 4px; }
+
+.show-details__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+}
+
+.show-details__facts dt { font-weight: 700; color: var(--color-text-heading); }
+
+/* =========================================
+   20. BREED PAGE
+   ========================================= */
+.breed-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.breed-header__image {
+  width: 320px;
+  max-width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.breed-header__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 320px;
+  min-width: 0; /* VIGTIGT - holder str i orden */
+}
+
+.breed-header__info h1 { margin: 0; }
+
+.breed-header__link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary) !important;
+  font-size: 0.9rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breed-header__link:hover {
+  text-decoration: underline;
+}
+
+.dog-row__status {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.breed-header__description {
+  margin: 8px 0 16px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  word-break: break-word;
+  overflow-wrap: break-word;
+  max-width: 75ch;
+}
+
+.breed-header__link-wrapper { margin-top: 16px; }
+
+/* =========================================
+   21. PROFILE & DOG PAGE
+   ========================================= */
+.profile {
+  background-color: var(--color-bg-card);
+  padding: 22px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.profile h3 {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.dog-page img {
+  max-width: 300px;
+  border-radius: var(--radius-md);
+  margin-bottom: 15px;
+  display: block;
+  box-shadow: var(--shadow-sm);
+}
+
+.dog-page__critique {
+  margin: 10px;
+  border-block: solid;
+  writing-mode: horizontal-tb;
+}
+
+.dog-page__actions { margin: 16px 0; }
+
+.dog-page__badges,
+.dog-page__rings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.dog-page__breeder {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.dog-page__breeder h4 {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-text-muted);
+}
+
+.dog-page__contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dog-page__contact li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dog-page__contact svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.dog-page__contact a {
+  color: var(--color-text-main);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.dog-page__contact a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* =========================================
+   22. DOG HISTORY
+   ========================================= */
+.dog-history { margin-top: 24px; }
+.dog-history h3 { margin-bottom: 16px; }
+
+.dog-history__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dog-history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dog-history-row:last-child { border-bottom: none; }
+
+.dog-history-row__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dog-history-row__class {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-text-heading);
+}
+
+.dog-history-row__judge { font-size: 0.85rem; }
+
+.dog-history-row__result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dog-history-row__action {
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--color-border);
+}
+
+.dog-history-row__action .btn {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+}
+
+/* =========================================
+   23. TIME BADGES
+   ========================================= */
+.text-red {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.time-badge s {
+  text-decoration: line-through;
+  text-decoration-color: currentColor;
+}
+
+.ring-card__start .time-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  margin-bottom: 4px;
+}
+
+/* =========================================
+   24. DEFINITION LIST
+   ========================================= */
+.definition-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  margin: 12px 0;
+}
+
+.definition-list dt { font-weight: 700; color: var(--color-text-heading); }
+.definition-list dd { margin: 0; }
+
+/* =========================================
+   25. DIALOG (native <dialog>)
+   ========================================= */
+.dialog[open] {
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+  color: var(--color-text-main);
+  box-shadow: var(--shadow-lg);
+  width: min(600px, 90vw);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog::backdrop {
+  background-color: rgba(20, 24, 40, 0.60);
+  backdrop-filter: blur(2px);
+}
+
+.dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.dialog__header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.icon-inline {
+  display: inline-block;
+  vertical-align: middle;
+  transform: translateY(-1px);
+  padding: 0.1em;
+  margin: auto 6px;
+  background-position: center;
+}
+
+/* =========================================
+   26. CRITIQUE DIALOG
+   ========================================= */
+.critique-dialog__list {
+  list-style: none;
+  padding: 20px;
+  margin: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.critique-dialog__list li {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.critique-dialog__list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.critique-dialog__list time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.critique-dialog__list p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* =========================================
+   27. LOGIN PAGE
+   ========================================= */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  gap: 30px;
+  background: linear-gradient(160deg, var(--color-bg-main) 0%, var(--color-cream-200) 100%);
+}
+
+.login-container h1 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+  text-align: center;
+  color: var(--color-text-heading);
+}
+
+.login-container h2 {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-container form {
+  width: 100%;
+  max-width: 380px;
+  background-color: var(--color-bg-card);
+  padding: 28px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border-top: 4px solid var(--color-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.login-container input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(153, 0, 46, 0.15);
+}
+
+.login-container button {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.login-container button:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 2px 8px rgba(153, 0, 46, 0.3);
+}
+
+.login-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-container p {
+  margin-top: 12px;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+/* =========================================
+   28. CATALOGUE TOOLBAR
+   ========================================= */
+.catalogue-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.catalogue-toolbar__date {
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 9px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+  color: var(--color-text-heading);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   29. RESPONSIVE — Tablet (≤ 900px)
+   ========================================= */
+@media (max-width: 900px) {
+  .ring-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .navbar--contextual {
+    padding: 10px 16px;
+  }
+
+  .app-container {
+    padding: 20px 16px 40px;
+  }
+}
+
+/* =========================================
+   30. RESPONSIVE — Mobile (≤ 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    min-height: 64px;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .navbar__brand {
+    font-size: 1rem;
+  }
+
+  .navbar__search {
+    order: 10;
+    flex: 1 0 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .navbar__list {
+    gap: 14px;
+    order: 5;
+  }
+
+  .navbar__link {
+    font-size: 0.85rem;
+  }
+
+  .navbar--contextual .navbar__list {
+    gap: 10px;
+  }
+
+  .navbar__actions {
+    gap: 8px;
+  }
+
+  /* Touch targets */
+  .btn {
+    min-height: 42px;
+    padding: 10px 16px;
+  }
+
+  .tabs__tab,
+  .ring-filters__button {
+    min-height: 42px;
+    padding: 10px 16px;
+  }
+
+  /* Ring card: actions become static so title isn't clipped */
+  .ring-card__actions {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .ring-card__header {
+    max-width: 100%;
+  }
+
+  /* Dog rows stack vertically */
+  .dog-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dog-row__actions {
+    margin-left: 0;
+    align-self: stretch;
+    align-items: stretch;
+  }
+
+  .dog-row__actions .btn {
+    width: 100%;
+  }
+
+  .dog-row__actions .btn--outline:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+    box-shadow: 0 2px 6px rgba(153, 0, 46, 0.25);
+  }
+
+  /* Show details: single column */
+  .show-details__layout {
+    flex-direction: column;
+  }
+
+  .catalogue-box {
+    width: 100%;
+  }
+
+  .breed-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .breed-header__image {
+    width: 100%;
+  }
+
+  /* Tables: tighten up */
+  .show-table th,
+  .show-table td {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* Dialog near-fullscreen */
+  .dialog[open] {
+    width: 94vw;
+    max-height: 92vh;
+  }
+
+  .critique-dialog__list {
+    padding: 16px;
+    max-height: 70vh;
+  }
+
+  /* History row stacks */
+  .dog-history-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dog-history-row__action {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    width: 100%;
+  }
+
+  .dog-history-row__action .btn {
+    width: 100%;
+  }
+
+  /* Typography scale-down */
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+  h3 { font-size: 1.1rem; }
+
+  .ring-card__title { font-size: 1.6rem; }
+
+  /* App container */
+  .app-container {
+    padding: 16px 14px 40px;
+  }
+}
+
+/* =========================================
+   31. RESPONSIVE — Small phone (≤ 480px)
+   ========================================= */
+@media (max-width: 480px) {
+  .ring-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .breed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar__list {
+    order: 20;
+    flex-basis: 100%;
+    justify-content: center;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .navbar--contextual .navbar__list {
+    border-top-color: var(--color-border);
+    padding-top: 6px;
+  }
+
+  .login-container form {
+    padding: 22px;
+  }
+
+  .show-hero {
+    aspect-ratio: 4 / 3;
+    min-height: 180px;
+  }
+
+  .show-hero__text {
+    padding: 14px 16px;
+  }
+
+  .show-details__facts {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .show-details__facts dt {
+    margin-top: 8px;
+  }
+
+  .definition-list {
+    grid-template-columns: 1fr;
+    gap: 4px 0;
+  }
+
+  .definition-list dt { margin-top: 8px; }
+
+  .sex-divider {
+    font-size: 1rem;
+  }
 }
