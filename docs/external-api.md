@@ -11,7 +11,7 @@ dubletter.
 | `GET` | `/api/v1/entries?showDayId={id}` | Dagens tilmeldinger | 200, 400 uden `showDayId`, 404 ukendt dag, 401 |
 | `PUT` | `/api/v1/results` | Importér en batch af bedømmelser (upsert) | 200 + opsummering, 400, 401 |
 | `GET` | `/api/v1/results?showDayId={id}` | Dagens bedømmelser | 200, 400, 404, 401 |
-| `DELETE` | `/api/v1/results/{dogShowingId}` | Slet én bedømmelse (nulstil en demo) | 204, 404 (ukendt fremvisning eller ingen bedømmelse), 401 |
+| `DELETE` | `/api/v1/results/{dogShowingId}` | Nulstil én fremvisning: slet bedømmelsen og/eller "ikke mødt" | 204, 404 (ukendt fremvisning eller intet at nulstille), 401 |
 
 ## Adgang: X-API-Key
 
@@ -121,24 +121,27 @@ Eksempelfil: [`external-api/results-example.json`](external-api/results-example.
 |---|---|---|
 | `dogShowingId` | `dogShowingId` eller `entryId` | Fremvisningen (hunden i en bedømmelsesblok) |
 | `entryId` | `dogShowingId` eller `entryId` | Tilmeldingen. Virker, når tilmeldingen har præcis én fremvisning (det normale). |
-| `grade` | påkrævet | `SAERDELES_LOVENDE`, `LOVENDE`, `MINDRE_LOVENDE` (hvalpe) eller `EXCELLENT`, `VERY_GOOD`, `GOOD`, `SUFFICIENT`, `CANNOT_BE_JUDGED`, `DISQUALIFIED` |
-| `judgedAt` | påkrævet | ISO-8601 **med offset eller Z**, fx `2026-12-05T10:17:00+01:00` eller `2026-12-05T09:17:00Z` |
+| `grade` | påkrævet (undtagen ved `absent`) | `SAERDELES_LOVENDE`, `LOVENDE`, `MINDRE_LOVENDE` (hvalpe) eller `EXCELLENT`, `VERY_GOOD`, `GOOD`, `SUFFICIENT`, `CANNOT_BE_JUDGED`, `DISQUALIFIED` |
+| `judgedAt` | påkrævet (undtagen ved `absent`) | ISO-8601 **med offset eller Z**, fx `2026-12-05T10:17:00+01:00` eller `2026-12-05T09:17:00Z` |
 | `hasCk` | valgfri | `true`/`false` (standard `false`) |
 | `classPlacement` | valgfri | Placering i klassen, 1..n |
 | `sexPlacement` | valgfri | Placering i bedste hanhund/tæve (BIK), 1-4 |
 | `critique` | valgfri | Dommerens kritik |
 | `awards` | valgfri | Fx `["CAC", "BIR"]`. Se `AwardType` for alle værdier. |
+| `absent` | valgfri | `true` = hunden er ikke mødt. De øvrige felter ignoreres. |
 
 Regler:
 
 - **Upsert pr. fremvisning.** Rækken erstatter hele bedømmelsen: felter, der udelades, bliver
   tomme. Samme række sendt igen giver `unchanged`.
 - **Dommeren** sættes automatisk til blokkens dommer (`StaffAssignment` med rolle `dommer`,
-  lavest id), ligesom i seed og `backend/sql/demo-5-december.sql`.
+  lavest id), ligesom i seed og `backend/sql/demo-5-december.sql`. En blok uden dommer afvises.
 - Bedømmelsen valideres mod projektets regler (`JudgingRules`): karakter skal passe til
   klassens skala, CK kræver Excellent, BIK kræver CK, præmier skal være lovlige osv.
   Overtrædelser står i `errors`.
-- Fraværende hunde kan ikke bedømmes.
+- **Ikke mødt:** `{"entryId": 706, "absent": true}` markerer hunden som "IKKE MØDT", når
+  ringsekretæren krydser den af. Hunden bliver stående i kataloget. En hund, der er meldt ikke
+  mødt, kan ikke bedømmes, og en bedømt hund kan ikke meldes ikke mødt. Nulstil med `DELETE`.
 
 ```bash
 curl -s -X PUT "$BASE/api/v1/results" \

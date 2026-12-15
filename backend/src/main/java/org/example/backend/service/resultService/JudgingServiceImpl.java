@@ -35,6 +35,7 @@ import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -79,11 +80,33 @@ public class JudgingServiceImpl implements JudgingService {
     @Override
     @Transactional
     public void deleteResult(int dogShowingId) {
+        // Nulstiller fremvisningen: fjerner bedømmelsen og/eller "ikke mødt"
         DogShowing showing = dogShowingService.findOrThrow(dogShowingId);
-        Judging judging = judgingRepository.findByDogShowing_Id(dogShowingId)
-                .orElseThrow(() -> new JudgingNotFoundException(dogShowingId));
-        showing.setJudging(null);
-        judgingRepository.delete(judging);
+        Optional<Judging> judging = judgingRepository.findByDogShowing_Id(dogShowingId);
+        if (judging.isEmpty() && !showing.isAbsent()) {
+            throw new JudgingNotFoundException(dogShowingId);
+        }
+        showing.setAbsent(false);
+        judging.ifPresent(j -> {
+            showing.setJudging(null);
+            judgingRepository.delete(j);
+        });
+    }
+
+    /**
+     * "Ikke mødt": hunden bliver stående i kataloget, men markeres fraværende,
+     * når ringsekretæren krydser den af. En allerede bedømt hund kan ikke meldes fraværende.
+     */
+    private ImportOutcome markAbsent(DogShowing showing) {
+        if (showing.isAbsent()) {
+            return ImportOutcome.UNCHANGED;
+        }
+        if (judgingRepository.findByDogShowing_Id(showing.getId()).isPresent()) {
+            throw new ImportRowException("Fremvisning " + showing.getId()
+                    + " er allerede bedømt og kan ikke meldes \"ikke mødt\".");
+        }
+        showing.setAbsent(true);
+        return ImportOutcome.UPDATED;
     }
 
     /**
@@ -92,13 +115,20 @@ public class JudgingServiceImpl implements JudgingService {
      */
     ImportOutcome importResult(ResultImportRow row) {
         DogShowing showing = resolveShowing(row);
+        if (Boolean.TRUE.equals(row.absent())) {
+            return markAbsent(showing);
+        }
         if (showing.isAbsent()) {
-            throw new ImportRowException("Hunden er meldt fraværende i fremvisning " + showing.getId() + ".");
+            throw new ImportRowException("Hunden er meldt \"ikke mødt\" i fremvisning " + showing.getId()
+                    + ". Nulstil med DELETE /api/v1/results/" + showing.getId() + " først.");
         }
         JudgingBlock block = showing.getJudgingBlock();
         if (block == null) {
             throw new ImportRowException("Fremvisning " + showing.getId() + " er ikke placeret i en bedømmelsesblok.");
         }
+        // En bedømmelsesblok har altid en dommer. Uden dommer er der ingen bedømmelse at gemme.
+        StaffAssignment judge = staffAssignmentService.findJudgeForBlock(block.getId())
+                .orElseThrow(() -> new ImportRowException("Bedømmelsesblok " + block.getId() + " har ingen dommer."));
 
         Grade grade = parseGrade(row.grade());
         Instant judgedAt = parseJudgedAt(row.judgedAt());
@@ -107,7 +137,6 @@ public class JudgingServiceImpl implements JudgingService {
 
         validateAgainstRules(showing, block, grade, hasCk, row, awards);
 
-        StaffAssignment judge = staffAssignmentService.findJudgeForBlock(block.getId()).orElse(null);
         Judging existing = judgingRepository.findByDogShowing_Id(showing.getId()).orElse(null);
         if (existing != null && sameJudging(existing, grade, judgedAt, hasCk, row, awards, judge)) {
             return ImportOutcome.UNCHANGED;

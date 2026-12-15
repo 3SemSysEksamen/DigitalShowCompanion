@@ -88,7 +88,7 @@ class JudgingServiceImplTest {
 
     private ResultImportRow excellentWithCk() {
         return new ResultImportRow(5, null, "EXCELLENT", "2026-12-05T10:17:00+01:00",
-                true, 1, null, "Fin hund", List.of("CAC"));
+                true, 1, null, "Fin hund", List.of("CAC"), null);
     }
 
     @Test
@@ -126,7 +126,7 @@ class JudgingServiceImplTest {
 
         // Samme tidspunkt i UTC skal også genkendes som uændret
         ResultImportRow sameInUtc = new ResultImportRow(5, null, "EXCELLENT", "2026-12-05T09:17:00Z",
-                true, 1, null, "Fin hund", List.of("CAC"));
+                true, 1, null, "Fin hund", List.of("CAC"), null);
         ImportSummaryDTO summary = judgingService.importResults(List.of(sameInUtc));
 
         assertThat(summary.unchanged()).isEqualTo(1);
@@ -140,7 +140,7 @@ class JudgingServiceImplTest {
         when(judgingRepository.findByDogShowing_Id(5)).thenReturn(Optional.empty());
         // CK kræver Excellent
         ResultImportRow veryGoodWithCk = new ResultImportRow(5, null, "VERY_GOOD", "2026-12-05T10:17:00+01:00",
-                true, null, null, null, List.of());
+                true, null, null, null, List.of(), null);
 
         ImportSummaryDTO summary = judgingService.importResults(List.of(veryGoodWithCk, excellentWithCk()));
 
@@ -150,6 +150,31 @@ class JudgingServiceImplTest {
                     assertThat(e.index()).isZero();
                     assertThat(e.message()).contains("CK kræver EXCELLENT");
                 });
+    }
+
+    @Test
+    void importResults_absentRow_marksShowingAsNotPresent() {
+        when(dogShowingService.findOrThrow(5)).thenReturn(showing);
+        when(judgingRepository.findByDogShowing_Id(5)).thenReturn(Optional.empty());
+        ResultImportRow absent = new ResultImportRow(5, null, null, null, null, null, null, null, null, true);
+
+        ImportSummaryDTO summary = judgingService.importResults(List.of(absent));
+
+        assertThat(summary.updated()).isEqualTo(1);
+        assertThat(showing.isAbsent()).isTrue();
+        verify(judgingRepository, never()).save(any());
+    }
+
+    @Test
+    void importResults_blockWithoutJudge_isRejected() {
+        when(dogShowingService.findOrThrow(5)).thenReturn(showing);
+        when(staffAssignmentService.findJudgeForBlock(11)).thenReturn(Optional.empty());
+
+        ImportSummaryDTO summary = judgingService.importResults(List.of(excellentWithCk()));
+
+        assertThat(summary.errors()).singleElement()
+                .satisfies(e -> assertThat(e.message()).contains("har ingen dommer"));
+        verify(judgingRepository, never()).save(any());
     }
 
     @Test

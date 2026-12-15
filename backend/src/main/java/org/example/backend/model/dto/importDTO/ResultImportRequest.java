@@ -23,6 +23,7 @@ public record ResultImportRequest(
      *                 OffsetDateTime), så et ugyldigt tidspunkt kun rammer den ene række; parses
      *                 med OffsetDateTime.parse i servicen.
      * @param awards   navne på AwardType, fx ["CAC", "BIR"]. Tom/null = ingen præmier.
+     * @param absent   true = hunden er ikke mødt ("IKKE MØDT"). Øvrige felter ignoreres så.
      */
     public record ResultImportRow(
             Integer dogShowingId,
@@ -33,6 +34,7 @@ public record ResultImportRequest(
             Integer classPlacement,
             Integer sexPlacement,
             String critique,
-            List<String> awards
+            List<String> awards,
+            Boolean absent
     ) {}
 }
