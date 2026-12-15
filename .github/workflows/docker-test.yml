@@ -21,3 +21,8 @@ jobs:
 
           # Stop and remove the containers
           docker compose --env-file .env.example -f compose.test.yml down
+
+      # Ved fejl: vis backendens egen log, så man kan se om det er kode eller timing
+      - name: Vis app-log ved fejl
+        if: failure()
+        run: docker compose --env-file .env.example -f compose.test.yml logs --tail=200 app

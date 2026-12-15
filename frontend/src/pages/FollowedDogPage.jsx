@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import DogCard from "../components/cards/DogCard.jsx";
 import { getFollowedDog, unfollowDog } from "../api/UserApi.js";
 import ErrorMessage from "../components/ErrorMessage.jsx";
+import { useShowDayId } from "../context/ShowDayContext.jsx";
+import FollowNavigation from "../components/FollowNavigation.jsx";
 
 const REFRESH_INTERVAL = 60000; // = 1 min.
 
@@ -55,10 +57,7 @@ export default function FollowedDogPage() {
 
     return (
         <section className="followed-page">
-            <div className="tabs">
-                <button className="tabs__tab tabs__tab--active">Hunde jeg følger</button>
-                <button className="tabs__tab" disabled>Mine hunde</button>
-            </div>
+            <FollowNavigation active="dogs" />
 
             {loading && <p>Henter hunde...</p>}
             <ErrorMessage title="Kunne ikke hente de hunde, du følger" error={error} />
