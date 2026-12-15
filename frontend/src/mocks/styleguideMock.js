@@ -58,17 +58,17 @@ const VERY_PROMISING = {
     hasCk: false,
     sexPlacement: 1,
     critique: 'Meget lovende baby.',
-    judgedAt: '2026-11-07T12:10:00'
+    judgedAt: '2026-11-07T11:10:00Z'
 };
 
 const EXCELLENT_CK = {
     grade: 'EXCELLENT', awards: ['CK'], classPlacement: 1, hasCk: true,
-    sexPlacement: 1, critique: 'Flot type og bevægelse.', judgedAt: '2026-11-07T12:10:00',
+    sexPlacement: 1, critique: 'Flot type og bevægelse.', judgedAt: '2026-11-07T11:10:00Z',
 };
 
 const VERY_GOOD = {
     grade: 'VERY_GOOD', awards: [], classPlacement: 2, hasCk: false,
-    sexPlacement: null, critique: null, judgedAt: '2026-11-07T12:14:00',
+    sexPlacement: null, critique: null, judgedAt: '2026-11-07T11:14:00Z',
 };
 
 export const ringDetails = {
@@ -199,8 +199,8 @@ export const dogProfileShowView = {
     imageUrl: null,
     breeder: { phone: null, link: null }, // Udfyldes af fallback i komponenten
     judgings: [
-        { grade: 'EXCELLENT', critique: 'Flot type og bevægelse.', judgedAt: '2026-11-07T12:10:00', hasCk: true },
-        { grade: 'CK', critique: null, judgedAt: '2026-11-07T12:10:00', hasCk: true },
+        { grade: 'EXCELLENT', critique: 'Flot type og bevægelse.', judgedAt: '2026-11-07T11:10:00Z', hasCk: true },
+        { grade: 'CK', critique: null, judgedAt: '2026-11-07T11:10:00Z', hasCk: true },
         null, // Bekræfter null-tolerance
     ],
     dogShowingDTOList: [
@@ -225,21 +225,21 @@ export const dogProfileHistoryView = {
     judgings: [
         // 2026 Show
         {
-            grade: 'EXCELLENT', critique: 'Fremragende helhed.', judgedAt: '2026-11-07T12:10:00', hasCk: true,
+            grade: 'EXCELLENT', critique: 'Fremragende helhed.', judgedAt: '2026-11-07T11:10:00Z', hasCk: true,
             showDayId: 7, showName: 'Herning 2026', showDate: '2026-11-07', judgeName: 'Jane Doe', ringName: 'Ring 4'
         },
         {
-            grade: 'CK', critique: null, judgedAt: '2026-11-07T12:10:00', hasCk: true,
+            grade: 'CK', critique: null, judgedAt: '2026-11-07T11:10:00Z', hasCk: true,
             showDayId: 7, showName: 'Herning 2026', showDate: '2026-11-07', judgeName: 'Jane Doe', ringName: 'Ring 4'
         },
         // 2025 Show
         {
-            grade: 'VERY_GOOD', critique: 'Lidt kort i skridtet.', judgedAt: '2025-06-15T10:30:00', hasCk: false,
+            grade: 'VERY_GOOD', critique: 'Lidt kort i skridtet.', judgedAt: '2025-06-15T08:30:00Z', hasCk: false,
             showDayId: 3, showName: 'Vejle 2025', showDate: '2025-06-15', judgeName: 'John Smith', ringName: 'Ring 2'
         },
         // 2024 Show
         {
-            grade: 'GOOD', critique: 'Ung og lovende.', judgedAt: '2024-08-20T11:00:00', hasCk: false,
+            grade: 'GOOD', critique: 'Ung og lovende.', judgedAt: '2024-08-20T09:00:00Z', hasCk: false,
             showDayId: 1, showName: 'Roskilde 2024', showDate: '2024-08-20', judgeName: 'Anna Jensen', ringName: 'Ring 1'
         }
     ],
