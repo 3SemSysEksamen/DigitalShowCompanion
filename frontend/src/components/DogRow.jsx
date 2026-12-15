@@ -56,6 +56,7 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow, win
             <div className="dog-row__info">
                 <span className="dog-row__cat-num">{dog.catalogueNumber ?? '---'}</span>
                 <div className="dog-row__details">
+                    {winnerLabel && <span className="dog-row__winner-note">{winnerLabel}</span>}
                     <p className="dog-row__name">{dog.name}</p>
 
                     {/* NY -> tidsstempel som component */}
@@ -102,7 +103,7 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow, win
                         <div className="dog-row__placements">
                             <PlacementBadge place={dog.classPlacement} />
                             <PlacementBadge place={dog.sexPlacement} label={`BIK ${dog.sexPlacement}`} />
-                            {winnerLabel && <span className="dog-row__winner-note">{winnerLabel}</span>}
+
                         </div>
                     )}
                 </div>
