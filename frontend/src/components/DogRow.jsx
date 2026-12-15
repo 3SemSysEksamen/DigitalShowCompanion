@@ -4,6 +4,7 @@ import TimeBadge from './badge/TimeBadge.jsx';
 import DogRowCritique from './DogRowCritique.jsx';
 import { useShowDayId } from '../context/ShowDayContext.jsx';
 import PlacementBadge from './badge/PlacementBadge.jsx';
+import { PLACEMENT_KIND } from './badge/placementLabel.js';
 import Rosette, { isRosette } from './badge/Rosette.jsx';
 
 export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
@@ -100,7 +101,7 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                     {hasPlacement && (
                         <div className="dog-row__placements">
                             <PlacementBadge place={dog.classPlacement} />
-                            <PlacementBadge place={dog.sexPlacement} label={`BIK ${dog.sexPlacement}`} />
+                            <PlacementBadge place={dog.sexPlacement} kind={PLACEMENT_KIND.SEX} />
                         </div>
                     )}
                 </div>
