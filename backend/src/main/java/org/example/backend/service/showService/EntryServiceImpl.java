@@ -127,7 +127,7 @@ public class EntryServiceImpl implements EntryService {
         entry.setDog(dog);
         entry.setShowDay(showDay);
         entry.setDogClass(dogClass);
-        entry.setRegisteredAtDateTime(LocalDateTime.now());
+        entry.setRegisteredAtDateTime(LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS));
         entryRepository.save(entry);
         return ImportOutcome.CREATED;
     }
