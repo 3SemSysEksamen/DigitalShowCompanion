@@ -224,7 +224,7 @@ function BreedEntryPageDemo() {
     const toggle = (id) => setFollowedIds(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
     return (
         <>
-            <BreedHeader name={breedEntry.name} imageUrl={breedEntry.imageUrl} ringName={ringName} plannedStart={plannedStart} judges={['Jane Doe']} aboutUrl="https://www.dkk.dk" />
+            <BreedHeader name={breedEntry.name} imageUrl={breedEntry.imageUrl} ringName={ringName} plannedStart={plannedStart} judges={[{ name: 'Jane Doe' }]} aboutUrl="https://www.dkk.dk" />
             {groupClassesBySex(breedEntry.classesInBreed).map(group => <SexSection key={group.sex} sex={group.sex} classes={group.classes} followedIds={followedIds} onToggleFollow={toggle} />)}
         </>
     );

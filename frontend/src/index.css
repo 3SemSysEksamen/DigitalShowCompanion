@@ -1559,6 +1559,12 @@ a.navbar__brand {
 
 .breed-header__link-wrapper { margin-top: 16px; }
 
+/* Ring/tid/dommere: badges centreres lodret ud for deres term */
+.breed-header__facts {
+  margin: 0;
+  align-items: center;
+}
+
 /* =========================================
    21. PROFILE & DOG PAGE
    ========================================= */
