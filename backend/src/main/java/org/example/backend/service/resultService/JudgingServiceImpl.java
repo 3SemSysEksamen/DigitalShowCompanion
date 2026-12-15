@@ -29,7 +29,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.Arrays;
@@ -101,7 +101,7 @@ public class JudgingServiceImpl implements JudgingService {
         }
 
         Grade grade = parseGrade(row.grade());
-        LocalDateTime judgedAt = parseJudgedAt(row.judgedAt());
+        Instant judgedAt = parseJudgedAt(row.judgedAt());
         boolean hasCk = Boolean.TRUE.equals(row.hasCk());
         Set<AwardType> awards = parseAwards(row.awards());
 
@@ -172,7 +172,7 @@ public class JudgingServiceImpl implements JudgingService {
         }
     }
 
-    private boolean sameJudging(Judging j, Grade grade, LocalDateTime judgedAt, boolean hasCk,
+    private boolean sameJudging(Judging j, Grade grade, Instant judgedAt, boolean hasCk,
                                 ResultImportRow row, Set<AwardType> awards, StaffAssignment judge) {
         return j.getGrade() == grade
                 && Objects.equals(j.getJudgedAt(), judgedAt)
@@ -203,7 +203,7 @@ public class JudgingServiceImpl implements JudgingService {
         }
     }
 
-    private LocalDateTime parseJudgedAt(String value) {
+    private Instant parseJudgedAt(String value) {
         if (value == null || value.isBlank()) {
             throw new ImportRowException("judgedAt mangler.");
         }

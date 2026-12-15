@@ -23,6 +23,7 @@ import org.example.backend.service.showService.DogShowingService;
 import org.example.backend.service.showService.ShowDayService;
 import org.example.backend.service.showService.StaffAssignmentService;
 import org.junit.jupiter.api.BeforeEach;
+import org.example.backend.utils.AppZone;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -103,7 +104,7 @@ class JudgingServiceImplTest {
         verify(judgingRepository).save(saved.capture());
         assertThat(saved.getValue().getJudge()).isSameAs(judge);
         // +01:00 er dansk vintertid, så den lokale tid er uændret
-        assertThat(saved.getValue().getJudgedAt()).isEqualTo(LocalDateTime.of(2026, 12, 5, 10, 17));
+        assertThat(saved.getValue().getJudgedAt()).isEqualTo(AppZone.toInstant(LocalDateTime.of(2026, 12, 5, 10, 17)));
         assertThat(saved.getValue().getAwards()).extracting(Award::getAwardType).containsExactly(AwardType.CAC);
     }
 
@@ -112,7 +113,7 @@ class JudgingServiceImplTest {
         Judging existing = new Judging();
         existing.setJudge(judge);
         existing.setGrade(Grade.EXCELLENT);
-        existing.setJudgedAt(LocalDateTime.of(2026, 12, 5, 10, 17));
+        existing.setJudgedAt(AppZone.toInstant(LocalDateTime.of(2026, 12, 5, 10, 17)));
         existing.setHasCk(true);
         existing.setClassPlacement(1);
         existing.setCritique("Fin hund");

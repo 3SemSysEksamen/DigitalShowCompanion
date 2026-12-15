@@ -1,8 +1,7 @@
 package org.example.backend.utils;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.time.OffsetDateTime;
-import java.time.ZoneId;
 
 /**
  * Omregning mellem import-API'ets tidspunkter (ISO-8601 med offset, fx "2026-12-05T10:17:00+01:00")
@@ -11,16 +10,15 @@ import java.time.ZoneId;
  */
 public final class JudgingTimeConverter {
 
-    /** Fælles zone for udstillingerne. Lokale tider i databasen er dansk tid. */
-    public static final ZoneId ZONE = ZoneId.of("Europe/Copenhagen");
-
     private JudgingTimeConverter() {}
 
-    public static LocalDateTime toEntityTime(OffsetDateTime time) {
-        return time.atZoneSameInstant(ZONE).toLocalDateTime();
+    /** Importens tidspunkt (med offset/Z) som det Instant, Judging.judgedAt gemmer (#162). */
+    public static Instant toEntityTime(OffsetDateTime time) {
+        return time.toInstant();
     }
 
-    public static OffsetDateTime toApiTime(LocalDateTime time) {
-        return time == null ? null : time.atZone(ZONE).toOffsetDateTime();
+    /** Til API-svar: vist med dansk offset, så det er let at læse for kalderen. */
+    public static OffsetDateTime toApiTime(Instant time) {
+        return time == null ? null : time.atZone(AppZone.ZONE).toOffsetDateTime();
     }
 }
