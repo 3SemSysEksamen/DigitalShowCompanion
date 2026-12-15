@@ -4,6 +4,8 @@ import Navbar from '../components/navBar/Navbar.jsx';
 import Button from '../components/Button';
 import Badge from '../components/Badge';
 import RingBadge from '../components/badge/RingBadge.jsx';
+import PlacementBadge from '../components/badge/PlacementBadge.jsx';
+import { PLACEMENT_KIND } from '../components/badge/placementLabel.js';
 import FollowButton from '../components/FollowButton';
 import Accordion from '../components/Accordion';
 import BreedCard from '../components/cards/BreedCard.jsx';
@@ -99,6 +101,14 @@ function BadgesDemo() {
         <>
             <Row>{GRADES.map(grade => <Badge key={grade} type={grade} />)}</Row>
             <Row><Badge type="EXCELLENT">EX</Badge><Badge type="VERY_GOOD">VG</Badge><span className="badge badge--light">Start kl 12:00</span></Row>
+            {/* #171: klasseplacering, BIK-placering (inverteret) og BIR/BIM skal kunne skelnes */}
+            <Row>
+                {[1, 2, 3, 4, 5].map(place => <PlacementBadge key={place} place={place} />)}
+            </Row>
+            <Row>
+                {[1, 2, 3, 4, 5].map(place => <PlacementBadge key={place} place={place} kind={PLACEMENT_KIND.SEX} />)}
+                <Badge type="BIR" /><Badge type="BIM" />
+            </Row>
             <Row><RingBadge label="Ring 1" /><RingBadge label="Ring 4" /><RingBadge label="Ring 12" /></Row>
         </>
     );
@@ -280,7 +290,7 @@ export const SECTIONS = [
     { id: 'palette', title: 'Farver', Demo: PaletteDemo },
     { id: 'buttons', title: 'Buttons', usedOn: 'components/Button', Demo: ButtonsDemo },
     { id: 'follow', title: 'Follow button', usedOn: 'components/FollowButton', Demo: FollowButtonDemo },
-    { id: 'badges', title: 'Badges', usedOn: 'components/Badge, RingBadge', Demo: BadgesDemo },
+    { id: 'badges', title: 'Badges', usedOn: 'components/Badge, RingBadge, PlacementBadge', Demo: BadgesDemo },
     { id: 'rosettes', title: 'Rosetter', usedOn: 'components/badge/Rosette (DogRow)', Demo: RosettesDemo },
     { id: 'accordion', title: 'Accordion', usedOn: 'components/Accordion', Demo: AccordionDemo },
     { id: 'breed-cards', title: 'Breed cards', usedOn: 'components/BreedCard', Demo: BreedCardsDemo },

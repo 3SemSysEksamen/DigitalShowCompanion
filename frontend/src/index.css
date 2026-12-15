@@ -32,6 +32,12 @@
   --color-border-strong: #c9c2b1;
   --color-border-focus: #99002E;
 
+  /* Roset-farver for BIR (rød/gul) og BIM (grøn/hvid) — samme som i Rosette.jsx (#171) */
+  --color-bir-red: #8e1b1b;
+  --color-bir-gold: #f2c230;
+  --color-bim-green: #2f7d32;
+  --color-bim-white: #ffffff;
+
   /* Shadows (navy-tinted for warmth) */
   --shadow-sm: 0 1px 2px rgba(46, 57, 90, 0.06), 0 1px 3px rgba(46, 57, 90, 0.08);
   --shadow-md: 0 4px 6px rgba(46, 57, 90, 0.06), 0 2px 4px rgba(46, 57, 90, 0.08);
@@ -739,16 +745,20 @@ a.navbar__brand {
 .badge--veteran-certificate  { background-color: #99002E; color: #fff; }
 .badge--veteran-reserve      { background-color: #7ec8e3; color: #1f2433; }
 
-/* --- Breed-level awards --- */
+/* --- Breed-level awards (#171) ---
+   BIR = rød og gul, BIM = grøn og hvid, som rosetterne.
+   Dobbelt kant (indre farve + ydre ring) fremhæver dem over almindelige badges. */
 .badge--bir {
-  background-color: #99002E;   /* Red + gold roset at DKK */
-  color: #fff;
-  border: 1px solid #f2c14e;
+  background-color: var(--color-bir-red);
+  color: var(--color-bir-gold);
+  border: 2px solid var(--color-bir-gold);
+  box-shadow: 0 0 0 1px var(--color-bir-red);
 }
 .badge--bim {
-  background-color: #4a7c3a;   /* Green + white roset */
-  color: #fff;
-  border: 1px solid #c9e2c0;
+  background-color: var(--color-bim-green);
+  color: var(--color-bim-white);
+  border: 2px solid var(--color-bim-white);
+  box-shadow: 0 0 0 1px var(--color-bim-green);
 }
 
 /* --- Baby / puppy of breed --- */
@@ -787,6 +797,19 @@ a.navbar__brand {
 .placement--3    { background-color: #f2d21b; color: #222; }   /* gult kort */
 .placement--4    { background-color: #1e9e5a; color: white; }  /* grønt kort */
 .placement--none { background-color: #e0e0e0; color: #222; box-shadow: none; }
+
+/* BIK-placering (#171): samme kortfarve som placeringen, men inverteret
+   (hvid baggrund, farvet kant og tekst), så "BIK 1" ikke ligner "1. i klassen". */
+.placement--inverted {
+  background-color: var(--color-bg-card);
+  border: 2px solid currentColor;
+  padding: 1px 10px;             /* kompenserer for kanten, så højden matcher */
+}
+.placement--inverted.placement--1    { color: #e63946; }
+.placement--inverted.placement--2    { color: #1f2f5c; }
+.placement--inverted.placement--3    { color: #222; border-color: #f2d21b; }  /* gul tekst kan ikke læses på hvid */
+.placement--inverted.placement--4    { color: #1e9e5a; }
+.placement--inverted.placement--none { color: #222; border-color: #c9c2b1; }
 /* =========================================
    10. RING CARDS & GRID
    ========================================= */
