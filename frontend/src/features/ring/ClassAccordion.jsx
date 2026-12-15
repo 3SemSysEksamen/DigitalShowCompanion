@@ -39,7 +39,7 @@ export default function ClassAccordion({ ringStart, ringClass }) {
                 estimate={estimatedEntrance ? { ...estimate, estimatedEntrance } : null}
                 isFollowing={followedIds.has(dog.id)}
                 onToggleFollow={onToggleFollow}
-                winnerLabel={isClassWinner(dog) ? 'Klassevinder' : null}
+                isWinner={isClassWinner(dog)}
             />
         );
     }

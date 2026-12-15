@@ -2169,3 +2169,34 @@ a.navbar__brand {
     font-size: 1rem;
   }
 }
+
+/* =========================================
+   VINDERE (#164): klassevinder, Bedste han/tæve, BIR/BIM
+   ========================================= */
+
+/* Vinderrække: farvet streg i venstre kant. Negativ margin = accordionens
+   padding, så stregen ligger i kanten og indholdet flugter med de andre rækker. */
+.dog-row.dog-row--winner {
+  margin-left: -18px;
+  padding-left: 14px;
+  border-left: 4px solid var(--color-primary);
+}
+
+/* Lille label over hundens navn, fx "BIR" eller "Racens bedste baby" */
+.dog-row__winner-note {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Vinder-accordions skiller sig ud fra klasse-accordions med en farvet kant */
+.winners-accordion > .accordion {
+  border-color: var(--color-primary);
+}
+
+.winners-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

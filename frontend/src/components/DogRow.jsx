@@ -6,8 +6,9 @@ import { useShowDayId } from '../context/ShowDayContext.jsx';
 import PlacementBadge from './badge/PlacementBadge.jsx';
 import Rosette, { isRosette } from './badge/Rosette.jsx';
 
-// winnerLabel (valgfri): markerer rækken som vinder med farvet kant og en tekst ved placeringen
-export default function DogRow({ dog, estimate, isFollowing, onToggleFollow, winnerLabel }) {
+// isWinner (valgfri): markerer rækken som vinder med en farvet streg i venstre kant.
+// winnerLabel (valgfri): kort tekst over navnet, fx "BIR". Giver også stregen.
+export default function DogRow({ dog, estimate, isFollowing, onToggleFollow, isWinner = false, winnerLabel }) {
     const showFollow = Boolean(onToggleFollow);
     const isJudged = Boolean(dog.grade || dog.judgedAt);
     const showDayId = useShowDayId();
@@ -44,7 +45,7 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow, win
 
     return (
         <li
-            className={`dog-row${canNavigate ? ' dog-row--clickable' : ''}${winnerLabel ? ' dog-row--winner' : ''}`}
+            className={`dog-row${canNavigate ? ' dog-row--clickable' : ''}${isWinner || winnerLabel ? ' dog-row--winner' : ''}`}
             {...(canNavigate && {
                 onClick: goToDog,
                 onKeyDown: handleKeyDown,

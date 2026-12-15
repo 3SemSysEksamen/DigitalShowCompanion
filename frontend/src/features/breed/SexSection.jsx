@@ -25,7 +25,7 @@ export default function SexSection({ sex, classes, followedIds, onToggleFollow }
                                 dog={dog}
                                 isFollowing={followedIds.has(dog.id)}
                                 onToggleFollow={onToggleFollow}
-                                winnerLabel={isClassWinner(dog) ? 'Klassevinder' : null}
+                                isWinner={isClassWinner(dog)}
                             />
                         ))}
                     </div>

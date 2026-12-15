@@ -9,8 +9,8 @@ const PUPPY_CLASSES = ['BABY', 'HVALP'];
 
 // Præmier på raceniveau i den rækkefølge, de vises
 const BREED_AWARDS = [
-    { type: 'BIR', label: 'Bedst i Racen (BIR)' },
-    { type: 'BIM', label: 'Bedst i Modsat Køn (BIM)' },
+    { type: 'BIR', label: 'BIR' },
+    { type: 'BIM', label: 'BIM' },
     { type: 'BEST_BABY_IN_BREED', label: 'Racens bedste baby' },
     { type: 'BEST_PUPPY_IN_BREED', label: 'Racens bedste hvalp' },
 ];

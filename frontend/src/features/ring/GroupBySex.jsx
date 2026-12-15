@@ -18,6 +18,7 @@ export default function GroupBySex({ sex, classes, ringStart }) {
                 />
             ))}
             <SexWinnersAccordion
+                uppercase
                 sex={sex}
                 classes={classes}
                 followedIds={followedIds}
