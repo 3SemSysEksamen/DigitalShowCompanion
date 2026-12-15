@@ -1,5 +1,7 @@
 package org.example.backend.service.dogService;
 
+import org.example.backend.exceptions.DogNotFoundException;
+import org.example.backend.model.Dog;
 import org.example.backend.model.DogRegistrationNumber;
 import org.example.backend.repository.dogRepository.DogRegistrationNumberRepository;
 import org.springframework.stereotype.Service;
@@ -22,5 +24,12 @@ public class DogRegistrationNumberServiceImpl implements DogRegistrationNumberSe
     @Override
     public List<DogRegistrationNumber> getDogRegistrationNumbers(){
         return dogRegistrationNumberRepository.findAll();
+    }
+
+    @Override
+    public Dog findDogByRegistrationNumber(String registrationNumber) {
+        return dogRegistrationNumberRepository.findByRegistrationNumber(registrationNumber.trim())
+                .map(DogRegistrationNumber::getDog)
+                .orElseThrow(() -> new DogNotFoundException(registrationNumber));
     }
 }
