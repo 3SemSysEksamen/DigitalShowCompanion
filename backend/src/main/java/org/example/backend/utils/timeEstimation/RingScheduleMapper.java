@@ -6,6 +6,7 @@ import org.example.backend.model.show.DogShowing;
 import org.example.backend.model.show.Entry;
 import org.example.backend.model.show.JudgingBlock;
 import org.example.backend.model.show.Ring;
+import org.example.backend.utils.AppZone;
 import org.example.backend.utils.timeEstimation.dto.ConstantDuration;
 import org.example.backend.utils.timeEstimation.dto.ScheduleResult;
 import org.example.backend.utils.timeEstimation.dto.ScheduledEntry;
@@ -87,7 +88,8 @@ public class RingScheduleMapper {
         }
         Judging judging = showing.getJudging();
         if (judging != null && judging.getJudgedAt() != null) {
-            return Duration.between(ringStart, judging.getJudgedAt());
+            // judgedAt er et Instant (UTC), ringens start er lokal dansk tid -> sammenlign som Instant
+            return Duration.between(AppZone.toInstant(ringStart), judging.getJudgedAt());
         }
         return null;
     }

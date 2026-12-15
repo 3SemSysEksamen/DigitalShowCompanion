@@ -1,7 +1,8 @@
 // badge/TimeBadge.jsx
-import { formatClock } from '../../utils/time.js';
+import { formatClock, formatJudgedTime } from '../../utils/time.js';
 
-// ISO datetime ("2026-11-07T12:10:00") or time ("12:10:00") -> "12:10"
+// Planens lokale tid som ISO datetime ("2026-11-07T12:10:00") eller tid ("12:10:00") -> "12:10".
+// Bruges IKKE til judgedAt, som er et UTC-tidsstempel (se formatJudgedTime).
 const toClock = (value) => {
     if (!value) return null;
     return value.includes('T') ? value.split('T')[1].slice(0, 5) : formatClock(value);
@@ -36,7 +37,8 @@ export default function TimeBadge({ planned, estimated, actual, isJudged, judged
 
     // Judged, but we don't know when the dog entered: fall back to when it was judged
     if (isJudged && (!displayActual || !displayPlanned)) {
-        const judgedTime = toClock(judgedAt);
+        // judgedAt er et UTC-tidsstempel og skal vises i dansk tid
+        const judgedTime = formatJudgedTime(judgedAt);
         if (!judgedTime) return null;
         return (
             <span className={cls}>

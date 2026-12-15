@@ -12,6 +12,7 @@ import ShowDetailsPage from "./pages/ShowDetailsPage.jsx";
 import LoginPage from './pages/LoginPage';
 import { ShowDayProvider } from "./context/ShowDayContext.jsx";
 import ComingSoonPage from "./pages/ComingSoonPage.jsx";
+import FollowedRingPage from "./pages/FollowedRingPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -137,6 +138,11 @@ function App() {
         case route === '#/follows':
         case /^#\/showday\/\d+\/follows$/.test(route):
             PageComponent = <FollowedDogPage />;
+            break;
+
+        case route === '#/ring-follows':
+        case /^#\/showday\/\d+\/ring-follows$/.test(route):
+            PageComponent = <FollowedRingPage />;
             break;
 
         // fx #/showday/7/breed/420

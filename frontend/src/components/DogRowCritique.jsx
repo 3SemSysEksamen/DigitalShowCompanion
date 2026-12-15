@@ -1,15 +1,11 @@
 import Dialog from './Dialog.jsx';
+import { formatJudgedTime } from '../utils/time.js';
 
 export default function DogRowCritique({ critique, judgedAt }) {
     if (!critique) return null;
 
-    // Format the time if it exists (fallback to "Ukendt tid" if missing)
-    const displayTime = judgedAt
-        ? new Date(judgedAt).toLocaleTimeString('da-DK', {
-            hour: '2-digit',
-            minute: '2-digit',
-        })
-        : 'Ukendt tid';
+    // judgedAt (UTC) vises i dansk tid; "Ukendt tid" hvis den mangler
+    const displayTime = formatJudgedTime(judgedAt) ?? 'Ukendt tid';
 
     return (
         <span onClick={(e) => e.stopPropagation()} className="inline-block">
