@@ -1,5 +1,6 @@
 import Accordion from '../../components/Accordion';
 import DogRow from '../../components/DogRow';
+import { DOG_ROW_CONTEXT } from '../../components/dogRowMarkers.js';
 import { getSexWinners } from './winners';
 
 const TITLES = { M: 'Bedste han', F: 'Bedste tæve' };
@@ -21,6 +22,7 @@ export default function SexWinnersAccordion({ sex, classes, followedIds, onToggl
                             dog={dog}
                             isFollowing={followedIds.has(dog.id)}
                             onToggleFollow={onToggleFollow}
+                            context={DOG_ROW_CONTEXT.SEX}
                         />
                     ))}
                 </ul>
