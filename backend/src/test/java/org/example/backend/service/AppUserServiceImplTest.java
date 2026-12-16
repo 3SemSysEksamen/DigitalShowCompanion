@@ -11,6 +11,8 @@ import org.example.backend.repository.userRepository.AppUserRepository;
 import org.example.backend.service.dogService.DogService;
 import org.example.backend.service.showService.RingService;
 import org.example.backend.service.userService.AppUserServiceImpl;
+import org.example.backend.service.timeEstimationService.TimeEstimationService;
+import org.example.backend.model.dto.myPageDTO.MyPageMapper;
 import org.example.backend.utils.TodayProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -37,6 +39,8 @@ class AppUserServiceImplTest {
     @Mock RingService ringService;
     @Spy FollowedRingMapper followedRingMapper = new FollowedRingMapper();
     @Mock TodayProvider todayProvider;
+    @Mock TimeEstimationService timeEstimationService;
+    @Mock MyPageMapper myPageMapper;
     @InjectMocks AppUserServiceImpl appUserService;
 
     @Test

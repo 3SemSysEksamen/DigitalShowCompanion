@@ -2,6 +2,8 @@ package org.example.backend.controller;
 
 import org.example.backend.model.dto.followDTO.FollowedDogDTO;
 import org.example.backend.model.dto.followDTO.FollowedRingDTO;
+import org.example.backend.model.dto.myPageDTO.DogHistoryDTO;
+import org.example.backend.model.dto.myPageDTO.TodayDogDTO;
 import org.example.backend.service.userService.AppUserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -56,5 +58,15 @@ public class AppUserRestController {
         return appUserService.getFollowedRings(principal.getName());
     }
 
+    // "Min side" → "I dag": dagens status for de fulgte hunde (ring, hunde foran, ventetid)
+    @GetMapping("/today")
+    public List<TodayDogDTO> getToday(Principal principal) {
+        return appUserService.getToday(principal.getName());
+    }
 
+    // "Min side" → "Historik": bedømmelser fra tidligere dage for de fulgte hunde
+    @GetMapping("/history")
+    public List<DogHistoryDTO> getHistory(Principal principal) {
+        return appUserService.getHistory(principal.getName());
+    }
 }

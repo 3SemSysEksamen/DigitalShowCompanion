@@ -34,7 +34,7 @@ export default function GlobalNav({ route, userName, onLogout, showDayId }) {
                 <li><a href="#/activities" className={linkClass(false)}>Aktiviteter</a></li>
                 <li><a href="#/entries" className={linkClass(false)}>Tilmeldinger</a></li>
                 <li><a href="#/join" className={linkClass(false)}>Bliv medlem</a></li>
-                <li><a href="#/profile" className={linkClass(false)}>Min Side</a></li>
+                <li><a href="#/me" className={linkClass(route === '#/me')}>Min side</a></li>
             </ul>
 
             {/* Søgefelt */}

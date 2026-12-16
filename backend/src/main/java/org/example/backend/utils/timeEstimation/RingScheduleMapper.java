@@ -32,7 +32,8 @@ public class RingScheduleMapper {
                 calculator.calculate(toScheduledEntries(orderShowings(ring, showings), start)));
     }
 
-    private Optional<LocalDateTime> ringStart(Ring ring) {
+    /** Ringens start = tidligste planlagte blokstart på dagen (tom, hvis ingen blok har en starttid). */
+    public Optional<LocalDateTime> ringStart(Ring ring) {
         return ring.getJudgingBlocks().stream()
                 .map(JudgingBlock::getPlannedStart)
                 .filter(Objects::nonNull)

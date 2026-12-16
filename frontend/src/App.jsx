@@ -13,6 +13,7 @@ import LoginPage from './pages/LoginPage';
 import { ShowDayProvider } from "./context/ShowDayContext.jsx";
 import ComingSoonPage from "./pages/ComingSoonPage.jsx";
 import FollowedRingPage from "./pages/FollowedRingPage.jsx";
+import MyPage from "./pages/MyPage.jsx";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -138,6 +139,10 @@ function App() {
         case route === '#/follows':
         case /^#\/showday\/\d+\/follows$/.test(route):
             PageComponent = <FollowedDogPage />;
+            break;
+
+        case route === '#/me':
+            PageComponent = <MyPage />;
             break;
 
         case route === '#/ring-follows':
