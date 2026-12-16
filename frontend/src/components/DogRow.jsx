@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router';
 import Badge from './Badge';
 import FollowButton from './FollowButton';
 import TimeBadge from './badge/TimeBadge.jsx';
@@ -10,6 +11,7 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
     const showFollow = Boolean(onToggleFollow);
     const isJudged = Boolean(dog.grade || dog.judgedAt);
     const showDayId = useShowDayId();
+    const navigate = useNavigate();
     const dogId = dog.id ?? dog.dogId;
     const isAbsent = Boolean(dog.absent);
     const canNavigate = Boolean(dogId);
@@ -25,9 +27,9 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
 
     function goToDog() {
         if (showDayId) {
-            window.location.hash = `/showday/${showDayId}/dog/${dogId}`;
+            navigate(`/showday/${showDayId}/dog/${dogId}`);
         } else {
-            window.location.hash = `/dog/${dogId}`;
+            navigate(`/dog/${dogId}`);
         }
     }
 

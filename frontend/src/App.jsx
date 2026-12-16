@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
 import Navbar from './components/navBar/Navbar.jsx';
 import GroupsPage from './pages/GroupsPage';
 import RingDetailsPage from './pages/RingDetailsPage.jsx';
@@ -13,6 +14,7 @@ import LoginPage from './pages/LoginPage';
 import { ShowDayProvider } from "./context/ShowDayContext.jsx";
 import ComingSoonPage from "./pages/ComingSoonPage.jsx";
 import FollowedRingPage from "./pages/FollowedRingPage.jsx";
+import { parseNumericParams, showDayIdFromPath } from "./utils/routeParams.js";
 
 // ------------------------------------------------------------------
 // DEV: Style Guide / Kitchen Sink
@@ -22,22 +24,19 @@ import FollowedRingPage from "./pages/FollowedRingPage.jsx";
 // ------------------------------------------------------------------
 // (DEAD CODE, fjernet — se note nedenfor)
 
-// zero-dependency hash router
-function useHashRoute() {
-    const [route, setRoute] = useState(window.location.hash || '#/shows');
+// Vises for ukendte ruter og for ruter med et id, der ikke er et tal.
+const NOT_FOUND = <ComingSoonPage title={`Siden findes ikke`} />;
 
-    useEffect(() => {
-        const handleHashChange = () => setRoute(window.location.hash || '#/shows');
-        window.addEventListener('hashchange', handleHashChange);
-        return () => window.removeEventListener('hashchange', handleHashChange);
-    }, []);
-
-    return route;
+// Læser id'erne fra URL'en (useParams) og giver dem videre som tal.
+function WithNumericParams({ render }) {
+    const params = parseNumericParams(useParams());
+    return params ? render(params) : NOT_FOUND;
 }
 
 
 function App() {
-    const route = useHashRoute();
+    const route = useLocation().pathname;
+    const navigate = useNavigate();
 
     const [token, setToken] = useState(
         sessionStorage.getItem('jwtToken')
@@ -63,14 +62,14 @@ function App() {
         setToken(jwtToken);
         setUserName(getUserNameFromToken(jwtToken));
 
-        window.location.hash = '#/shows';
+        navigate('/shows');
     };
 
     const handleLogout = () => {
         sessionStorage.removeItem('jwtToken');
         setToken(null);
         setUserName(null);
-        window.location.hash = '#/shows';
+        navigate('/shows');
     };
 
     // ApiFetch sender 'auth:expired', når backenden afviser et gammelt token.
@@ -86,100 +85,83 @@ function App() {
 
     // Styleguide vises KUN i development
     // Vis styleguide i development
-    if (route === '#/styleguide' && import.meta.env.DEV) {
+    if (route === '/styleguide' && import.meta.env.DEV) {
         return <StyleGuide />;
     }
 
-    if (route === '#/login') {
+    if (route === '/login') {
         return <LoginPage onLogin={handleLogin} />;
     }
-    // Hvis URL'en starter med #/showday/:id, gøres id'et tilgængeligt for hele appen.
-    const showDayMatch = route.match(/^#\/showday\/(\d+)/);
-    const currentShowDayId = showDayMatch ? Number(showDayMatch[1]) : null;
+    // Hvis URL'en starter med /showday/:id, gøres id'et tilgængeligt for hele appen.
+    const currentShowDayId = showDayIdFromPath(route);
 
-    // Router logic
-    let PageComponent;
+    // Rutetabel. Id'er i URL'en skal være tal, ellers vises "Siden findes ikke".
+    const PageComponent = (
+        <Routes>
+            {/* Forsiden er udstillingslisten */}
+            <Route path="/" element={<ShowsPage />} />
+            <Route path="/shows" element={<ShowsPage />} />
 
-    switch (true) {
+            <Route path="/show/:showId" element={
+                <WithNumericParams render={({ showId }) => <ShowDetailsPage showId={showId} />} />
+            } />
 
-        case route === '#/shows':
-            PageComponent = <ShowsPage />;
-            break;
+            {/* fx /showday/7/ring/26 (RingCard linker hertil). Dagen står i URL'en,
+                så siden virker også efter refresh eller fra et delt link. */}
+            <Route path="/showday/:showDayId/ring/:ringId" element={
+                <WithNumericParams render={({ showDayId, ringId }) =>
+                    <RingDetailsPage showDayId={showDayId} ringId={ringId} />} />
+            } />
 
-        case /^#\/show\/\d+$/.test(route): {
-            const showId = Number(route.split('/')[2]);
-            PageComponent = <ShowDetailsPage showId={showId} />;
-            break;
-        }
+            {/* Global hundeprofil (View 2): showdayId er null, så DogDetailsPage henter historik */}
+            <Route path="/dog/:dogId" element={
+                <WithNumericParams render={({ dogId }) => <DogDetailsPage dogId={dogId} showdayId={null} />} />
+            } />
 
-        // fx #/showday/7/ring/26 (RingCard linker hertil). Dagen står i URL'en,
-        // så siden virker også efter refresh eller fra et delt link.
-        case /^#\/showday\/\d+\/ring\/\d+$/.test(route): {
-            const [, , showDayId, , ringId] = route.split('/');
-            PageComponent = <RingDetailsPage showDayId={Number(showDayId)} ringId={Number(ringId)} />;
-            break;
-        }
+            <Route path="/showday/:showDayId/dog/:dogId" element={
+                <WithNumericParams render={({ showDayId, dogId }) =>
+                    <DogDetailsPage showdayId={showDayId} dogId={dogId} />} />
+            } />
 
+            <Route path="/follows" element={<FollowedDogPage />} />
+            <Route path="/showday/:showDayId/follows" element={
+                <WithNumericParams render={() => <FollowedDogPage />} />
+            } />
 
+            <Route path="/ring-follows" element={<FollowedRingPage />} />
+            <Route path="/showday/:showDayId/ring-follows" element={
+                <WithNumericParams render={() => <FollowedRingPage />} />
+            } />
 
-        // NYT: Global hundeprofil (View 2)
-        case /^#\/dog\/\d+$/.test(route): {
-            const dogId = Number(route.split('/')[2]);
-            // showdayId er null her, hvilket fortæller DogDetailsPage at den skal hente historik
-            PageComponent = <DogDetailsPage dogId={dogId} showdayId={null} />;
-            break;
-        }
+            {/* fx /showday/7/breed/420 */}
+            <Route path="/showday/:showDayId/breed/:breedId" element={
+                <WithNumericParams render={({ showDayId, breedId }) =>
+                    <BreedEntryPage showDayId={showDayId} breedId={breedId} />} />
+            } />
 
-        case /^#\/showday\/\d+\/dog\/\d+$/.test(route):
-            const [, , showDayId, , dogId] = route.split('/');
-            PageComponent = <DogDetailsPage showdayId={Number(showDayId)} dogId={Number(dogId)} />;
-            break;
+            {/* fx /showday/7/groups */}
+            <Route path="/showday/:showDayId/groups" element={
+                <WithNumericParams render={({ showDayId }) => <GroupsPage showDayId={showDayId} />} />
+            } />
 
-        case route === '#/follows':
-        case /^#\/showday\/\d+\/follows$/.test(route):
-            PageComponent = <FollowedDogPage />;
-            break;
+            {/* fx /showday/7/rings */}
+            <Route path="/showday/:showDayId/rings" element={
+                <WithNumericParams render={({ showDayId }) => <RingListPage showDayId={showDayId} />} />
+            } />
 
-        case route === '#/ring-follows':
-        case /^#\/showday\/\d+\/ring-follows$/.test(route):
-            PageComponent = <FollowedRingPage />;
-            break;
+            <Route path="/showday/:showDayId/info" element={
+                <WithNumericParams render={() => <ComingSoonPage title={`Praktisk info`} />} />
+            } />
+            <Route path="/showday/:showDayId/contact" element={
+                <WithNumericParams render={() => <ComingSoonPage title={`Kontakt`} />} />
+            } />
+            <Route path="/showday/:showDayId/help" element={
+                <WithNumericParams render={() => <ComingSoonPage title={`Hjælp`} />} />
+            } />
 
-        // fx #/showday/7/breed/420
-        case /^#\/showday\/\d+\/breed\/\d+$/.test(route): {
-            const [, , showDayId, , breedId] = route.split('/');
-            PageComponent = <BreedEntryPage showDayId={Number(showDayId)} breedId={Number(breedId)} />;
-            break;
-        }
-
-        // fx #/showday/7/groups
-        case /^#\/showday\/\d+\/groups$/.test(route): {
-            const showDayId = Number(route.split('/')[2]);
-            PageComponent = <GroupsPage showDayId={showDayId} />;
-            break;
-        }
-
-        // fx #/showday/7/rings
-        case /^#\/showday\/\d+\/rings$/.test(route): {
-            const showDayId = Number(route.split('/')[2]);
-            PageComponent = <RingListPage showDayId={showDayId} />;
-            break;
-        }
-
-        case /^#\/showday\/\d+\/info$/.test(route):
-            PageComponent = <ComingSoonPage title={`Praktisk info`} />;
-            break;
-        case /^#\/showday\/\d+\/contact$/.test(route):
-            PageComponent = <ComingSoonPage title={`Kontakt`} />;
-            break;
-        case /^#\/showday\/\d+\/help$/.test(route):
-            PageComponent = <ComingSoonPage title={`Hjælp`} />;
-            break;
-
-        default:
-            PageComponent = <ComingSoonPage title={`Siden findes ikke`} />;
-            break;
-    }
+            <Route path="*" element={NOT_FOUND} />
+        </Routes>
+    );
 
     return (
         <ShowDayProvider showDayId={currentShowDayId}>

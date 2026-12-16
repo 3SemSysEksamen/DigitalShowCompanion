@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useEffect, useState } from 'react';
 import { getShowPage } from '../api/ShowApi';
 import { SHOW_TYPE_LABELS } from '../utils/showTypes';
@@ -45,7 +46,7 @@ export default function ShowDetailsPage({ showId }) {
     if (loading) return <p>Henter udstilling...</p>;
     if (error) return (
         <ErrorMessage title="Kunne ikke hente udstillingen" error={error}>
-            <a href="#/shows">Tilbage til udstillinger</a>
+            <Link to="/shows">Tilbage til udstillinger</Link>
         </ErrorMessage>
     );
 
@@ -75,7 +76,7 @@ export default function ShowDetailsPage({ showId }) {
 
     return (
         <article className="show-details">
-            <a href="#/shows" className="show-details__back">← Alle udstillinger</a>
+            <Link to="/shows" className="show-details__back">← Alle udstillinger</Link>
 
             <header className="show-hero">
                 <div className="show-hero__text">

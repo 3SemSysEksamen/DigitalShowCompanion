@@ -10,7 +10,7 @@ export default function DogDetailsPage({ showdayId, dogId }) {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        // Global hundeprofil (#/dog/:id) har endnu intet endpoint i backenden
+        // Global hundeprofil (/dog/:id) har endnu intet endpoint i backenden
         if (!showdayId) return;
         let ignore = false;
 

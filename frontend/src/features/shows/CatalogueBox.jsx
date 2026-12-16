@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { formatShortDay } from '../../utils/formatDate';
 
 export default function CatalogueBox({ showDays }) {
@@ -49,13 +50,13 @@ export default function CatalogueBox({ showDays }) {
             )}
 
             {/* Direkte link til grupper/racer, som er den primære visning */}
-            <a
-                href={`#/showday/${selectedDayId}/groups`}
+            <Link
+                to={`/showday/${selectedDayId}/groups`}
                 className="btn catalogue-box__toggle"
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '16px' }}
             >
                 {isFinished ? "Se katalog og resultater" : "Se katalog"}
-            </a>
+            </Link>
         </aside>
     );
 }

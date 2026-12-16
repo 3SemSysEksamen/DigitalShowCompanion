@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import Accordion from '../components/Accordion';
 import { useShowDayId } from '../context/ShowDayContext.jsx';
 import BreedCard from '../components/cards/BreedCard.jsx';
@@ -10,14 +11,14 @@ export default function GroupAccordion({ group, defaultOpen = false }) {
         <Accordion title={title} defaultOpen={defaultOpen}>
             <div className="breed-grid">
                 {group.breeds.map(breed => (
-                    // Wrap BreedCard i et <a> tag
-                    <a
+                    // Wrap BreedCard i et link
+                    <Link
                         key={breed.id}
-                        href={`#/showday/${showDayId}/breed/${breed.id}`}
+                        to={`/showday/${showDayId}/breed/${breed.id}`}
                         style={{ textDecoration: 'none', color: 'inherit' }} // Bevar det originale look
                     >
                         <BreedCard breed={breed} />
-                    </a>
+                    </Link>
                 ))}
             </div>
         </Accordion>

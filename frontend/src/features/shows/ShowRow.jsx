@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { SHOW_TYPE_LABELS } from '../../utils/showTypes';
 import { formatDateRange } from '../../utils/formatDate';
 
@@ -12,7 +13,7 @@ export default function ShowRow({ show }) {
             </td>
             <td>{SHOW_TYPE_LABELS[show.showType] ?? show.showType}</td>
             <td>
-                <a href={`#/show/${show.id}`} className="btn">Se udstilling</a>
+                <Link to={`/show/${show.id}`} className="btn">Se udstilling</Link>
             </td>
         </tr>
     );

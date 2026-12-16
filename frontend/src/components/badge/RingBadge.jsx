@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useShowDayId } from '../../context/ShowDayContext.jsx';
 
 export default function RingBadge({ label, ringName, ringId }) {
@@ -26,12 +27,12 @@ export default function RingBadge({ label, ringName, ringId }) {
 
     // 4. Render the link
     return (
-        <a
-            href={`#/showday/${showDayId}/ring/${finalRingId}`}
+        <Link
+            to={`/showday/${showDayId}/ring/${finalRingId}`}
             className="ring-badge ring-badge--link"
             aria-label={`Gå til ${displayLabel}`}
         >
             {displayLabel}
-        </a>
+        </Link>
     );
 }

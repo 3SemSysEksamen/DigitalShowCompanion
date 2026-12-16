@@ -1,16 +1,17 @@
-
+import { useNavigate } from 'react-router';
 import { useShowDayId } from "../context/ShowDayContext.jsx";
 
 export default function FollowNavigation({ active }) {
     const showDayId = useShowDayId();
+    const navigate = useNavigate();
 
     const dogsPath = showDayId
-        ? `#/showday/${showDayId}/follows`
-        : "#/follows";
+        ? `/showday/${showDayId}/follows`
+        : "/follows";
 
     const ringsPath = showDayId
-        ? `#/showday/${showDayId}/ring-follows`
-        : "#/ring-follows";
+        ? `/showday/${showDayId}/ring-follows`
+        : "/ring-follows";
 
     return (
         <div className="tabs" role="group" aria-label="Følge-navigation">
@@ -19,7 +20,7 @@ export default function FollowNavigation({ active }) {
                 className={`tabs__tab ${active === "dogs" ? "tabs__tab--active" : ""}`}
                 aria-current={active === "dogs" ? "page" : undefined}
                 onClick={() => {
-                    window.location.hash = dogsPath;
+                    navigate(dogsPath);
                 }}
             >
                 Hunde jeg følger
@@ -38,7 +39,7 @@ export default function FollowNavigation({ active }) {
                 className={`tabs__tab ${active === "rings" ? "tabs__tab--active" : ""}`}
                 aria-current={active === "rings" ? "page" : undefined}
                 onClick={() => {
-                    window.location.hash = ringsPath;
+                    navigate(ringsPath);
                 }}
             >
                 Ringe jeg følger
