@@ -1,3 +1,5 @@
+import { parseIsoDuration } from './duration.js';
+
 export const formatClock = (time) => time?.slice(0, 5) ?? null;
 
 // Udstillingerne foregår i Danmark, så tidsstempler vises altid i dansk tid,
@@ -46,4 +48,12 @@ export const formatClockWithDuration = (ringStart, duration) => {
     const mm = String(estimatedTime.getMinutes()).padStart(2, '0');
 
     return `${hh}:${mm}`;
+};
+
+// EntryEstimate fra /api/delays/{ringId}/entries -> forventet klokkeslæt "HH:MM", eller null.
+// estimatedStart er et offset fra ringens planlagte start (RingDetailsDTO.plannedStart /
+// DogShowingDTO.ringStart), så ring- og raceside skal begge lægge det til netop den tid.
+export const estimatedClock = (ringStart, estimate) => {
+    if (!estimate?.estimatedStart) return null;
+    return formatClockWithDuration(ringStart, parseIsoDuration(estimate.estimatedStart));
 };

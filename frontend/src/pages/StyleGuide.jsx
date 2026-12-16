@@ -19,6 +19,7 @@ import DogRow from '../components/DogRow';
 import Rosette, { ROSETTES } from '../components/badge/Rosette.jsx';
 import BreedHeader from '../features/breed/BreedHeader';
 import SexSection from '../features/breed/SexSection';
+import { RingProvider } from '../context/RingContext.jsx';
 import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
 import { ShowDayProvider } from '../context/ShowDayContext.jsx'; // Tilføjet til test af DogRow
 
@@ -224,8 +225,10 @@ function BreedEntryPageDemo() {
     const toggle = (id) => setFollowedIds(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
     return (
         <>
-            <BreedHeader name={breedEntry.name} imageUrl={breedEntry.imageUrl} ringName={ringName} plannedStart={plannedStart} judges={['Jane Doe']} aboutUrl="https://www.dkk.dk" />
-            {groupClassesBySex(breedEntry.classesInBreed).map(group => <SexSection key={group.sex} sex={group.sex} classes={group.classes} followedIds={followedIds} onToggleFollow={toggle} />)}
+            <BreedHeader name={breedEntry.name} imageUrl={breedEntry.imageUrl} ringName={ringName} plannedStart={plannedStart} judges={[{ name: 'Jane Doe' }]} aboutUrl="https://www.dkk.dk" />
+            <RingProvider estimatesByEntryId={{}} followedIds={followedIds} onToggleFollow={toggle}>
+                {groupClassesBySex(breedEntry.classesInBreed).map(group => <SexSection key={group.sex} sex={group.sex} classes={group.classes} />)}
+            </RingProvider>
         </>
     );
 }

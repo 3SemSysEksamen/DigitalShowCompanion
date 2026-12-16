@@ -60,7 +60,7 @@ public class RingMapper {
         List<JudgingBlock> blocks = ring.getJudgingBlocks();
         return new RingListItemDTO(
                 ring.getId(), ring.getRingName(), addressMapper.ringLocationToDTO(ring),
-                earliestStart(blocks), distinctBreedNames(blocks));
+                ring.earliestPlannedStart(), distinctBreedNames(blocks));
     }
 
     // ---------- Details (en ring) ----------
@@ -80,7 +80,7 @@ public class RingMapper {
                 ring.getRingName(),
                 addressMapper.ringLocationToDTO(ring),
                 judges,
-                earliestStart(ring.getJudgingBlocks()),
+                ring.earliestPlannedStart(),
                 breeds);
     }
 
@@ -117,11 +117,6 @@ public class RingMapper {
 
     private Map<Integer, List<DogShowing>> groupByBlockId(List<DogShowing> showings) {
         return showings.stream().collect(Collectors.groupingBy(s -> s.getJudgingBlock().getId()));
-    }
-
-    private LocalTime earliestStart(List<JudgingBlock> blocks) {
-        return blocks.stream().map(JudgingBlock::getPlannedStart)
-                .filter(Objects::nonNull).min(Comparator.naturalOrder()).orElse(null);
     }
 
     private List<String> distinctBreedNames(List<JudgingBlock> blocks) {

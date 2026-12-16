@@ -80,19 +80,21 @@ public class EntryMapper {
     private EntryDogDTO toEntryDogDTO(Entry entry) {
         Dog dog = entry.getDog();
 
-        // Kun DENNE tilmeldings showings, ikke hundens samlede historik
+        // Kun DENNE tilmeldings showings, ikke hundens samlede historik.
+        // Ring og planlagt tid kommer med for alle showings, også bedømte. Ellers
+        // mister racesiden ring, tid og dommere, så snart racen er bedømt (#148).
         List<JudgingDTO> judgings = new ArrayList<>();
-        List<DogShowingDTO> upcoming = new ArrayList<>();
+        List<DogShowingDTO> showings = new ArrayList<>();
         for (DogShowing showing : entry.getDogShowings()) {
             if (showing.getJudging() != null) {
                 judgings.add(judgingMapper.toDTO(showing.getJudging()));
-            } else {
-                upcoming.add(dogShowingMapper.DogShowingToDto(showing));
             }
+            showings.add(dogShowingMapper.DogShowingToDto(showing));
         }
 
         return new EntryDogDTO(
                 dog.getId(),
+                entry.getId(),
                 entry.getCatalogueNumber(),
                 dog.getName(),
                 dog.getNickname(),
@@ -105,7 +107,7 @@ public class EntryMapper {
                 fciGroupMapper.dogFCIGroupToDTO(dog.getBreed().getFciGroup()),
                 breederMapper.breederToDTO(dog.getBreeder()),
                 judgings,
-                upcoming
+                showings
         );
     }
 

@@ -12,9 +12,11 @@ export function useJudgesForBreed(showDayId, breedEntry) {
     useEffect(() => {
         if (!breedEntry || !showDayId) return;
 
-        // 1. Find ringName fra den første hund med en planlagt indgang
-        const showing = breedEntry.dogsInBreed
-            ?.flatMap(d => d.dogShowingDTOList ?? [])
+        // 1. Find ringName fra den første hund med en ring.
+        //    EntryBreedDTO: classesInBreed[].dogs[].dogShowingDTOList[] (samme sti som getBreedMeta)
+        const showing = (breedEntry.classesInBreed ?? [])
+            .flatMap(c => c.dogs ?? [])
+            .flatMap(d => d.dogShowingDTOList ?? [])
             .find(s => s.ringName);
 
         if (!showing) return;

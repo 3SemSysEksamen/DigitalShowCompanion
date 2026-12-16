@@ -25,7 +25,7 @@ export function toRingDogRow(dog) {
         hasCk: Boolean(judging.hasCk || dog.hasCk),
         classPlacement: judging.classPlacement ?? null,      // NEW
         sexPlacement: judging.sexPlacement ?? null,          // NEW
-        awards: dog.awards ?? [],
+        awards: judging.awards ?? dog.awards ?? [],
         critique: judging.critique ?? null,
         judgedAt: judging.judgedAt ?? null,
         plannedEntrance: formatTime(dog.plannedEntrance),

@@ -4,6 +4,8 @@
 // -> ændrer backend formatet, er det kun denne fil der skal rettes.
 // ------------------------------------------------------------------
 
+import { toRingDogRow } from '../ring/ringMapper';
+
 // Samme rækkefølge som DogClass-enum i backend
 const CLASS_ORDER = ['BABY', 'HVALP', 'JUNIOR', 'MELLEM', 'AABEN', 'BRUGS', 'CHAMPION', 'VETERAN'];
 
@@ -20,38 +22,35 @@ export const CLASS_LABELS = {
 
 export const SEX_LABELS = { M: 'Hanner', F: 'Tæver' };
 
-// Grade-enum -> kort label til badgen (EX, VG ...)
-const GRADE_SHORT = {
-    EXCELLENT: 'EX',
-    VERY_GOOD: 'VG',
-    GOOD: 'G',
-    SUFFICIENT: 'S',
-    CANNOT_BE_JUDGED: 'KIB',
-    DISQUALIFIED: 'D',
-    SAERDELES_LOVENDE: 'SL',
-    LOVENDE: 'L',
-    MINDRE_LOVENDE: 'ML',
-};
-
 // "10:03:00" -> "10:03"
 export const formatTime = (time) => (time ? time.slice(0, 5) : null);
 
-// EntryDogDTO -> fladt objekt til <DogEntryRow />
+// EntryDogDTO -> samme rækkeobjekt som ringsiden (toRingDogRow), så DogRow viser
+// placering, præmier, karakter og tid ens begge steder (review på #177).
+// Fremvisningen giver tider, fravær og den ring, tidsestimatet skal slås op i.
 export function toDogRow(dog) {
-    const judging = dog.judgings?.[0] ?? null;          // tom liste = ikke bedømt
     const showing = dog.dogShowingDTOList?.[0] ?? null;
 
     return {
-        id: dog.id,
-        catalogueNumber: dog.catalogueNumber,
-        name: dog.name,
-        grade: judging?.grade ?? null,
-        gradeLabel: judging?.grade ? (GRADE_SHORT[judging.grade] ?? judging.grade) : null,
-        hasCk: judging?.hasCk ?? false,
-        critique: judging?.critique ?? null,
-        judgedAt: judging?.judgedAt ?? null,
-        plannedEntrance: formatTime(showing?.plannedEntrance),
+        ...toRingDogRow({
+            ...dog,
+            absent: showing?.absent ?? false,
+            plannedEntrance: showing?.plannedEntrance ?? null,
+            actualEntrance: showing?.actualEntrance ?? null,
+        }),
+        ringId: showing?.ringId ?? null,
+        ringStart: showing?.ringStart ?? null,
     };
+}
+
+// Alle ringe racen bedømmes i (som regel én, men en race kan være delt over flere ringe)
+export function getBreedRingIds(classesInBreed = []) {
+    const ids = classesInBreed
+        .flatMap(c => c.dogs ?? [])
+        .flatMap(d => d.dogShowingDTOList ?? [])
+        .map(s => s.ringId)
+        .filter(id => id != null);
+    return [...new Set(ids)];
 }
 
 // classesInBreed[] -> [{ sex: 'M', classes: [...] }, { sex: 'F', classes: [...] }]

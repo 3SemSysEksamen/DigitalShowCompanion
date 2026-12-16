@@ -11,8 +11,10 @@ export default function BreedHeader({
                                         aboutUrl,
                                         description // NYT: Modtager beskrivelse fra BreedDTO
                                     }) {
+    // Headeren genbruger .profile-kortet (hvid flade, skygge, afrundede hjørner),
+    // så teksten ikke flyder direkte på sidens baggrund (#148).
     return (
-        <header className="breed-header">
+        <header className="breed-header profile">
             {imageUrl && <img className="breed-header__image" src={imageUrl} alt={name} />}
 
             <div className="breed-header__info">
@@ -25,11 +27,13 @@ export default function BreedHeader({
                     </p>
                 )}
 
+                {/* Badges på én række uden "Ring:"/"Tid:", da badgen selv siger, hvad den er (review på #177) */}
                 <div className="ring-header__meta">
                     {ringName && <RingBadge ringName={ringName} />}
                     {plannedStart && (
                         <TimeBadge planned={plannedStart} className="badge badge--light" />
-                    )}                </div>
+                    )}
+                </div>
 
                 {judges.length > 0 && (
                     <p className="text-muted">
