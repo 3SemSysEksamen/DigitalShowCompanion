@@ -30,3 +30,13 @@ export async function followRing(ringId) {
 export async function unfollowRing(ringId) {
     return apiFetch(`${BASE_URL}/ring-follow/${ringId}`, { method: "DELETE" });
 }
+
+// "Min side" (#165): dagens status for de fulgte hunde (ring, hunde foran, ventetid)
+export async function getToday() {
+    return apiFetch(`${BASE_URL}/today`);
+}
+
+// "Min side" (#165): bedømmelser fra tidligere dage for de fulgte hunde
+export async function getHistory() {
+    return apiFetch(`${BASE_URL}/history`);
+}
