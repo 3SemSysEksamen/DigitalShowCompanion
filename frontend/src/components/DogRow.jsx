@@ -4,21 +4,23 @@ import TimeBadge from './badge/TimeBadge.jsx';
 import DogRowCritique from './DogRowCritique.jsx';
 import { useShowDayId } from '../context/ShowDayContext.jsx';
 import PlacementBadge from './badge/PlacementBadge.jsx';
-import Rosette, { isRosette } from './badge/Rosette.jsx';
+import { PLACEMENT_KIND } from './badge/placementLabel.js';
+import { DOG_ROW_CONTEXT, getDogRowMarkers } from './dogRowMarkers.js';
 
-export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
+// isWinner (valgfri): markerer rækken som vinder med en farvet streg i venstre kant.
+// winnerLabel (valgfri): kort tekst over navnet, fx "BIR". Giver også stregen.
+// context (valgfri): hvor rækken vises – styrer hvilke badges der vises (se dogRowMarkers.js).
+export default function DogRow({
+    dog, estimate, isFollowing, onToggleFollow, isWinner = false, winnerLabel, context = DOG_ROW_CONTEXT.CLASS,
+}) {
     const showFollow = Boolean(onToggleFollow);
     const isJudged = Boolean(dog.grade || dog.judgedAt);
     const showDayId = useShowDayId();
     const dogId = dog.id ?? dog.dogId;
     const isAbsent = Boolean(dog.absent);
     const canNavigate = Boolean(dogId);
-    const hasPlacement = Boolean(dog.classPlacement || dog.sexPlacement);
-
-    // BIR, BIM, bedste baby/hvalp vises som roset; resten (CAC, CACIB osv.) som tekst-badge
-    const awards = (dog.awards ?? []).filter(a => a !== 'CK');
-    const rosettes = awards.filter(isRosette);
-    const textAwards = awards.filter(a => !isRosette(a));
+    const markers = getDogRowMarkers(dog, context);
+    const hasPlacement = Boolean(markers.classPlacement || markers.sexPlacement);
 
     const critique = dog.critique ?? dog.judging?.critique ?? null;
     const judgedAt = dog.judgedAt ?? dog.judging?.judgedAt ?? null;
@@ -43,7 +45,7 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
 
     return (
         <li
-            className={`dog-row${canNavigate ? ' dog-row--clickable' : ''}`}
+            className={`dog-row${canNavigate ? ' dog-row--clickable' : ''}${isWinner || winnerLabel ? ' dog-row--winner' : ''}`}
             {...(canNavigate && {
                 onClick: goToDog,
                 onKeyDown: handleKeyDown,
@@ -55,6 +57,7 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
             <div className="dog-row__info">
                 <span className="dog-row__cat-num">{dog.catalogueNumber ?? '---'}</span>
                 <div className="dog-row__details">
+                    {winnerLabel && <span className="dog-row__winner-note">{winnerLabel}</span>}
                     <p className="dog-row__name">{dog.name}</p>
 
                     {/* NY -> tidsstempel som component */}
@@ -76,12 +79,13 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                     </div>
 
                     <p className="dog-row__markers">
-                        {dog.grade && <Badge type={dog.grade}>{dog.gradeLabel ?? dog.grade}</Badge>}
-                        {dog.hasCk && <Badge type="CK">CK</Badge>}
-                        {dog.awards?.filter(a => a !== 'CK').map(award => (
+                        {markers.grade && <Badge type={markers.grade}>{dog.gradeLabel ?? markers.grade}</Badge>}
+                        {markers.hasCk && <Badge type="CK">CK</Badge>}
+                        {markers.awards.map(award => (
                             <Badge key={award} type={award} />
                         ))}
-                        <DogRowCritique critique={dog.critique} judgedAt={dog.judgedAt} />
+                        {/* Kritikken vises i alle kontekster */}
+                        <DogRowCritique critique={critique} judgedAt={judgedAt} />
                     </p>
                 </div>
             </div>
@@ -99,8 +103,8 @@ export default function DogRow({ dog, estimate, isFollowing, onToggleFollow }) {
                     )}
                     {hasPlacement && (
                         <div className="dog-row__placements">
-                            <PlacementBadge place={dog.classPlacement} />
-                            <PlacementBadge place={dog.sexPlacement} label={`BIK ${dog.sexPlacement}`} />
+                            <PlacementBadge place={markers.classPlacement} />
+                            <PlacementBadge place={markers.sexPlacement} kind={PLACEMENT_KIND.SEX} />
                         </div>
                     )}
                 </div>

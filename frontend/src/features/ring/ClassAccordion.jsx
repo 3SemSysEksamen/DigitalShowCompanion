@@ -4,6 +4,7 @@ import TimeBadge from '../../components/badge/TimeBadge.jsx';
 import { useRingContext } from '../../context/RingContext.jsx';
 import { formatClock, formatClockWithDuration } from '../../utils/time';
 import { parseIsoDuration } from '../../utils/duration';
+import { isClassWinner } from '../results/winners';
 
 // EntryEstimate -> "HH:MM", eller null hvis der ikke er noget estimat
 function estimatedClock(ringStart, estimate) {
@@ -38,6 +39,7 @@ export default function ClassAccordion({ ringStart, ringClass }) {
                 estimate={estimatedEntrance ? { ...estimate, estimatedEntrance } : null}
                 isFollowing={followedIds.has(dog.id)}
                 onToggleFollow={onToggleFollow}
+                isWinner={isClassWinner(dog)}
             />
         );
     }
