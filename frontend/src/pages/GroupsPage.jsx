@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useEffect, useState } from 'react';
 import GroupAccordion from '../features/GroupAccordion';
 import { getGroups } from '../api/RingApi';
@@ -39,7 +40,7 @@ export default function GroupsPage({ showDayId }) {
                 <CatalogueTabs showDayId={showDayId} activeTab="groups" /> {/* <-- NYT */}
                 <h1>Katalog - Grupper</h1>
                 <p>Kataloget for denne dag er ikke offentliggjort endnu. Det offentliggøres på udstillingsdagen.</p>
-                <a href="#/shows">Tilbage til udstillinger</a>
+                <Link to="/shows">Tilbage til udstillinger</Link>
             </section>
         );
     }

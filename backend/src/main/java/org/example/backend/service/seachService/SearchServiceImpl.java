@@ -59,7 +59,7 @@ public class SearchServiceImpl implements SearchService {
                         "SHOW",
                         show.getId(),
                         show.getName() + " (" + show.getStartDate() + ")",
-                        "#/show/" + show.getId())));
+                        "/show/" + show.getId())));
 
         for (Breed breed : breedRepository.findTop5ByNameContainingIgnoreCase(q)) {
             showDayRepository.findUpcomingShowDaysForBreed(breed.getId(), today).stream()
@@ -68,7 +68,7 @@ public class SearchServiceImpl implements SearchService {
                             "BREED",
                             breed.getId(),
                             breed.getName() + " (næste: " + day.getShowDate() + ")",
-                            "#/showday/" + day.getId() + "/breed/" + breed.getId())));
+                            "/showday/" + day.getId() + "/breed/" + breed.getId())));
         }
 
         return results;
@@ -82,7 +82,7 @@ public class SearchServiceImpl implements SearchService {
                         "GROUP",
                         group.getId(),
                         "Gruppe " + group.getFciGroupNumber() + ": " + group.getName(),
-                        "#/showday/" + showDayId + "/groups")));
+                        "/showday/" + showDayId + "/groups")));
 
         breedRepository.searchBreedsOnShowDay(showDayId, q).stream()
                 .limit(5)
@@ -90,21 +90,21 @@ public class SearchServiceImpl implements SearchService {
                         "BREED",
                         breed.getId(),
                         breed.getName(),
-                        "#/showday/" + showDayId + "/breed/" + breed.getId())));
+                        "/showday/" + showDayId + "/breed/" + breed.getId())));
 
         ringRepository.findTop5ByShowDay_IdAndRingNameContainingIgnoreCase(showDayId, q).forEach(ring ->
                 results.add(new SearchResultDTO(
                         "RING",
                         ring.getId(),
                         ring.getRingName(),
-                        "#/showday/" + showDayId + "/ring/" + ring.getId())));
+                        "/showday/" + showDayId + "/ring/" + ring.getId())));
 
         entryRepository.findTop10ByShowDay_IdAndDog_NameContainingIgnoreCase(showDayId, q).forEach(entry ->
                 results.add(new SearchResultDTO(
                         "DOG",
                         entry.getDog().getId(),
                         entry.getDog().getName(),
-                        "#/showday/" + showDayId + "/dog/" + entry.getDog().getId())));
+                        "/showday/" + showDayId + "/dog/" + entry.getDog().getId())));
 
         return results;
     }

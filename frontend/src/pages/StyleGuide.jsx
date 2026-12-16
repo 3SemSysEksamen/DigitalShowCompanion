@@ -192,7 +192,7 @@ function DogRowsDemo() {
     return (
         <>
             <h3>Uden Context (Global side)</h3>
-            <p className="text-muted">Her er showDayId null, så klik navigerer til #/dog/:id</p>
+            <p className="text-muted">Her er showDayId null, så klik navigerer til /dog/:id</p>
             <Frame>
                 <ul className="dog-list">
                     <DogRow dog={{ id: 999, catalogueNumber: 1, name: 'Global hund (klik mig)' }} />
@@ -200,7 +200,7 @@ function DogRowsDemo() {
             </Frame>
 
             <h3>Med Context (Showday side)</h3>
-            <p className="text-muted">Her sætter vi showDayId=7, så klik navigerer til #/showday/7/dog/:id</p>
+            <p className="text-muted">Her sætter vi showDayId=7, så klik navigerer til /showday/7/dog/:id</p>
             <ShowDayProvider showDayId={7}>
                 <Frame>
                     <ul className="dog-list">
@@ -284,12 +284,12 @@ export const SECTIONS = [
     { id: 'rosettes', title: 'Rosetter', usedOn: 'components/badge/Rosette (DogRow)', Demo: RosettesDemo },
     { id: 'accordion', title: 'Accordion', usedOn: 'components/Accordion', Demo: AccordionDemo },
     { id: 'breed-cards', title: 'Breed cards', usedOn: 'components/BreedCard', Demo: BreedCardsDemo },
-    { id: 'groups-page', title: 'Side: Grupper (#/groups)', Demo: GroupsPageDemo },
+    { id: 'groups-page', title: 'Side: Grupper (/groups)', Demo: GroupsPageDemo },
     { id: 'ring-list-page', title: 'Side: Ringoversigt', Demo: RingListPageDemo },
     { id: 'ring-details-page', title: 'Side: Ring', Demo: RingDetailsPageDemo },
     { id: 'dog-rows', title: 'Hunde-rækker (Context vs Global)', Demo: DogRowsDemo },
     { id: 'breed-entry-page', title: 'Side: Race', Demo: BreedEntryPageDemo },
-    { id: 'followed-page', title: 'Side: Fulgte hunde (#/follows)', Demo: FollowedDogPageDemo },
+    { id: 'followed-page', title: 'Side: Fulgte hunde (/follows)', Demo: FollowedDogPageDemo },
     { id: 'dog-page-context', title: 'Side: Hund (Show View)', usedOn: 'DogDetailsPage med showdayId', Demo: DogPageShowViewDemo },
     { id: 'dog-page-history', title: 'Side: Hund (Global History View)', usedOn: 'DogDetailsPage uden showdayId', Demo: DogPageHistoryViewDemo },
     { id: 'states', title: 'Loading / fejl / tom', Demo: StatesDemo },
@@ -312,7 +312,7 @@ export default function StyleGuide() {
     return (
         <>
             {/* OBS: route prop er nødvendig for active state */}
-            <Navbar route="#/styleguide" />
+            <Navbar route="/styleguide" />
             <main className="app-container styleguide">
                 <h1>Style Guide</h1>
                 <p className="text-muted">Dev-dashboard - ikke med i production.</p>

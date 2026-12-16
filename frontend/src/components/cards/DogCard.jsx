@@ -1,8 +1,10 @@
+import { useNavigate } from "react-router";
 import Badge from "../Badge.jsx";
 import FollowButton from "../FollowButton.jsx";
 
 export default function DogCard({ dog, onUnfollow }) {
     const entry = dog.entry;
+    const navigate = useNavigate();
 
     let sexClass = `dog-card--female`;
     if (dog.sex === `M`) {
@@ -12,7 +14,7 @@ export default function DogCard({ dog, onUnfollow }) {
     // (kommende udstilling, ellers seneste). 0 kun hvis hunden aldrig har udstillet.
     function goToDog() {
         const showDayId = dog.showDayId ?? 0;
-        window.location.hash = `/showday/${showDayId}/dog/${dog.id}`;
+        navigate(`/showday/${showDayId}/dog/${dog.id}`);
     }
 
     return (

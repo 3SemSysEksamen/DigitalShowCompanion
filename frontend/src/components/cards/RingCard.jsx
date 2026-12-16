@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router';
 import Button from '../Button.jsx';
 import LocationBadge from '../badge/LocationBadge.jsx';
 import TimeBadge from '../badge/TimeBadge.jsx'; // Tilføjet
@@ -7,14 +8,15 @@ import { useShowDayId } from '../../context/ShowDayContext.jsx';
 
 export default function RingCard({ ring, isFollowing, onToggleFollow }) {
     const showDayId = useShowDayId();
+    const navigate = useNavigate();
 
     // NYT: Guard mod manglende showDayId (f.eks. i StyleGuide)
     const handleNavigate = () => {
         if (showDayId) {
-            window.location.hash = `/showday/${showDayId}/ring/${ring.ringId}`;
+            navigate(`/showday/${showDayId}/ring/${ring.ringId}`);
         } else {
             console.warn("Kan ikke navigere til ring uden showDayId");
-            // Alternativt: window.location.hash = `#/ring/${ring.ringId}`; (hvis I vil understøtte det)
+            // Alternativt: navigate(`/ring/${ring.ringId}`); (hvis I vil understøtte det)
         }
     };
 
@@ -45,7 +47,7 @@ export default function RingCard({ ring, isFollowing, onToggleFollow }) {
             <Button
                 className="ring-card__btn"
                 onClick={() => {
-                    window.location.hash = `/showday/${showDayId}/ring/${ring.ringId}`;
+                    navigate(`/showday/${showDayId}/ring/${ring.ringId}`);
                 }}
             >
                 Gå til ringen

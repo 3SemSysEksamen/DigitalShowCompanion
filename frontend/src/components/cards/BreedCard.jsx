@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import RingBadge from '../badge/RingBadge.jsx';
 import {useShowDayId} from "../../context/ShowDayContext.jsx";
 
@@ -19,9 +20,9 @@ export default function BreedCard({ breed }) {
                 }}
             />
             <h3 className="breed-card__title">
-                <a href={`#/showday/${showDayId}/breed/${breed.id}`}>
+                <Link to={`/showday/${showDayId}/breed/${breed.id}`}>
                     {breed.name} <span aria-hidden>›</span>
-                </a>
+                </Link>
             </h3>
             <p className="breed-card__desc">
             </p>

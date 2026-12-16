@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { search } from '../../api/SearchApi.js';
 
 // Oversætter backendens type til dansk tekst i dropdown
@@ -10,6 +11,7 @@ export default function SearchBar({ showDayId }) {
     const [results, setResults] = useState([]);
     const [open, setOpen] = useState(false);
     const containerRef = useRef(null);
+    const navigate = useNavigate();
 
     // 1) Hent forslag, men vent 300 ms efter sidste tastetryk (debounce)
     useEffect(() => {
@@ -51,7 +53,7 @@ export default function SearchBar({ showDayId }) {
 
     // 3) Klik på et forslag: naviger og nulstil
     function handleSelect(result) {
-        window.location.hash = result.link;
+        navigate(result.link);
         setQuery('');
         setResults([]);
         setOpen(false);
