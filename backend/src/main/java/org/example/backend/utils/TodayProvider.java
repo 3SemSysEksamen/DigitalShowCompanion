@@ -8,8 +8,9 @@ import java.time.LocalDate;
 /**
  * "I dag" for appen, ét sted i stedet for spredt rundt i koden.
  * <p>
- * Hardcodet til seed-datoen (5. december 2026), så "kommende udstillinger" og fulgte
- * hunde passer med testdataene. Skal den rigtige dato bruges, ændres det kun her.
+ * Læser {@code app.today} (sat til seed-datoen 5. december 2026 i application.properties),
+ * så "kommende udstillinger" og fulgte hunde passer med testdataene.
+ * Er {@code app.today} tom, bruges den rigtige dato.
  */
 
 @Component
