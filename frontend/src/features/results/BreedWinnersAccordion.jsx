@@ -19,7 +19,9 @@ export default function BreedWinnersAccordion({ classes, followedIds, onToggleFo
                             dog={dog}
                             isFollowing={followedIds.has(dog.id)}
                             onToggleFollow={onToggleFollow}
-                            winnerLabel={label}
+                            isWinner
+                            // BIR/BIM står allerede som badge – kun baby/hvalp får tekst over navnet
+                            winnerLabel={type === 'BIR' || type === 'BIM' ? undefined : label}
                             context={DOG_ROW_CONTEXT.BREED}
                         />
                     ))}
