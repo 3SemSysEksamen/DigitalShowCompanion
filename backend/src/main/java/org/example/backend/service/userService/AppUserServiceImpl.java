@@ -8,12 +8,19 @@ import org.example.backend.model.dto.followDTO.FollowedDogDTO;
 import org.example.backend.model.dto.followDTO.FollowedDogMapper;
 import org.example.backend.model.dto.followDTO.FollowedRingDTO;
 import org.example.backend.model.dto.followDTO.FollowedRingMapper;
+import org.example.backend.model.dto.myPageDTO.DogHistoryDTO;
+import org.example.backend.model.dto.myPageDTO.MyPageMapper;
+import org.example.backend.model.dto.myPageDTO.TodayDogDTO;
+import org.example.backend.model.show.DogShowing;
 import org.example.backend.model.show.Entry;
+import org.example.backend.model.show.JudgingBlock;
 import org.example.backend.model.show.Ring;
 import org.example.backend.repository.userRepository.AppUserRepository;
 import org.example.backend.service.dogService.DogService;
 import org.example.backend.service.showService.RingService;
+import org.example.backend.service.timeEstimationService.TimeEstimationService;
 import org.example.backend.utils.TodayProvider;
+import org.example.backend.utils.timeEstimation.dto.QueuePosition;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -29,15 +36,20 @@ public class AppUserServiceImpl implements AppUserService {
     private final RingService ringService;
     private final FollowedRingMapper followedRingMapper;
     private final TodayProvider todayProvider;
+    private final TimeEstimationService timeEstimationService;
+    private final MyPageMapper myPageMapper;
 
     public AppUserServiceImpl(AppUserRepository appUserRepository, DogService dogService, FollowedDogMapper followedDogMapper,
-                              RingService ringService, FollowedRingMapper followedRingMapper, TodayProvider todayProvider) {
+                              RingService ringService, FollowedRingMapper followedRingMapper, TodayProvider todayProvider,
+                              TimeEstimationService timeEstimationService, MyPageMapper myPageMapper) {
         this.appUserRepository = appUserRepository;
         this.dogService = dogService;
         this.followedDogMapper = followedDogMapper;
         this.ringService = ringService;
         this.followedRingMapper = followedRingMapper;
         this.todayProvider = todayProvider;
+        this.timeEstimationService = timeEstimationService;
+        this.myPageMapper = myPageMapper;
     }
 
     private AppUser getAppUserEntityByEmail(String email) {
@@ -154,6 +166,86 @@ public class AppUserServiceImpl implements AppUserService {
                 .sorted(Comparator.comparing((Ring r) -> r.getShowDay().getShowDate())
                         .thenComparing(Ring::getRingName))
                 .map(followedRingMapper::toDTO)
+                .toList();
+    }
+
+    @Override
+    @Transactional
+    public List<TodayDogDTO> getToday(String email) {
+        AppUser user = getAppUserEntityByEmail(email);
+        LocalDate today = todayProvider.today();
+
+        List<TodayDogDTO> result = new ArrayList<>();
+        for (Dog dog : user.getDogsIFollow()) {
+            for (Entry entry : dog.getEntryList()) {
+                if (entry.getShowDay().getShowDate().equals(today)) {
+                    result.add(toTodayDTO(entry));
+                }
+            }
+        }
+        // Først hundene, der venter (den næste øverst), derefter de bedømte
+        result.sort(Comparator.comparing(TodayDogDTO::judged)
+                .thenComparing(TodayDogDTO::estimatedStart, Comparator.nullsLast(Comparator.naturalOrder()))
+                .thenComparing(TodayDogDTO::dogName));
+        return result;
+    }
+
+    private TodayDogDTO toTodayDTO(Entry entry) {
+        DogShowing showing = findTodaysShowing(entry);
+        if (showing == null || showing.getJudging() != null) {
+            return myPageMapper.toTodayDTO(entry, showing, null, null);
+        }
+        // Køen (hunde foran, ventetid) kommer fra tidsestimatoren, så tallene passer med ringsiden
+        Ring ring = showing.getJudgingBlock().getRing();
+        QueuePosition position = timeEstimationService.findQueuePosition(ring.getId(), entry.getId()).orElse(null);
+        Entry current = position != null ? findEntryInRing(ring, position.currentEntryId()) : null;
+        return myPageMapper.toTodayDTO(entry, showing, position, current);
+    }
+
+    // Første ikke-bedømte visning i ringens rækkefølge, ellers den sidste (som så viser resultatet)
+    private DogShowing findTodaysShowing(Entry entry) {
+        List<DogShowing> showings = entry.getDogShowings().stream()
+                .filter(s -> s.getJudgingBlock() != null)
+                .sorted(Comparator.comparingInt((DogShowing s) -> s.getJudgingBlock().getSortOrder()))
+                .toList();
+        for (DogShowing showing : showings) {
+            if (showing.getJudging() == null) {
+                return showing;
+            }
+        }
+        return showings.isEmpty() ? null : showings.getLast();
+    }
+
+    private Entry findEntryInRing(Ring ring, long entryId) {
+        for (JudgingBlock block : ring.getJudgingBlocks()) {
+            for (DogShowing showing : block.getDogShowingList()) {
+                if (showing.getEntry().getId() == entryId) {
+                    return showing.getEntry();
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    @Transactional
+    public List<DogHistoryDTO> getHistory(String email) {
+        AppUser user = getAppUserEntityByEmail(email);
+        LocalDate today = todayProvider.today();
+
+        return user.getDogsIFollow().stream()
+                .sorted(Comparator.comparing(Dog::getName))
+                .map(dog -> myPageMapper.toHistoryDTO(dog, findJudgedShowingsBefore(dog, today)))
+                .toList();
+    }
+
+    // Bedømte visninger fra dage før i dag, nyeste først
+    private List<DogShowing> findJudgedShowingsBefore(Dog dog, LocalDate today) {
+        return dog.getEntryList().stream()
+                .filter(entry -> entry.getShowDay().getShowDate().isBefore(today))
+                .flatMap(entry -> entry.getDogShowings().stream())
+                .filter(showing -> showing.getJudging() != null)
+                .sorted(Comparator.comparing((DogShowing s) -> s.getEntry().getShowDay().getShowDate()).reversed())
                 .toList();
     }
 
