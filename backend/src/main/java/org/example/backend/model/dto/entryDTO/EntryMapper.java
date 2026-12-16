@@ -94,6 +94,7 @@ public class EntryMapper {
 
         return new EntryDogDTO(
                 dog.getId(),
+                entry.getId(),
                 entry.getCatalogueNumber(),
                 dog.getName(),
                 dog.getNickname(),

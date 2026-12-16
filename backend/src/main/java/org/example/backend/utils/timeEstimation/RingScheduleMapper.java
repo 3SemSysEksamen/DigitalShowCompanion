@@ -33,10 +33,7 @@ public class RingScheduleMapper {
     }
 
     private Optional<LocalDateTime> ringStart(Ring ring) {
-        return ring.getJudgingBlocks().stream()
-                .map(JudgingBlock::getPlannedStart)
-                .filter(Objects::nonNull)
-                .min(Comparator.naturalOrder())
+        return Optional.ofNullable(ring.earliestPlannedStart())
                 .map(t -> LocalDateTime.of(ring.getShowDay().getShowDate(), t));
     }
 

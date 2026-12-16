@@ -1,19 +1,12 @@
 import Accordion from '../../components/Accordion';
-import DogRow from '../../components/DogRow.jsx';
+import EstimatedDogRow from './EstimatedDogRow.jsx';
 import TimeBadge from '../../components/badge/TimeBadge.jsx';
 import { useRingContext } from '../../context/RingContext.jsx';
-import { formatClock, formatClockWithDuration } from '../../utils/time';
-import { parseIsoDuration } from '../../utils/duration';
-
-// EntryEstimate -> "HH:MM", eller null hvis der ikke er noget estimat
-function estimatedClock(ringStart, estimate) {
-    if (!estimate?.estimatedStart) return null;
-    return formatClockWithDuration(ringStart, parseIsoDuration(estimate.estimatedStart));
-}
+import { estimatedClock, formatClock } from '../../utils/time';
 
 export default function ClassAccordion({ ringStart, ringClass }) {
     const { dogClass, plannedStart, dogs } = ringClass;
-    const { getEstimate, followedIds, onToggleFollow } = useRingContext();
+    const { getEstimate } = useRingContext();
 
     const classEstimate = estimatedClock(ringStart, getEstimate(dogs[0]?.entryId));
 
@@ -28,18 +21,7 @@ export default function ClassAccordion({ ringStart, ringClass }) {
     ) : null;
 
     function renderDog(dog) {
-        const estimate = getEstimate(dog.entryId);
-        const estimatedEntrance = estimatedClock(ringStart, estimate);
-
-        return (
-            <DogRow
-                key={dog.entryId ?? dog.id}
-                dog={dog}
-                estimate={estimatedEntrance ? { ...estimate, estimatedEntrance } : null}
-                isFollowing={followedIds.has(dog.id)}
-                onToggleFollow={onToggleFollow}
-            />
-        );
+        return <EstimatedDogRow key={dog.entryId ?? dog.id} dog={dog} ringStart={ringStart} />;
     }
 
     return (

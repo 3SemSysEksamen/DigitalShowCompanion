@@ -1,10 +1,10 @@
 import Accordion from '../../components/Accordion';
-import DogRow from '../../components/DogRow';
+import EstimatedDogRow from '../ring/EstimatedDogRow.jsx';
 import { CLASS_LABELS, SEX_LABELS, toDogRow } from './breedEntryMapper';
 
 // "Hanner" / "Tæver" + én accordion pr. klasse.
-// followedIds + onToggleFollow sendes bare videre ned til rækkerne.
-export default function SexSection({ sex, classes, followedIds, onToggleFollow }) {
+// Rækkerne er de samme som på ringsiden; estimater og følg kommer fra RingContext.
+export default function SexSection({ sex, classes }) {
     return (
         <section className="breed-section">
             <h2>{SEX_LABELS[sex] ?? sex}</h2>
@@ -16,16 +16,11 @@ export default function SexSection({ sex, classes, followedIds, onToggleFollow }
                     trailing={`${cls.dogs.length} ${cls.dogs.length === 1 ? 'hund' : 'hunde'}`}
                     defaultOpen={true}
                 >
-                    <div className="dog-list">
-                        {cls.dogs.map(dog => (
-                            <DogRow
-                                key={dog.id}
-                                dog={toDogRow(dog)}
-                                isFollowing={followedIds.has(dog.id)}
-                                onToggleFollow={onToggleFollow}
-                            />
+                    <ul className="dog-list">
+                        {cls.dogs.map(toDogRow).map(dog => (
+                            <EstimatedDogRow key={dog.entryId ?? dog.id} dog={dog} ringStart={dog.ringStart} />
                         ))}
-                    </div>
+                    </ul>
                 </Accordion>
             ))}
         </section>

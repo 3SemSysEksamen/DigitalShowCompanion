@@ -1,23 +1,25 @@
 import { useEffect, useState } from 'react';
 import { getEntriesFromBreed } from '../api/BreedEntryApi.js';
-import { followDog, getFollowedDog, unfollowDog } from '../api/UserApi.js';
 import BreedHeader from '../features/breed/BreedHeader';
 import SexSection from '../features/breed/SexSection';
-import { getBreedMeta, groupClassesBySex } from '../features/breed/breedEntryMapper';
+import { getBreedMeta, getBreedRingIds, groupClassesBySex } from '../features/breed/breedEntryMapper';
 import ErrorMessage from '../components/ErrorMessage.jsx';
-import { useJudgesForBreed } from '../hooks/useJudgesForBreed.js'; // <-- NYT HOOK
+import { RingProvider } from '../context/RingContext.jsx';
+import { useJudgesForBreed } from '../hooks/useJudgesForBreed.js';
+import { useDelayEstimates } from '../hooks/useDelayEstimates.js';
+import { useFollowedDogs } from '../hooks/useFollowedDogs.js';
 
 export default function BreedEntryPage({ showDayId, breedId }) {
     const [breedEntry, setBreedEntry] = useState(null);
-    const [followedIds, setFollowedIds] = useState(new Set());
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    // Fejl ved følg/stop med at følge. Holdes adskilt fra `error`, så en fejlet
-    // handling ikke skjuler hele siden, men vises som en besked over hundene.
-    const [actionError, setActionError] = useState(null);
 
-    // NYT: Henter dommere asynkront via vores nye hook
+    // Henter dommere asynkront via ringen, racen bedømmes i
     const judges = useJudgesForBreed(showDayId, breedEntry);
+
+    // Samme tidsestimater og følg-logik som ringsiden, så rækkerne viser det samme (review på #177)
+    const { estimatesByEntryId } = useDelayEstimates(getBreedRingIds(breedEntry?.classesInBreed));
+    const { followedIds, toggleFollow, error: followError, clearError } = useFollowedDogs();
 
     useEffect(() => {
         async function fetchBreedEntry() {
@@ -36,40 +38,6 @@ export default function BreedEntryPage({ showDayId, breedId }) {
         fetchBreedEntry();
     }, [showDayId, breedId]);
 
-    useEffect(() => {
-        let ignore = false;
-
-        async function fetchFollowed() {
-            try {
-                const dogs = await getFollowedDog();
-                if (!ignore) setFollowedIds(new Set(dogs.map(d => d.id)));
-            } catch (err) {
-                console.error('Kunne ikke hente fulgte hunde:', err);
-            }
-        }
-        fetchFollowed();
-
-        return () => { ignore = true; };
-    }, []);
-
-    async function handleToggleFollow(dogId) {
-        const wasFollowing = followedIds.has(dogId);
-        setActionError(null);
-        setFollowedIds(prev => toggleInSet(prev, dogId));
-
-        try {
-            if (wasFollowing) {
-                await unfollowDog(dogId);
-            } else {
-                await followDog(dogId);
-            }
-        } catch (err) {
-            console.error('Ændring i følge fejlede:', err);
-            setFollowedIds(prev => toggleInSet(prev, dogId)); // rul den optimistiske ændring tilbage
-            setActionError(err);
-        }
-    }
-
     if (loading) return <p>Henter race...</p>;
     if (error) return <ErrorMessage title="Kunne ikke hente racen" error={error} />;
     if (!breedEntry) return null;
@@ -84,33 +52,27 @@ export default function BreedEntryPage({ showDayId, breedId }) {
                 imageUrl={breedEntry.imageUrl}
                 ringName={ringName}
                 plannedStart={plannedStart}
-                judges={judges} // <-- Sendes fra hook
-                aboutUrl={breedEntry.link} // <-- Fra BreedDTO (backend)
-                description={breedEntry.description} // <-- Fra BreedDTO (backend)
+                judges={judges}
+                aboutUrl={breedEntry.link}
+                description={breedEntry.description}
             />
 
+            {/* Fejl ved følg/stop med at følge vises over hundene i stedet for at skjule siden */}
             <ErrorMessage
                 title="Kunne ikke ændre, hvilke hunde du følger"
-                error={actionError}
-                onDismiss={() => setActionError(null)}
+                error={followError}
+                onDismiss={clearError}
             />
 
-            {sexGroups.map(group => (
-                <SexSection
-                    key={group.sex}
-                    sex={group.sex}
-                    classes={group.classes}
-                    followedIds={followedIds}
-                    onToggleFollow={handleToggleFollow}
-                />
-            ))}
+            <RingProvider
+                estimatesByEntryId={estimatesByEntryId}
+                followedIds={followedIds}
+                onToggleFollow={toggleFollow}
+            >
+                {sexGroups.map(group => (
+                    <SexSection key={group.sex} sex={group.sex} classes={group.classes} />
+                ))}
+            </RingProvider>
         </>
     );
-}
-
-function toggleInSet(set, id) {
-    const next = new Set(set);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    return next;
 }

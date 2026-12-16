@@ -26,6 +26,11 @@ public class JudgingMapper {
     }
 
     private List<String> awardNames(Judging judging) {
-        return judging.getAwards().stream().map(a -> a.getAwardType().name()).toList();
+        // awards er et HashSet: sortér efter enum-rækkefølgen, så badges står ens på ring- og raceside
+        return judging.getAwards().stream()
+                .map(Award::getAwardType)
+                .sorted()
+                .map(Enum::name)
+                .toList();
     }
 }

@@ -10,6 +10,7 @@ import java.util.List;
 
 public record EntryDogDTO(
         int id,
+        int entryId,
         int catalogueNumber,
         String name,
         String nickName,

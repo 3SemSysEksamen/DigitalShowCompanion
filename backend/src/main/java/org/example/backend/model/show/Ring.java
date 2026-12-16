@@ -2,8 +2,11 @@ package org.example.backend.model.show;
 
 import jakarta.persistence.*;
 
+import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 public class Ring {
@@ -59,6 +62,19 @@ public class Ring {
 
     public List<JudgingBlock> getJudgingBlocks() {
         return judgingBlocks;
+    }
+
+    /**
+     * Ringens planlagte start: den tidligste planlagte start blandt dens bedømmelsesblokke.
+     * Tidsestimatorens offsets er regnet fra dette tidspunkt, så ring- og raceside
+     * skal bruge samme værdi for at vise samme forventede tid. Null hvis ingen blok har en start.
+     */
+    public LocalTime earliestPlannedStart() {
+        return judgingBlocks.stream()
+                .map(JudgingBlock::getPlannedStart)
+                .filter(Objects::nonNull)
+                .min(Comparator.naturalOrder())
+                .orElse(null);
     }
 
     @Override
